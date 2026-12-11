@@ -9,7 +9,7 @@
  *
  * Repository tooling: package unit tests use it to run uncompiled
  * `@Component` classes. Applications, examples and integration tests use the
- * `@lipi/compiler` Vite plugin instead, which compiles templates and lowers
+ * `@lipijs/compiler` Vite plugin instead, which compiles templates and lowers
  * decorators (ADR-018).
  */
 import ts from 'typescript';

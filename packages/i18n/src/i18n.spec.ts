@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computed, createEnvironmentInjector, PendingTasks } from '@lipi/core';
+import { computed, createEnvironmentInjector, PendingTasks } from '@lipijs/core';
 import { I18n, provideI18n, type I18nOptions } from './index.js';
 
 const setup = (options: I18nOptions) => {

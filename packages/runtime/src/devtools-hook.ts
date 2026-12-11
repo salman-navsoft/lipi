@@ -1,8 +1,8 @@
 /**
- * The hook @lipi/devtools installs to see components come and go. Without
+ * The hook @lipijs/devtools installs to see components come and go. Without
  * it, the runtime only checks for null.
  */
-import type { ComponentHandle } from '@lipi/core/internal';
+import type { ComponentHandle } from '@lipijs/core/internal';
 
 /** Passed to `DevtoolsHook.componentCreated`: the new component's handle and host element. */
 export interface ComponentCreatedEvent {

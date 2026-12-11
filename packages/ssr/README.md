@@ -1,8 +1,8 @@
-# @lipi/ssr
+# @lipijs/ssr
 
 Serving server-rendered LIPI applications: a Vite plugin for development
 and a Node request handler for production. The rendering itself is
-`renderApplication()` from `@lipi/platform-server`.
+`renderApplication()` from `@lipijs/platform-server`.
 
 No dependencies (Vite is used through its plugin interface).
 
@@ -10,7 +10,7 @@ No dependencies (Vite is used through its plugin interface).
 
 ```ts
 // src/main.server.ts
-import { renderApplication } from '@lipi/platform-server';
+import { renderApplication } from '@lipijs/platform-server';
 
 export function render(url: string, document: string) {
   return renderApplication(AppComponent, { url, document, providers: appProviders() });
@@ -43,7 +43,7 @@ lipi build --ssr src/main.server.ts   # dist/client + dist/server
 ```js
 // server.mjs
 import { createServer } from 'node:http';
-import { createRequestHandler } from '@lipi/ssr';
+import { createRequestHandler } from '@lipijs/ssr';
 import { render } from './dist/server/main.server.js';
 
 const handler = createRequestHandler({

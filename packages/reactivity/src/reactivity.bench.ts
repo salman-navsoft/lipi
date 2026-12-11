@@ -1,5 +1,5 @@
 /**
- * Micro-benchmarks for @lipi/reactivity. Run with `pnpm bench`.
+ * Micro-benchmarks for @lipijs/reactivity. Run with `pnpm bench`.
  * These measure LIPI alone; they are not comparisons with other libraries.
  *
  * Each `test` groups related cases with `bench.compare`, which prints one
@@ -7,7 +7,7 @@
  */
 import { test } from 'vitest';
 // Imported by package name so the bench config resolves it to the built output.
-import { batch, computed, effect, signal, type Signal } from '@lipi/reactivity';
+import { batch, computed, effect, signal, type Signal } from '@lipijs/reactivity';
 
 let sink = 0;
 

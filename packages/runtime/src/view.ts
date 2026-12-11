@@ -2,8 +2,8 @@
  * Views: a rendered piece of DOM (a contiguous range of sibling nodes) plus
  * the owner scope of its effects, listeners and child views.
  */
-import { untracked } from '@lipi/reactivity';
-import { createOwner, disposeOwner, runWithOwner, type Owner } from '@lipi/reactivity/internal';
+import { untracked } from '@lipijs/reactivity';
+import { createOwner, disposeOwner, runWithOwner, type Owner } from '@lipijs/reactivity/internal';
 import { beginView, endView, recordViewStart, type ViewPlace } from './hydration.js';
 
 const FRAGMENT_NODE = 11;
@@ -99,7 +99,7 @@ interface LeaveAnimation {
   readonly run: () => Promise<void>;
 }
 
-/** Leave animations of live elements (registered by @lipi/animations). */
+/** Leave animations of live elements (registered by @lipijs/animations). */
 const leaveAnimations = new Set<LeaveAnimation>();
 
 /**

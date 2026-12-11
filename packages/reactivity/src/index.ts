@@ -1,7 +1,7 @@
 /**
- * @lipi/reactivity — fine-grained reactive engine.
+ * @lipijs/reactivity — fine-grained reactive engine.
  *
- * Public API. Runtime integration hooks live in `@lipi/reactivity/internal`
+ * Public API. Runtime integration hooks live in `@lipijs/reactivity/internal`
  * and are not part of the stable API.
  */
 export {
@@ -30,5 +30,5 @@ export {
   type ResourceStatus,
 } from './resource.js';
 
-/** Version of this package. All @lipi/* packages are versioned in lockstep. */
+/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

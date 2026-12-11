@@ -1,4 +1,4 @@
-import { Component, DestroyRef, Injectable, InjectionToken, inject, signal } from '@lipi/core';
+import { Component, DestroyRef, Injectable, InjectionToken, inject, signal } from '@lipijs/core';
 
 export const GREETING = new InjectionToken<string>('GREETING');
 

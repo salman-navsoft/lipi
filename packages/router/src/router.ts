@@ -17,8 +17,8 @@ import {
   type Provider,
   type Signal,
   type Type,
-} from '@lipi/core';
-import { getComponentDef } from '@lipi/core/internal';
+} from '@lipijs/core';
+import { getComponentDef } from '@lipijs/core/internal';
 import { createUrlTree, type UrlCreationOptions } from './commands.js';
 import {
   hasComponent,

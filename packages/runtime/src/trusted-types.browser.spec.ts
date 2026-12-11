@@ -5,8 +5,8 @@
  * `lipi#unsafe-bypass`).
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { DomSanitizer } from '@lipi/core';
-import { createOwner, runWithOwner } from '@lipi/reactivity/internal';
+import { DomSanitizer } from '@lipijs/core';
+import { createOwner, runWithOwner } from '@lipijs/reactivity/internal';
 import {
   bindAttribute,
   bindProperty,

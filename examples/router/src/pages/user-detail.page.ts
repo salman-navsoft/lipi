@@ -1,5 +1,5 @@
-import { Component, computed, inject } from '@lipi/core';
-import { ActivatedRoute, RouterLink } from '@lipi/router';
+import { Component, computed, inject } from '@lipijs/core';
+import { ActivatedRoute, RouterLink } from '@lipijs/router';
 import type { User } from '../users.service.js';
 
 /** Reused while moving between users: only the route signals change. */

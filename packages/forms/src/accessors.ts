@@ -12,7 +12,7 @@ import {
   input,
   untracked,
   type Provider,
-} from '@lipi/core';
+} from '@lipijs/core';
 
 /**
  * Connects a control to a view. Implement it on a component (and provide it

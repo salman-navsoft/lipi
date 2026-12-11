@@ -1,16 +1,16 @@
-# @lipi/router
+# @lipijs/router
 
 Client-side routing: route matching, `<router-outlet>`, `routerLink`,
 guards, resolvers, lazy loading and history integration. Route state is
 exposed as signals.
 
-Dependencies: `@lipi/core`, `@lipi/runtime`.
+Dependencies: `@lipijs/core`, `@lipijs/runtime`.
 
 ## Setup
 
 ```ts
-import { bootstrapApplication } from '@lipi/platform-browser';
-import { provideRouter, type Routes } from '@lipi/router';
+import { bootstrapApplication } from '@lipijs/platform-browser';
+import { provideRouter, type Routes } from '@lipijs/router';
 
 const routes: Routes = [
   { path: '', component: HomePage, pathMatch: 'full' },

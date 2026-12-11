@@ -1,5 +1,5 @@
-import { Component, computed, inject, signal } from '@lipi/core';
-import { ActivatedRoute, Router } from '@lipi/router';
+import { Component, computed, inject, signal } from '@lipijs/core';
+import { ActivatedRoute, Router } from '@lipijs/router';
 import { AuthService } from '../auth.service.js';
 
 @Component({

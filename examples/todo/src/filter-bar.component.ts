@@ -1,4 +1,4 @@
-import { Component, model } from '@lipi/core';
+import { Component, model } from '@lipijs/core';
 import type { Filter } from './todo.js';
 
 /** Two-way bindable filter: `<app-filter-bar [(filter)]="…" />`. */

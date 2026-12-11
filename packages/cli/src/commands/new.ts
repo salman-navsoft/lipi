@@ -21,7 +21,7 @@ export const newCommand: Command = {
   usage: 'lipi new <name> [options]',
   options: {
     directory: { type: 'string', description: 'Directory to create (default: the name)' },
-    router: { type: 'boolean', description: 'Add @lipi/router with two pages (one lazy)' },
+    router: { type: 'boolean', description: 'Add @lipijs/router with two pages (one lazy)' },
     prefix: { type: 'string', description: "Selector prefix for components (default: 'app')" },
     'package-manager': {
       type: 'string',
@@ -33,7 +33,7 @@ export const newCommand: Command = {
     'lipi-source': {
       type: 'string',
       hidden: true,
-      description: 'Link @lipi/* packages from a LIPI repository checkout (for development)',
+      description: 'Link @lipijs/* packages from a LIPI repository checkout (for development)',
     },
   },
   async run({ positionals, options }, ctx) {

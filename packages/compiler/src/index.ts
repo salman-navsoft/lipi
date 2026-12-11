@@ -1,5 +1,5 @@
 /**
- * @lipi/compiler — public entry point of the LIPI template compiler.
+ * @lipijs/compiler — public entry point of the LIPI template compiler.
  *
  * - `lipi()`: the Vite plugin applications use.
  * - `compileFile()`: compile one TypeScript module (used by the plugin).
@@ -21,7 +21,7 @@ export {
   type ExpressionMode,
   type ParsedTemplate,
   type ParseTemplateOptions,
-} from '@lipi/compiler-parser';
+} from '@lipijs/compiler-parser';
 export { formatDiagnostic } from './format.js';
 export {
   checkProject,
@@ -40,7 +40,7 @@ export {
   type SourceLocation,
   type Span,
   type TemplateNode,
-} from '@lipi/compiler-ast';
+} from '@lipijs/compiler-ast';
 
-/** Version of this package. All @lipi/* packages are versioned in lockstep. */
+/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

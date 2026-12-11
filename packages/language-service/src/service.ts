@@ -11,8 +11,8 @@
 import { readFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import ts from 'typescript';
-import type { CompilerDiagnostic, CompilerHost } from '@lipi/compiler';
-import { readPackageMetadataFile, TEMPLATE_TYPE_ERROR } from '@lipi/compiler';
+import type { CompilerDiagnostic, CompilerHost } from '@lipijs/compiler';
+import { readPackageMetadataFile, TEMPLATE_TYPE_ERROR } from '@lipijs/compiler';
 import {
   analyzeFile,
   augmentFile,
@@ -24,7 +24,7 @@ import {
   type AnalyzedComponent,
   type AugmentedFile,
   type InsertedBlock,
-} from '@lipi/compiler/internal';
+} from '@lipijs/compiler/internal';
 
 /** Options for `LanguageService`. */
 export interface LanguageServiceOptions {

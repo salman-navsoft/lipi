@@ -1,8 +1,8 @@
 /**
  * Work the application is waiting for, which defines when it is stable.
  */
-import { Injectable } from '@lipi/di';
-import { computed, signal, untracked, type Signal } from '@lipi/reactivity';
+import { Injectable } from '@lipijs/di';
+import { computed, signal, untracked, type Signal } from '@lipijs/reactivity';
 
 /**
  * Work the application is waiting for (navigation, HTTP requests). The

@@ -1,5 +1,5 @@
 /**
- * @lipi/http — an HTTP client on `fetch`: interceptors, cancellation,
+ * @lipijs/http — an HTTP client on `fetch`: interceptors, cancellation,
  * timeouts, XSRF protection and signal-based `httpResource()`.
  */
 export { FetchBackend, HTTP_FETCH, HttpBackend } from './backend.js';
@@ -36,5 +36,5 @@ export {
   type HttpResourceRequest,
 } from './resource.js';
 
-/** Version of this package. All @lipi/* packages are versioned in lockstep. */
+/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

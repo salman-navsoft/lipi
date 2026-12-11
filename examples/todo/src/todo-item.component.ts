@@ -1,4 +1,4 @@
-import { Component, input, output } from '@lipi/core';
+import { Component, input, output } from '@lipijs/core';
 import type { Todo } from './todo.js';
 
 /** One row of the list. Its host is the `<li>` it is placed on (attribute selector). */

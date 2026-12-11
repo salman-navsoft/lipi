@@ -6,17 +6,17 @@
  */
 import { dirname, resolve } from 'node:path';
 import ts from 'typescript';
-import { SourceFile, type Diagnostic, type TemplateNode } from '@lipi/compiler-ast';
+import { SourceFile, type Diagnostic, type TemplateNode } from '@lipijs/compiler-ast';
 import {
   analyzeTemplate,
   collectContentSlots,
   type ScopeComponent,
   type ScopePipe,
   type TemplateAnalysis,
-} from '@lipi/compiler-analysis';
-import { generateTemplate, scopeCss } from '@lipi/compiler-codegen';
-import { flattenContainers, optimizeTemplate } from '@lipi/compiler-optimizer';
-import { parseTemplate } from '@lipi/compiler-parser';
+} from '@lipijs/compiler-analysis';
+import { generateTemplate, scopeCss } from '@lipijs/compiler-codegen';
+import { flattenContainers, optimizeTemplate } from '@lipijs/compiler-optimizer';
+import { parseTemplate } from '@lipijs/compiler-parser';
 import {
   findComponents,
   findDeclarationGroups,
@@ -506,11 +506,11 @@ export function compileFile(
 
   if (compiled.length > 0) {
     const imports = [
-      `import { defineComponent as $$defineComponent, setComponentDef as $$setComponentDef } from '@lipi/core/internal';`,
+      `import { defineComponent as $$defineComponent, setComponentDef as $$setComponentDef } from '@lipijs/core/internal';`,
     ];
     if (coreImports.size > 0) {
       imports.push(
-        `import { ${[...coreImports].map((n) => `${n} as $$${n}`).join(', ')} } from '@lipi/core';`,
+        `import { ${[...coreImports].map((n) => `${n} as $$${n}`).join(', ')} } from '@lipijs/core';`,
       );
     }
     if (runtimeImports.size > 0) {
@@ -518,11 +518,11 @@ export function compileFile(
         `import { ${[...runtimeImports]
           .sort()
           .map((n) => `${n} as $$${n}`)
-          .join(', ')} } from '@lipi/runtime';`,
+          .join(', ')} } from '@lipijs/runtime';`,
       );
     }
     // Appended after the original code so the TypeScript source map stays valid.
-    js += `\n// ---- compiled by @lipi/compiler ----\n${imports.join('\n')}\n${compiled.map((c) => c.code).join('\n')}\n`;
+    js += `\n// ---- compiled by @lipijs/compiler ----\n${imports.join('\n')}\n${compiled.map((c) => c.code).join('\n')}\n`;
   }
 
   return {

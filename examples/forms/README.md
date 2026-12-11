@@ -1,6 +1,6 @@
 # forms example
 
-Two forms built with `@lipi/forms`:
+Two forms built with `@lipijs/forms`:
 
 - **Sign up (reactive):**
   - validators, including an async "username taken" check that is cancelled while you type;
@@ -10,6 +10,6 @@ Two forms built with `@lipi/forms`:
 
 ```bash
 pnpm build                                   # once: builds the compiler used by vite.config.ts
-pnpm --filter @lipi/example-forms dev        # http://localhost:5173
-pnpm --filter @lipi/example-forms build
+pnpm --filter @lipijs/example-forms dev        # http://localhost:5173
+pnpm --filter @lipijs/example-forms build
 ```

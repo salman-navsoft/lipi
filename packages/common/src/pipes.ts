@@ -2,7 +2,7 @@
  * Built-in pipes. Number and date formatting use the platform's `Intl` APIs
  * with the locale from `LOCALE_ID` (default 'en-US') unless one is passed.
  */
-import { InjectionToken, Pipe, inject, type PipeTransform } from '@lipi/core';
+import { InjectionToken, Pipe, inject, type PipeTransform } from '@lipijs/core';
 
 /** A value's own string form, as `{{ value }}` would show it. */
 function text(value: unknown): string {

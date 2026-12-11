@@ -1,9 +1,9 @@
 /** The devtools panel in Chrome: real keyboard shortcut, visible panel, live details. */
 import { afterEach, expect, it } from 'vitest';
 import { userEvent } from 'vitest/browser';
-import { Component, signal } from '@lipi/core';
-import { enableDevtools } from '@lipi/devtools';
-import { createComponent, type ComponentRef } from '@lipi/runtime';
+import { Component, signal } from '@lipijs/core';
+import { enableDevtools } from '@lipijs/devtools';
+import { createComponent, type ComponentRef } from '@lipijs/runtime';
 
 @Component({
   selector: 'x-dev-counter',

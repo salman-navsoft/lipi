@@ -4,7 +4,7 @@
  */
 import { test } from 'vitest';
 // Imported by package name so the bench config resolves it to the built output.
-import { parseTemplate } from '@lipi/compiler-parser';
+import { parseTemplate } from '@lipijs/compiler-parser';
 
 /** ~100 lines: the "typical template" of the ARCHITECTURE §11 budget. */
 function typicalTemplate(): string {

@@ -3,9 +3,9 @@
  * (Separate modules for PendingTasks and TransferState let bundlers drop
  * what an application doesn't use.)
  */
-import { InjectionToken } from '@lipi/di';
+import { InjectionToken } from '@lipijs/di';
 
-/** Where the application runs. `@lipi/platform-server` provides `'server'`. */
+/** Where the application runs. `@lipijs/platform-server` provides `'server'`. */
 export const PLATFORM = new InjectionToken<'browser' | 'server'>('PLATFORM', {
   providedIn: 'root',
   factory: () => 'browser',

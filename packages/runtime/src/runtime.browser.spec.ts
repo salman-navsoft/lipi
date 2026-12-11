@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { signal } from '@lipi/reactivity';
-import { createOwner, disposeOwner, runWithOwner, type Owner } from '@lipi/reactivity/internal';
+import { signal } from '@lipijs/reactivity';
+import { createOwner, disposeOwner, runWithOwner, type Owner } from '@lipijs/reactivity/internal';
 import {
   bindClass,
   bindProperty,

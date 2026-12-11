@@ -9,7 +9,7 @@ import {
   ViewContainerRef,
   type Provider,
   type Type,
-} from '@lipi/core';
+} from '@lipijs/core';
 import {
   createDirectiveInstance,
   HOST_COMPONENT,
@@ -17,7 +17,7 @@ import {
   requirePipeDef,
   type ComponentHandle,
   type RenderContext,
-} from '@lipi/core/internal';
+} from '@lipijs/core/internal';
 import {
   batch,
   effect,
@@ -25,8 +25,8 @@ import {
   signal,
   untracked,
   type WritableSignal,
-} from '@lipi/core';
-import { addCleanup, getActiveOwner, runWithOwner, type Owner } from '@lipi/reactivity/internal';
+} from '@lipijs/core';
+import { addCleanup, getActiveOwner, runWithOwner, type Owner } from '@lipijs/reactivity/internal';
 import {
   anchorParent,
   destroyView,

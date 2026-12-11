@@ -1,5 +1,5 @@
 /**
- * @lipi/language-service — editor support for LIPI templates.
+ * @lipijs/language-service — editor support for LIPI templates.
  *
  * - `LanguageService`: diagnostics, hover, definition and completion for one project.
  * - `startServer()`: the same over the Language Server Protocol

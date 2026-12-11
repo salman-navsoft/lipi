@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`compileFile > compiles the counter template to direct DOM instructions 1`] = `
-"import { Component, signal } from '@lipi/core';
+"import { Component, signal } from '@lipijs/core';
 export class CounterComponent {
     title = 'Welcome to LIPI';
     count = signal(0);
@@ -9,9 +9,9 @@ export class CounterComponent {
 }
 $$setComponentDef($$defineComponent(CounterComponent, { template: "", selector: "app-counter" }, { render: CounterComponent_render, styles: [], scopeId: "s7vpbn" }));
 
-// ---- compiled by @lipi/compiler ----
-import { defineComponent as $$defineComponent, setComponentDef as $$setComponentDef } from '@lipi/core/internal';
-import { bindText as $$bindText, ifBlock as $$ifBlock, listen as $$listen, str as $$str, template as $$template } from '@lipi/runtime';
+// ---- compiled by @lipijs/compiler ----
+import { defineComponent as $$defineComponent, setComponentDef as $$setComponentDef } from '@lipijs/core/internal';
+import { bindText as $$bindText, ifBlock as $$ifBlock, listen as $$listen, str as $$str, template as $$template } from '@lipijs/runtime';
 const $$CounterComponent_tpl1 = $$template("<div _lipi-c-s7vpbn><h1 _lipi-c-s7vpbn> </h1><h2 _lipi-c-s7vpbn> </h2><button _lipi-c-s7vpbn>Increase</button><!></div>");
 const $$CounterComponent_tpl10 = $$template("<p _lipi-c-s7vpbn>Maximum reached!</p>");
 function CounterComponent_render($$ctx, $$c) {

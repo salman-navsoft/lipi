@@ -1,5 +1,5 @@
-import { Injectable, inject, signal } from '@lipi/core';
-import { Router, type CanActivateFn } from '@lipi/router';
+import { Injectable, inject, signal } from '@lipijs/core';
+import { Router, type CanActivateFn } from '@lipijs/router';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

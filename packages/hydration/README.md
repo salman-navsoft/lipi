@@ -1,11 +1,11 @@
-# @lipi/hydration
+# @lipijs/hydration
 
 Reuses server-rendered DOM in the browser instead of re-creating it.
 
-Dependencies: `@lipi/core`, `@lipi/runtime`.
+Dependencies: `@lipijs/core`, `@lipijs/runtime`.
 
 ```ts
-import { provideClientHydration } from '@lipi/hydration';
+import { provideClientHydration } from '@lipijs/hydration';
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -16,7 +16,7 @@ bootstrapApplication(AppComponent, {
 });
 ```
 
-When the page was rendered by `@lipi/platform-server`, the application
+When the page was rendered by `@lipijs/platform-server`, the application
 claims the existing nodes, attaching bindings and listeners to them. The
 page doesn't flash, the elements stay the same, and the browser makes no
 duplicate data requests when `withHttpTransferCache()` is on. Without

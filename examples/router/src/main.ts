@@ -1,4 +1,4 @@
-import { bootstrapApplication } from '@lipi/platform-browser';
+import { bootstrapApplication } from '@lipijs/platform-browser';
 import { AppComponent } from './app.component.js';
 import { appProviders } from './app.config.js';
 

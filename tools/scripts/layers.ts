@@ -50,19 +50,19 @@ export const ALLOWED_EXTERNAL_DEPS: Readonly<Record<string, readonly string[]>> 
 
 /** What the checker needs to know about one workspace package. */
 export interface PackageInfo {
-  /** Directory name, e.g. `router` for `@lipi/router`. */
+  /** Directory name, e.g. `router` for `@lipijs/router`. */
   name: string;
-  /** Names of `@lipi/*` dependencies (without scope) from package.json. */
+  /** Names of `@lipijs/*` dependencies (without scope) from package.json. */
   lipiDeps: string[];
-  /** Non-`@lipi` entries of `dependencies` and `peerDependencies`. */
+  /** Non-`@lipijs` entries of `dependencies` and `peerDependencies`. */
   externalDeps: string[];
   /** Directory names referenced from tsconfig.json `references`. */
   tsReferences: string[];
-  /** `@lipi/*` packages (without scope) imported from production source files. */
+  /** `@lipijs/*` packages (without scope) imported from production source files. */
   importedLipi: string[];
-  /** `@lipi/*` packages imported from tests/benchmarks (may also use devDependencies). */
+  /** `@lipijs/*` packages imported from tests/benchmarks (may also use devDependencies). */
   testImportedLipi?: string[];
-  /** `@lipi/*` devDependencies (without scope). */
+  /** `@lipijs/*` devDependencies (without scope). */
   lipiDevDeps?: string[];
 }
 
@@ -75,13 +75,13 @@ function isAllowedEdge(from: string, to: string): string | null {
   if (fromRt !== undefined && toRt !== undefined) {
     if (toRt < fromRt) return null;
     if (SAME_LAYER_EXCEPTIONS.some(([a, b]) => a === from && b === to)) return null;
-    return `@lipi/${from} (layer ${fromRt}) must not depend on @lipi/${to} (layer ${toRt})`;
+    return `@lipijs/${from} (layer ${fromRt}) must not depend on @lipijs/${to} (layer ${toRt})`;
   }
   if (fromBuild !== -1 && toBuild !== -1) {
     if (toBuild < fromBuild) return null;
-    return `@lipi/${from} must not depend on @lipi/${to} (build packages may only depend on earlier stages)`;
+    return `@lipijs/${from} must not depend on @lipijs/${to} (build packages may only depend on earlier stages)`;
   }
-  return `@lipi/${from} must not depend on @lipi/${to} (compiler and runtime packages are independent, ADR-003)`;
+  return `@lipijs/${from} must not depend on @lipijs/${to} (compiler and runtime packages are independent, ADR-003)`;
 }
 
 /** Returns human-readable violations; an empty array means the workspace is valid. */
@@ -91,13 +91,13 @@ export function findLayerViolations(packages: readonly PackageInfo[]): string[] 
 
   for (const pkg of packages) {
     if (RUNTIME_LAYERS[pkg.name] === undefined && !BUILD_ORDER.includes(pkg.name)) {
-      errors.push(`@lipi/${pkg.name} is not assigned to a layer in tools/scripts/layers.ts`);
+      errors.push(`@lipijs/${pkg.name} is not assigned to a layer in tools/scripts/layers.ts`);
       continue;
     }
 
     for (const dep of pkg.lipiDeps) {
       if (!known.has(dep)) {
-        errors.push(`@lipi/${pkg.name} depends on unknown package @lipi/${dep}`);
+        errors.push(`@lipijs/${pkg.name} depends on unknown package @lipijs/${dep}`);
         continue;
       }
       const problem = isAllowedEdge(pkg.name, dep);
@@ -107,14 +107,14 @@ export function findLayerViolations(packages: readonly PackageInfo[]): string[] 
     const allowedExternal = ALLOWED_EXTERNAL_DEPS[pkg.name] ?? [];
     for (const ext of pkg.externalDeps) {
       if (!allowedExternal.includes(ext)) {
-        errors.push(`@lipi/${pkg.name} has disallowed third-party dependency '${ext}' (ADR-015)`);
+        errors.push(`@lipijs/${pkg.name} has disallowed third-party dependency '${ext}' (ADR-015)`);
       }
     }
 
     for (const imported of pkg.importedLipi) {
       if (imported !== pkg.name && !pkg.lipiDeps.includes(imported)) {
         errors.push(
-          `@lipi/${pkg.name} imports @lipi/${imported} without declaring it in package.json`,
+          `@lipijs/${pkg.name} imports @lipijs/${imported} without declaring it in package.json`,
         );
       }
     }
@@ -126,7 +126,7 @@ export function findLayerViolations(packages: readonly PackageInfo[]): string[] 
         !(pkg.lipiDevDeps ?? []).includes(imported)
       ) {
         errors.push(
-          `@lipi/${pkg.name} tests import @lipi/${imported} without declaring it in package.json (dependencies or devDependencies)`,
+          `@lipijs/${pkg.name} tests import @lipijs/${imported} without declaring it in package.json (dependencies or devDependencies)`,
         );
       }
     }
@@ -135,7 +135,7 @@ export function findLayerViolations(packages: readonly PackageInfo[]): string[] 
     const refs = [...pkg.tsReferences].sort();
     if (deps.join(',') !== refs.join(',')) {
       errors.push(
-        `@lipi/${pkg.name}: tsconfig references [${refs.join(', ')}] do not match package.json dependencies [${deps.join(', ')}]`,
+        `@lipijs/${pkg.name}: tsconfig references [${refs.join(', ')}] do not match package.json dependencies [${deps.join(', ')}]`,
       );
     }
   }

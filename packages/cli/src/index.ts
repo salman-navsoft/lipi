@@ -1,5 +1,5 @@
 /**
- * @lipi/cli — the `lipi` command-line tool. The package also exports
+ * @lipijs/cli — the `lipi` command-line tool. The package also exports
  * `defineConfig` for `lipi.config.ts`, and `run` for running commands from
  * code.
  */

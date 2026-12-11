@@ -16,7 +16,7 @@ export interface Framework {
 /** Every benchmark app. An app is used only if its directory exists. */
 export const FRAMEWORKS: readonly Framework[] = [
   { id: 'vanilla', name: 'Vanilla JS', versionPackage: null },
-  { id: 'lipi', name: 'LIPI', versionPackage: '@lipi/core' },
+  { id: 'lipi', name: 'LIPI', versionPackage: '@lipijs/core' },
   { id: 'angular', name: 'Angular', versionPackage: '@angular/core' },
   { id: 'react', name: 'React', versionPackage: 'react' },
   { id: 'vue', name: 'Vue', versionPackage: 'vue' },
@@ -42,5 +42,5 @@ export function frameworkVersion(framework: Framework): string {
     'package.json',
   );
   const { version } = JSON.parse(readFileSync(manifest, 'utf8')) as { version: string };
-  return framework.versionPackage.startsWith('@lipi/') ? `${version} (workspace)` : version;
+  return framework.versionPackage.startsWith('@lipijs/') ? `${version} (workspace)` : version;
 }

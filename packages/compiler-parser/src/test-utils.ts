@@ -3,7 +3,7 @@
  * package build.
  * @internal
  */
-import type { AnyTemplateNode, Expression, Span, TemplateNode } from '@lipi/compiler-ast';
+import type { AnyTemplateNode, Expression, Span, TemplateNode } from '@lipijs/compiler-ast';
 
 /** Prints an expression fully parenthesized, so precedence is visible. */
 export function printExpr(e: Expression): string {

@@ -1,12 +1,12 @@
-# @lipi/platform-server
+# @lipijs/platform-server
 
 Renders LIPI applications to HTML on the server (Node ≥ 22.18), with
-markers that let `@lipi/hydration` reuse the DOM in the browser.
+markers that let `@lipijs/hydration` reuse the DOM in the browser.
 
-Dependencies: `@lipi/core`, `@lipi/runtime`, `@lipi/reactivity`.
+Dependencies: `@lipijs/core`, `@lipijs/runtime`, `@lipijs/reactivity`.
 
 ```ts
-import { renderApplication } from '@lipi/platform-server';
+import { renderApplication } from '@lipijs/platform-server';
 
 const { html, status, headers } = await renderApplication(AppComponent, {
   url: 'https://example.com/users/1', // absolute: relative HTTP requests resolve against it

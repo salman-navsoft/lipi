@@ -1,10 +1,10 @@
-# @lipi/di
+# @lipijs/di
 
 Hierarchical dependency injection. Applications normally import it through
-`@lipi/core`.
+`@lipijs/core`.
 
 ```ts
-import { Component, Injectable, InjectionToken, inject, DestroyRef } from '@lipi/core';
+import { Component, Injectable, InjectionToken, inject, DestroyRef } from '@lipijs/core';
 
 export const API_URL = new InjectionToken<string>('API_URL');
 

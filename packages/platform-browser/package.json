@@ -1,5 +1,5 @@
 {
-  "name": "@lipi/platform-browser",
+  "name": "@lipijs/platform-browser",
   "version": "0.1.0",
   "description": "Browser bootstrap: bootstrapApplication().",
   "license": "MIT",
@@ -7,7 +7,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@lipi/source": "./src/index.ts",
+      "@lipijs/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
@@ -20,9 +20,9 @@
     "node": ">=22.18.0"
   },
   "dependencies": {
-    "@lipi/runtime": "workspace:*",
-    "@lipi/core": "workspace:*",
-    "@lipi/reactivity": "workspace:*"
+    "@lipijs/runtime": "workspace:*",
+    "@lipijs/core": "workspace:*",
+    "@lipijs/reactivity": "workspace:*"
   },
   "lipi": {
     "stability": "experimental"

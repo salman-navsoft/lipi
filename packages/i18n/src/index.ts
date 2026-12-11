@@ -1,5 +1,5 @@
 /**
- * @lipi/i18n — translations with a reactive locale.
+ * @lipijs/i18n — translations with a reactive locale.
  *
  * ```ts
  * bootstrapApplication(App, {
@@ -28,7 +28,7 @@ import {
   type PipeTransform,
   type Provider,
   type Signal,
-} from '@lipi/core';
+} from '@lipijs/core';
 import {
   formatMessage,
   MessageSyntaxError,
@@ -217,5 +217,5 @@ export class TranslatePipe implements PipeTransform {
   }
 }
 
-/** Version of this package. All @lipi/* packages are versioned in lockstep. */
+/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

@@ -12,10 +12,10 @@ import {
   type Provider,
   type ServerResponseInit,
   type Type,
-} from '@lipi/core';
-import { requireComponentDef, TRANSFER_STATE_ID } from '@lipi/core/internal';
-import { createOwner, disposeOwner } from '@lipi/reactivity/internal';
-import { createComponent, SERVER_HOOKS, type ServerHooks } from '@lipi/runtime';
+} from '@lipijs/core';
+import { requireComponentDef, TRANSFER_STATE_ID } from '@lipijs/core/internal';
+import { createOwner, disposeOwner } from '@lipijs/reactivity/internal';
+import { createComponent, SERVER_HOOKS, type ServerHooks } from '@lipijs/runtime';
 import {
   COMMENT_NODE,
   parseDocument,

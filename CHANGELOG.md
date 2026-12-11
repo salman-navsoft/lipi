@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the `@lipi/*` packages. The packages are versioned
+All notable changes to the `@lipijs/*` packages. The packages are versioned
 together (one version for all). The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/) from 1.0.0 on.
@@ -19,58 +19,58 @@ and in each package README.
   building): template expressions, blocks, pipes, inputs, outputs and
   references are type-checked against the component classes; errors are
   reported as `LIPI-2030` in the template.
-- **Editor support** (`@lipi/language-service`): a Language Server
+- **Editor support** (`@lipijs/language-service`): a Language Server
   Protocol server (`lipi-language-server`) and library with template
   diagnostics as you type, hover, go-to-definition and completion.
   An experimental VS Code extension (`editors/vscode`, not published)
   starts the workspace's server.
 
-- **Reactivity** (`@lipi/reactivity`, re-exported by `@lipi/core`):
+- **Reactivity** (`@lipijs/reactivity`, re-exported by `@lipijs/core`):
   `signal`, `computed`, `effect`, `batch`, `untracked`, `resource()` with
   abort and race handling; glitch-free, synchronous propagation.
-- **Components** (`@lipi/core`): standard-decorator `@Component`,
+- **Components** (`@lipijs/core`): standard-decorator `@Component`,
   `@Directive`, `@Pipe`, `@Injectable`; signal inputs (`input`,
   `input.required`, transforms, aliases), `output`, `model`; lifecycle hooks;
   `ElementRef`, `TemplateRef`, `ViewContainerRef`; content projection;
   scoped styles.
-- **Dependency injection** (`@lipi/di`): hierarchical injectors,
+- **Dependency injection** (`@lipijs/di`): hierarchical injectors,
   `InjectionToken`, class/value/factory/existing and multi providers,
   `inject()` with options, `DestroyRef`, `forwardRef`.
-- **Template compiler** (`@lipi/compiler`): its own parser and analyzer,
+- **Template compiler** (`@lipijs/compiler`): its own parser and analyzer,
   `@if`/`@for`/`@switch`/`@let` blocks, bindings and events, pipes,
   compile-time errors with codes and hints, a Vite plugin (`lipi()`), and
   output that updates the DOM directly (no Virtual DOM, no zone.js).
-- **Built-ins** (`@lipi/common`): `NgIf`, `NgFor`, `NgClass`, `NgStyle`,
+- **Built-ins** (`@lipijs/common`): `NgIf`, `NgFor`, `NgClass`, `NgStyle`,
   `NgSwitch`, `NgTemplateOutlet`; uppercase, lowercase, titlecase, json,
   slice, keyvalue, number, percent, currency and date pipes.
-- **Router** (`@lipi/router`): nested routes, parameters, redirects,
+- **Router** (`@lipijs/router`): nested routes, parameters, redirects,
   wildcard routes, lazy `loadComponent`/`loadChildren`, guards
   (`canActivate`, `canActivateChild`, `canDeactivate`, `canMatch`),
   resolvers, `RouterLink`, `RouterLinkActive`, navigation events, browser,
   hash and memory history.
-- **Forms** (`@lipi/forms`): signal-based `FormControl`, `FormGroup`,
+- **Forms** (`@lipijs/forms`): signal-based `FormControl`, `FormGroup`,
   `FormArray`; validators and async validators; reactive and
   template-driven (`ngModel`) directives; value accessors for every native
   control.
-- **HTTP** (`@lipi/http`): fetch-based `HttpClient`, functional
+- **HTTP** (`@lipijs/http`): fetch-based `HttpClient`, functional
   interceptors, cancellation and timeouts, XSRF protection, `httpResource()`,
-  a testing backend (`@lipi/http/testing`).
-- **Server rendering** (`@lipi/platform-server`, `@lipi/ssr`,
-  `@lipi/hydration`): `renderApplication()` with a server DOM,
+  a testing backend (`@lipijs/http/testing`).
+- **Server rendering** (`@lipijs/platform-server`, `@lipijs/ssr`,
+  `@lipijs/hydration`): `renderApplication()` with a server DOM,
   `TransferState`, `PendingTasks`, route-aware rendering with status codes,
   hydration that reuses the server's DOM, a Vite dev plugin and a production
   request handler.
 - **Security**: compile-time security contexts, an allowlist HTML
   sanitizer, URL checks, `DomSanitizer`, Trusted Types policies.
-- **Testing** (`@lipi/testing`): `render()`, `TestBed`, router testing
+- **Testing** (`@lipijs/testing`): `render()`, `TestBed`, router testing
   helpers.
-- **Animations** (`@lipi/animations`): `animateEnter`/`animateLeave` with CSS
+- **Animations** (`@lipijs/animations`): `animateEnter`/`animateLeave` with CSS
   classes or Web Animations.
-- **i18n** (`@lipi/i18n`): ICU messages (plural, select), a `translate`
+- **i18n** (`@lipijs/i18n`): ICU messages (plural, select), a `translate`
   pipe, runtime locale switching, `lipi i18n extract`.
-- **Devtools** (`@lipi/devtools`): an in-page component inspector, removed
+- **Devtools** (`@lipijs/devtools`): an in-page component inspector, removed
   from production builds.
-- **CLI** (`@lipi/cli`): `new`, `serve`, `build` (size report and budgets,
+- **CLI** (`@lipijs/cli`): `new`, `serve`, `build` (size report and budgets,
   `--ssr`), `generate`, `test`, `lint`, `analyze`, `update`, `i18n extract`.
 - **Documentation**: [GETTING_STARTED.md](GETTING_STARTED.md),
   [INSTALLATION.md](INSTALLATION.md), [API_REFERENCE.md](API_REFERENCE.md),
@@ -81,20 +81,20 @@ and in each package README.
 
 Found and fixed in the pre-release audit (none of this was ever published):
 
-- **SSR request targets** (`@lipi/ssr`): `GET http://other.host/…`,
+- **SSR request targets** (`@lipijs/ssr`): `GET http://other.host/…`,
   `//other.host/…` or `/\other.host/…` could make the server render (and
   fetch data for) a URL on another host. Only path targets are accepted
   now (others get 400); the dev middleware applies the same rule.
 - **SSR page shell**: `/index.html/`, `/%69ndex.html` or `//index.html`
   served the unrendered `index.html`.
-- **SSR serializer** (`@lipi/platform-server`): attribute values inside
+- **SSR serializer** (`@lipijs/platform-server`): attribute values inside
   `<noscript>`/`<iframe>`/`<noembed>`/`<noframes>`/`<xmp>` could end the
   element in the browser (`</noscript><img onerror>`), also from sanitized
   `[innerHTML]`; `</style>` in bound text or component CSS could end its
   `<style>`; SVG `<style>` text was not escaped. `<` and `>` are now
   escaped in attributes and comments, and `</style`/`</script` broken up.
 - **VS Code extension**: does not run in untrusted workspaces, and refuses a
-  server path outside `@lipi/language-service`.
+  server path outside `@lipijs/language-service`.
 - **Documentation**: SECURITY.md now says that templates are trusted code
   (expressions can reach globals) and what the `lipi` Trusted Types policy
   does and doesn't guarantee.

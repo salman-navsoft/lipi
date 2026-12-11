@@ -19,7 +19,7 @@ import type {
   PropertyRead,
   Span,
   UnaryOperator,
-} from '@lipi/compiler-ast';
+} from '@lipijs/compiler-ast';
 import { Code, type DiagnosticSink } from './diagnostics.js';
 import { FORBIDDEN_KEYWORDS, tokenizeExpression, type ExprToken } from './expression-lexer.js';
 import { sourceOffset, type DecodedText } from './text.js';

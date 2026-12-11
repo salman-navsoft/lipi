@@ -2,7 +2,7 @@
  * `@Directive` and `@Pipe`: definitions read by the runtime (and, statically,
  * by the compiler).
  */
-import type { Provider } from '@lipi/di';
+import type { Provider } from '@lipijs/di';
 import type { Type } from './metadata.js';
 import { parseSelector, type CssSelector } from './selector.js';
 

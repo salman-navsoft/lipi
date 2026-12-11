@@ -1,5 +1,5 @@
-import { Component, inject, signal } from '@lipi/core';
-import { I18n, TranslatePipe } from '@lipi/i18n';
+import { Component, inject, signal } from '@lipijs/core';
+import { I18n, TranslatePipe } from '@lipijs/i18n';
 
 @Component({
   selector: 'x-i18n',

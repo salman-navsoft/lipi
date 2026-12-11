@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { Element, TemplateNode } from '@lipi/compiler-ast';
-import { parseTemplate } from '@lipi/compiler-parser';
+import type { Element, TemplateNode } from '@lipijs/compiler-ast';
+import { parseTemplate } from '@lipijs/compiler-parser';
 import { constantValue, optimizeTemplate } from './index.js';
 
 function optimize(template: string, preserveWhitespace = false): TemplateNode[] {

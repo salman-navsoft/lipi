@@ -1,15 +1,15 @@
-# @lipi/http
+# @lipijs/http
 
 An HTTP client on `fetch`: typed methods, functional interceptors,
 cancellation, timeouts, XSRF protection, signal-based `httpResource()`, and
 a testing backend.
 
-Dependencies: `@lipi/core`.
+Dependencies: `@lipijs/core`.
 
 ## Setup
 
 ```ts
-import { provideHttpClient, withInterceptors } from '@lipi/http';
+import { provideHttpClient, withInterceptors } from '@lipijs/http';
 
 bootstrapApplication(App, { providers: [provideHttpClient(withInterceptors([auth]))] });
 ```
@@ -137,7 +137,7 @@ context, withCredentials, timeout }`.
 ## Testing
 
 ```ts
-import { HttpTestingController, provideHttpClientTesting } from '@lipi/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@lipijs/http/testing';
 
 const injector = createEnvironmentInjector(
   [provideHttpClient(), provideHttpClientTesting()],

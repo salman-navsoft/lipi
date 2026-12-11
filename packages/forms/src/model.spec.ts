@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
-import { computed, effect, signal } from '@lipi/core';
+import { computed, effect, signal } from '@lipijs/core';
 import {
   FormArray,
   FormControl,

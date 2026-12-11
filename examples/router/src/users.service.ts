@@ -1,5 +1,5 @@
-import { Injectable, inject } from '@lipi/core';
-import type { ResolveFn } from '@lipi/router';
+import { Injectable, inject } from '@lipijs/core';
+import type { ResolveFn } from '@lipijs/router';
 
 export interface User {
   readonly id: string;

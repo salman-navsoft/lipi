@@ -7,11 +7,11 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@lipi/core": "workspace:*",
-    "@lipi/platform-browser": "workspace:*"
+    "@lipijs/core": "workspace:*",
+    "@lipijs/platform-browser": "workspace:*"
   },
   "devDependencies": {
-    "@lipi/compiler": "workspace:*",
+    "@lipijs/compiler": "workspace:*",
     "vite": "^8.4.0"
   }
 }

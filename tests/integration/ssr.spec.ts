@@ -1,17 +1,17 @@
 // @vitest-environment jsdom
 /**
- * Server rendering (@lipi/platform-server) and client hydration
- * (@lipi/hydration) of compiled templates. The server renders with its own
+ * Server rendering (@lipijs/platform-server) and client hydration
+ * (@lipijs/hydration) of compiled templates. The server renders with its own
  * DOM; the browser side runs in jsdom.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PendingTasks } from '@lipi/core';
-import { HTTP_FETCH, provideHttpClient, withHttpTransferCache } from '@lipi/http';
-import { provideClientHydration } from '@lipi/hydration';
-import { bootstrapApplication, type ApplicationRef } from '@lipi/platform-browser';
-import { renderApplication } from '@lipi/platform-server';
-import { MemoryHistory, provideRouter } from '@lipi/router';
-import { createComponent } from '@lipi/runtime';
+import { PendingTasks } from '@lipijs/core';
+import { HTTP_FETCH, provideHttpClient, withHttpTransferCache } from '@lipijs/http';
+import { provideClientHydration } from '@lipijs/hydration';
+import { bootstrapApplication, type ApplicationRef } from '@lipijs/platform-browser';
+import { renderApplication } from '@lipijs/platform-server';
+import { MemoryHistory, provideRouter } from '@lipijs/router';
+import { createComponent } from '@lipijs/runtime';
 import { DataApp, FlatRoutedApp, RoutedApp, routes, SsrApp } from './fixtures/ssr.js';
 
 const SHELL = (tag: string) =>

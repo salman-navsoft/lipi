@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import { enableDevtools } from '@lipi/devtools';
+import { enableDevtools } from '@lipijs/devtools';
 
 if (import.meta.env.DEV) enableDevtools();
 

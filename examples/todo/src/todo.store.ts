@@ -1,4 +1,4 @@
-import { Injectable, computed, signal } from '@lipi/core';
+import { Injectable, computed, signal } from '@lipijs/core';
 import type { Todo } from './todo.js';
 
 /** Application state for the todo list, shared through dependency injection. */

@@ -1,14 +1,14 @@
-# @lipi/testing
+# @lipijs/testing
 
 Test utilities for LIPI components and services. They work with any test
 runner, in jsdom or in a real browser.
 
-Dependencies: `@lipi/core`, `@lipi/reactivity`, `@lipi/router`,
-`@lipi/runtime`.
+Dependencies: `@lipijs/core`, `@lipijs/reactivity`, `@lipijs/router`,
+`@lipijs/runtime`.
 
 ```ts
 import { afterEach, expect, it } from 'vitest';
-import { cleanup, render, TestBed } from '@lipi/testing';
+import { cleanup, render, TestBed } from '@lipijs/testing';
 
 afterEach(cleanup); // automatic when the runner exposes a global afterEach
 
@@ -44,7 +44,7 @@ Vitest config (projects created by `lipi new` already have it).
 `configure`, `overrideProvider` and `render` with `providers` must come
 before the first `render()` or `inject()` in a test (`LIPI-T001`). For HTTP,
 add `provideHttpClient(), provideHttpClientTesting()` (from
-`@lipi/http/testing`) and answer requests through `HttpTestingController`.
+`@lipijs/http/testing`) and answer requests through `HttpTestingController`.
 
 ## Error codes
 

@@ -3,7 +3,7 @@
  * signals; `value`, `status`, `errors`, `touched`, `dirty` and the derived
  * flags are signals, so templates and `computed()` track them directly.
  */
-import { batch, computed, signal, untracked, type Signal, type WritableSignal } from '@lipi/core';
+import { batch, computed, signal, untracked, type Signal, type WritableSignal } from '@lipijs/core';
 
 /**
  * A control's validation status.

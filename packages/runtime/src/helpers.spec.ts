@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { signal } from '@lipi/reactivity';
+import { signal } from '@lipijs/reactivity';
 import { keyMatches, sanitizeUrl, str, twoWaySet, unwrap } from './index.js';
 
 const key = (

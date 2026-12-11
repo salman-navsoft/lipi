@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@lipi/core';
+import { Component, computed, signal } from '@lipijs/core';
 import {
   FormArray,
   FormControl,
@@ -6,7 +6,7 @@ import {
   FormsModule,
   ReactiveFormsModule,
   Validators,
-} from '@lipi/forms';
+} from '@lipijs/forms';
 import { RatingComponent } from './rating.component.js';
 import { passwordsMatch, usernameAvailable } from './validators.js';
 

@@ -7,7 +7,7 @@
  * - `*ngFor="let item of items; let i = index; trackBy: byId"`
  *                               → let-item [ngForOf]="items" let-i="index" [ngForTrackBy]="byId"
  */
-import type { BoundAttribute, TextAttribute } from '@lipi/compiler-ast';
+import type { BoundAttribute, TextAttribute } from '@lipijs/compiler-ast';
 import { Code, type DiagnosticSink } from './diagnostics.js';
 import { parseExpression } from './expression-parser.js';
 import { slice, sourceOffset, trim, type DecodedText } from './text.js';

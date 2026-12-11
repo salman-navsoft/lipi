@@ -1,15 +1,15 @@
-# @lipi/forms
+# @lipijs/forms
 
 Reactive and template-driven forms. The form model keeps its state in
 signals: `value()`, `status()`, `errors()`, `touched()` and `dirty()` are
 read like any other signal, in templates and in `computed()`.
 
-Dependencies: `@lipi/core`.
+Dependencies: `@lipijs/core`.
 
 ## Reactive forms
 
 ```ts
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@lipi/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@lipijs/forms';
 
 @Component({
   selector: 'app-signup',

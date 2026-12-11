@@ -1,5 +1,5 @@
 {
-  "name": "@lipi/reactivity",
+  "name": "@lipijs/reactivity",
   "version": "0.1.0",
   "description": "Fine-grained reactive engine: signal, computed, effect, batch.",
   "license": "MIT",
@@ -7,12 +7,12 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@lipi/source": "./src/index.ts",
+      "@lipijs/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
     "./internal": {
-      "@lipi/source": "./src/internal.ts",
+      "@lipijs/source": "./src/internal.ts",
       "types": "./dist/internal.d.ts",
       "default": "./dist/internal.js"
     },

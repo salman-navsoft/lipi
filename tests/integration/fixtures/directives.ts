@@ -10,7 +10,7 @@ import {
   output,
   signal,
   type PipeTransform,
-} from '@lipi/core';
+} from '@lipijs/core';
 import {
   CurrencyPipe,
   DatePipe,
@@ -24,7 +24,7 @@ import {
   NgSwitchDefault,
   NgTemplateOutlet,
   UpperCasePipe,
-} from '@lipi/common';
+} from '@lipijs/common';
 
 @Injectable({ providedIn: 'root' })
 export class Palette {

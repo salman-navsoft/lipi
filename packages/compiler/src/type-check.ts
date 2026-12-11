@@ -24,8 +24,8 @@ import {
   type IfBranch,
   type Span,
   type TemplateNode,
-} from '@lipi/compiler-ast';
-import type { LocalSymbol, ScopeComponent, TemplateAnalysis } from '@lipi/compiler-analysis';
+} from '@lipijs/compiler-ast';
+import type { LocalSymbol, ScopeComponent, TemplateAnalysis } from '@lipijs/compiler-analysis';
 import {
   analyzeFile,
   type AnalyzedComponent,
@@ -494,7 +494,7 @@ import type {
   OutputEmitterRef as ɵlipiOutputEmitterRef,
   TemplateRef as ɵlipiTemplateRefType,
   WritableSignal as ɵlipiWritableSignal,
-} from '@lipi/core';
+} from '@lipijs/core';
 type ɵlipiInput<F> = F extends ɵlipiInputSignal<any, infer W> ? W : F;
 type ɵlipiOutput<F> =
   F extends ɵlipiOutputEmitterRef<infer T> ? T : F extends ɵlipiModelSignal<infer T> ? T : any;

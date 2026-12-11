@@ -3,7 +3,7 @@
   "displayName": "LIPI",
   "version": "0.0.0",
   "private": true,
-  "description": "LIPI template support for VS Code: template errors, hover, go to definition and completion, from the project's @lipi/language-service.",
+  "description": "LIPI template support for VS Code: template errors, hover, go to definition and completion, from the project's @lipijs/language-service.",
   "license": "MIT",
   "type": "commonjs",
   "main": "./dist/extension.js",
@@ -16,12 +16,12 @@
     "Linters"
   ],
   "activationEvents": [
-    "workspaceContains:**/node_modules/@lipi/language-service/package.json"
+    "workspaceContains:**/node_modules/@lipijs/language-service/package.json"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": false,
-      "description": "The extension runs the workspace's own @lipi/language-service, which is code from the workspace."
+      "description": "The extension runs the workspace's own @lipijs/language-service, which is code from the workspace."
     },
     "virtualWorkspaces": false
   },

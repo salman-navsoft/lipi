@@ -9,7 +9,7 @@ import {
   walkExpression,
   type AnyTemplateNode,
   type Span,
-} from '@lipi/compiler-ast';
+} from '@lipijs/compiler-ast';
 import { parseTemplate } from './index.js';
 
 const FRAGMENTS = [

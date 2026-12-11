@@ -1,8 +1,8 @@
 /** CSS-class enter/leave animations with real @keyframes, in Chrome. */
 import { afterEach, beforeAll, expect, it } from 'vitest';
-import { Component, signal } from '@lipi/core';
-import { ANIMATIONS } from '@lipi/animations';
-import { createComponent, type ComponentRef } from '@lipi/runtime';
+import { Component, signal } from '@lipijs/core';
+import { ANIMATIONS } from '@lipijs/animations';
+import { createComponent, type ComponentRef } from '@lipijs/runtime';
 
 @Component({
   selector: 'x-css-animated',

@@ -1,5 +1,5 @@
 /**
- * @lipi/animations — enter and leave animations for elements.
+ * @lipijs/animations — enter and leave animations for elements.
  *
  * ```html
  * @if (open()) {
@@ -23,8 +23,8 @@ import {
   untracked,
   type AfterViewInit,
   type Provider,
-} from '@lipi/core';
-import { isHydrating, registerLeaveAnimation } from '@lipi/runtime';
+} from '@lipijs/core';
+import { isHydrating, registerLeaveAnimation } from '@lipijs/runtime';
 
 /**
  * Class names (space-separated or a list), or a function that animates the
@@ -160,5 +160,5 @@ export class AnimateLeave {
 /** `imports: [ANIMATIONS]` adds both directives. */
 export const ANIMATIONS = [AnimateEnter, AnimateLeave] as const;
 
-/** Version of this package. All @lipi/* packages are versioned in lockstep. */
+/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

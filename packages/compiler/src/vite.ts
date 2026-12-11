@@ -5,7 +5,7 @@
  *
  * ```ts
  * // vite.config.ts
- * import { lipi } from '@lipi/compiler';
+ * import { lipi } from '@lipijs/compiler';
  * export default defineConfig({ plugins: [lipi()] });
  * ```
  */

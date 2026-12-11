@@ -1,17 +1,17 @@
-# @lipi/core
+# @lipijs/core
 
 The main import for LIPI application code: the `@Component` decorator,
 signal-based inputs and outputs, lifecycle interfaces, and the reactivity
 primitives (`signal`, `computed`, `effect`, …, re-exported from
-`@lipi/reactivity`).
+`@lipijs/reactivity`).
 
 > **Status:** components, inputs and outputs, lifecycle hooks, compiled
-> templates (via `@lipi/compiler`), `markForCheck()` and dependency
+> templates (via `@lipijs/compiler`), `markForCheck()` and dependency
 > injection (`inject`, `providers`, `@Injectable`) all work. See
-> [@lipi/di](../di/README.md) for DI.
+> [@lipijs/di](../di/README.md) for DI.
 
 ```ts
-import { Component, input, output, model, signal, type OnInit } from '@lipi/core';
+import { Component, input, output, model, signal, type OnInit } from '@lipijs/core';
 
 @Component({
   selector: 'app-user-card',
@@ -123,7 +123,7 @@ Each lives in its own module, so bundles only include what an app uses.
 
 ## Internal entry point
 
-`@lipi/core/internal` contains `defineComponent`, `getComponentDef`,
+`@lipijs/core/internal` contains `defineComponent`, `getComponentDef`,
 `createComponentInstance` (returns a `ComponentHandle`)
 and the selector parser/matcher. It is used by the runtime, the compiler
 output and testing utilities. It isn't public API.

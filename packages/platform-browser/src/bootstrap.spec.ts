@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { signal, type ComponentMetadata } from '@lipi/core';
-import { defineComponent, setComponentDef, type ComponentRenderFn } from '@lipi/core/internal';
-import { effect } from '@lipi/reactivity';
-import { bindText, template } from '@lipi/runtime';
+import { signal, type ComponentMetadata } from '@lipijs/core';
+import { defineComponent, setComponentDef, type ComponentRenderFn } from '@lipijs/core/internal';
+import { effect } from '@lipijs/reactivity';
+import { bindText, template } from '@lipijs/runtime';
 import { bootstrapApplication } from './index.js';
 
 function define<T extends object>(

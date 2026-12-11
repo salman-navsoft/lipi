@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEnvironmentInjector, runInInjectionContext } from '@lipi/core';
+import { createEnvironmentInjector, runInInjectionContext } from '@lipijs/core';
 import {
   CurrencyPipe,
   DatePipe,

@@ -1,6 +1,6 @@
 # router example
 
-A small app using `@lipi/router`. It shows:
+A small app using `@lipijs/router`. It shows:
 
 - links with `routerLink`, active styles with `routerLinkActive` and
   `aria-current`;
@@ -14,8 +14,8 @@ A small app using `@lipi/router`. It shows:
 
 ```bash
 pnpm build                                   # once: builds the compiler used by vite.config.ts
-pnpm --filter @lipi/example-router dev       # http://localhost:5173
-pnpm --filter @lipi/example-router build
+pnpm --filter @lipijs/example-router dev       # http://localhost:5173
+pnpm --filter @lipijs/example-router build
 ```
 
 The app uses path URLs (the History API). `vite dev` and `vite preview`

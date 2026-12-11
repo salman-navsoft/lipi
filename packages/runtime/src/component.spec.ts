@@ -7,10 +7,10 @@ import {
   signal,
   type ComponentMetadata,
   type SimpleChanges,
-} from '@lipi/core';
-import { defineComponent, setComponentDef, type ComponentRenderFn } from '@lipi/core/internal';
-import { effect } from '@lipi/reactivity';
-import { createOwner, disposeOwner, runWithOwner } from '@lipi/reactivity/internal';
+} from '@lipijs/core';
+import { defineComponent, setComponentDef, type ComponentRenderFn } from '@lipijs/core/internal';
+import { effect } from '@lipijs/reactivity';
+import { createOwner, disposeOwner, runWithOwner } from '@lipijs/reactivity/internal';
 import {
   bindText,
   component,

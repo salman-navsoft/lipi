@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { bootstrapApplication, type ApplicationRef } from '@lipi/platform-browser';
-import { MemoryHistory, provideRouter, Router, type RouterEvent } from '@lipi/router';
+import { bootstrapApplication, type ApplicationRef } from '@lipijs/platform-browser';
+import { MemoryHistory, provideRouter, Router, type RouterEvent } from '@lipijs/router';
 import type { EditPage } from './fixtures/router.js';
 import { routes, ShellComponent, UserDetail, UsersApi } from './fixtures/router.js';
 

@@ -1,6 +1,6 @@
-import { Component, computed, effect, inject, RESPONSE_INIT } from '@lipi/core';
-import { httpResource } from '@lipi/http';
-import { ActivatedRoute } from '@lipi/router';
+import { Component, computed, effect, inject, RESPONSE_INIT } from '@lipijs/core';
+import { httpResource } from '@lipijs/http';
+import { ActivatedRoute } from '@lipijs/router';
 
 interface User {
   readonly id: number;

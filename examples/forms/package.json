@@ -1,5 +1,5 @@
 {
-  "name": "@lipi/example-forms",
+  "name": "@lipijs/example-forms",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,13 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@lipi/core": "workspace:*",
-    "@lipi/forms": "workspace:*",
-    "@lipi/platform-browser": "workspace:*",
-    "@lipi/runtime": "workspace:*"
+    "@lipijs/core": "workspace:*",
+    "@lipijs/forms": "workspace:*",
+    "@lipijs/platform-browser": "workspace:*",
+    "@lipijs/runtime": "workspace:*"
   },
   "devDependencies": {
-    "@lipi/compiler": "workspace:*",
+    "@lipijs/compiler": "workspace:*",
     "vite": "^8.4.0"
   }
 }

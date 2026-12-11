@@ -118,10 +118,10 @@ rewrite history.
 
 - **Context**: Writing a dev server, HMR transport, bundler, minifier and
   tree-shaker would take years and would not differentiate LIPI.
-- **Decision**: `@lipi/compiler` exposes a Vite plugin. `lipi serve` and
+- **Decision**: `@lipijs/compiler` exposes a Vite plugin. `lipi serve` and
   `lipi build` drive Vite programmatically.
 - **Consequences**: LIPI owns the part that matters (template/TS compilation).
-  Vite becomes a dependency of `@lipi/cli` only, not of runtime packages.
+  Vite becomes a dependency of `@lipijs/cli` only, not of runtime packages.
 
 ## ADR-010 — ESM-only packages, explicit exports, `sideEffects: false`
 
@@ -143,17 +143,17 @@ rewrite history.
 
 **Status**: Accepted
 
-- **Decision**: All `@lipi/*` packages share one version number. The
+- **Decision**: All `@lipijs/*` packages share one version number. The
   `compiler-*` packages are workspace-internal and bundled into
-  `@lipi/compiler` when published. `@lipi/runtime` is published, but its API
+  `@lipijs/compiler` when published. `@lipijs/runtime` is published, but its API
   is documented as compiler-private, with no stability promise for direct use.
 - **Consequences**: There are no compiler/runtime skew bugs and the public
   surface is small. The release tooling must bundle the compiler (STEP 16).
 - **Amendment (2026-12-11, pending owner approval)**: the release tooling
   publishes the `compiler-*` packages instead of bundling them, labelled
-  `lipi.stability: "internal"`. `@lipi/compiler`'s type declarations refer
+  `lipi.stability: "internal"`. `@lipijs/compiler`'s type declarations refer
   to their types, so bundling would also need a declaration bundler. Lockstep
-  versions and exact `@lipi/*` dependency versions keep the stages in step
+  versions and exact `@lipijs/*` dependency versions keep the stages in step
   with the compiler. Revisit if the owner prefers a single package
   (RELEASE_CHECKLIST.md, decision 5).
 
@@ -168,7 +168,7 @@ rewrite history.
   `from()`.
 - **Consequences**: Bundles are smaller and there is one reactive model.
   Angular users lose operator chains unless they add RxJS themselves. An
-  optional `@lipi/rxjs-interop` may follow later.
+  optional `@lipijs/rxjs-interop` may follow later.
 
 ## ADR-014 — Shared IR for DOM, SSR and hydration targets
 
@@ -237,7 +237,7 @@ uncompiled `@Component` classes.
 - **Decision**: Files that contain decorators are transpiled with
   `ts.transpileModule` before Oxc sees them. For repository tests and
   benchmarks this is done by `tools/build/vite-standard-decorators.ts`. For
-  applications, the `@lipi/compiler` Vite plugin (STEP 6) performs the
+  applications, the `@lipijs/compiler` Vite plugin (STEP 6) performs the
   TypeScript transform anyway, and will replace the decorator with a static
   definition (§5.2).
 - **Consequences**: Decorated files take a slower transform path in tests,
@@ -249,11 +249,11 @@ uncompiled `@Component` classes.
 
 **Status**: Accepted (STEP 6)
 
-- **Context**: Both `@lipi/core` (metadata validation) and the compiler
+- **Context**: Both `@lipijs/core` (metadata validation) and the compiler
   (template matching) need selector parsing. ADR-003 forbids the compiler
   from importing runtime-side packages, and a new shared leaf package for
   about 200 lines is more structure than it is worth.
-- **Decision**: `@lipi/compiler-analysis` has its own copy.
+- **Decision**: `@lipijs/compiler-analysis` has its own copy.
   `tests/integration/selectors.spec.ts` runs both parsers over one corpus
   (valid and invalid selectors, plus matching) and fails if they disagree.
 - **Consequences**: A change to selector syntax must be made in both files;
@@ -289,7 +289,7 @@ uncompiled `@Component` classes.
   with selectors, inputs, outputs, `exportAs`, pipe names and purity.
   `extractPackageMetadata()` generates it from the sources
   (`node tools/scripts/package-metadata.ts` regenerates every package's
-  file). `@lipi/common` and `@lipi/router` ship one, and a test checks they
+  file). `@lipijs/common` and `@lipijs/router` ship one, and a test checks they
   match the sources.
 - **Consequences**: Third-party LIPI libraries work the same way. Packages
   without the file can't contribute template declarations (LIPI-2020).
@@ -433,14 +433,14 @@ uncompiled `@Component` classes.
 
 - **Context**: A CLI that bundles its own Vite, Vitest and ESLint can drift
   from the versions a project uses, and adds weight.
-- **Decision**: `@lipi/cli` declares Vite as a peer dependency and loads the
+- **Decision**: `@lipijs/cli` declares Vite as a peer dependency and loads the
   project's copy (from the project root, falling back to its own).
   `lipi test` and `lipi lint` run the project's installed Vitest and ESLint
   binaries. Configuration lives in `lipi.config.ts`, loaded with Node's
   built-in type stripping (Node ≥ 22.18), or `.mjs`/`.js`/`.json`. Budgets
   are measured on the build output: gzip level 9 by default, with
   "initial" meaning entry chunks plus their static imports and CSS.
-  Generated projects depend on `@lipi/*` at the CLI's own version.
+  Generated projects depend on `@lipijs/*` at the CLI's own version.
 - **Consequences**: The CLI stays small (no runtime dependencies beyond the
   Vite peer). Tooling upgrades are the project's choice. The end-to-end
   test runs the built binary in a separate process, because the test
@@ -457,7 +457,7 @@ uncompiled `@Component` classes.
   and could drift from the client.
 - **Decision**:
   - **Server:** the same compiled render functions run against a small
-    server DOM in `@lipi/platform-server`. `globalThis.document` resolves
+    server DOM in `@lipijs/platform-server`. `globalThis.document` resolves
     per render through `AsyncLocalStorage`. Rendering waits for
     `PendingTasks` (navigations, HTTP), then serializes. Through
     `ServerHooks` on the document, the runtime records:
@@ -480,8 +480,8 @@ uncompiled `@Component` classes.
     `resource({ initial })` lets `httpResource()` start resolved, so a
     hydrated page doesn't show a loading state.
   - **Cost:** the runtime has only thin hooks. The session lives in
-    `@lipi/hydration` (installed through the `CLIENT_HYDRATION` token), and
-    the server bookkeeping lives in `@lipi/platform-server`. Apps without
+    `@lipijs/hydration` (installed through the `CLIENT_HYDRATION` token), and
+    the server bookkeeping lives in `@lipijs/platform-server`. Apps without
     SSR don't ship either; platform services are separate modules for the
     same reason.
   - **Security:** relative HTTP requests on the server resolve against a
@@ -541,7 +541,7 @@ uncompiled `@Component` classes.
     registered leave animations of elements in the view before disposing
     it, then removes the view's nodes when they settle. `@for` skips its
     bulk-clear fast path while any leave animation is registered.
-    `@lipi/animations` provides the `animateEnter`/`animateLeave`
+    `@lipijs/animations` provides the `animateEnter`/`animateLeave`
     directives (classes or a Web Animation function). They are inactive on
     the server, while hydrating, and under reduced motion.
   - **i18n:** messages are looked up at runtime from catalogs, using a

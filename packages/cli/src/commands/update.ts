@@ -28,7 +28,7 @@ async function latestVersion(name: string, fetchFn: RegistryFetch): Promise<stri
 
 export const updateCommand: Command = {
   name: 'update',
-  summary: 'Show installed and latest @lipi/* versions, and run migrations',
+  summary: 'Show installed and latest @lipijs/* versions, and run migrations',
   usage: 'lipi update [options]',
   options: {
     offline: { type: 'boolean', description: 'Do not contact the npm registry' },
@@ -37,9 +37,9 @@ export const updateCommand: Command = {
     const root = findProjectRoot(ctx.cwd);
     const manifest = readManifest(root);
     const deps = { ...manifest.dependencies, ...manifest.devDependencies };
-    const lipi = Object.entries(deps).filter(([name]) => name.startsWith('@lipi/'));
+    const lipi = Object.entries(deps).filter(([name]) => name.startsWith('@lipijs/'));
     if (lipi.length === 0) {
-      ctx.io.out('No @lipi/* packages in package.json.\n');
+      ctx.io.out('No @lipijs/* packages in package.json.\n');
       return 0;
     }
     const offline = options['offline'] === true;

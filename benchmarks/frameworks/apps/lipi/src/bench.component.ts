@@ -1,4 +1,4 @@
-import { Component, signal, type WritableSignal } from '@lipi/core';
+import { Component, signal, type WritableSignal } from '@lipijs/core';
 import { buildData, SWAP_A, SWAP_B, UPDATE_SUFFIX } from '../../../shared/data.js';
 
 interface Row {

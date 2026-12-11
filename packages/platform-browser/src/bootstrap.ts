@@ -4,16 +4,16 @@ import {
   type Injector,
   type Provider,
   type Type,
-} from '@lipi/core';
-import { requireComponentDef } from '@lipi/core/internal';
-import { createOwner, disposeOwner } from '@lipi/reactivity/internal';
+} from '@lipijs/core';
+import { requireComponentDef } from '@lipijs/core/internal';
+import { createOwner, disposeOwner } from '@lipijs/reactivity/internal';
 import {
   CLIENT_HYDRATION,
   createComponent,
   finishHydration,
   startHydration,
   type ComponentRef,
-} from '@lipi/runtime';
+} from '@lipijs/runtime';
 
 /** Options for `bootstrapApplication()`. */
 export interface BootstrapOptions {

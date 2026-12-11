@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, relative, resolve, sep } from 'node:path';
 
 /**
- * The server script of an installed `@lipi/language-service`, given the path
+ * The server script of an installed `@lipijs/language-service`, given the path
  * of its package.json (the `lipi-language-server` bin).
  */
 export function serverModule(manifestPath: string): string {
@@ -11,8 +11,8 @@ export function serverModule(manifestPath: string): string {
     bin?: Record<string, string>;
   };
   const bin = manifest.bin?.['lipi-language-server'];
-  if (manifest.name !== '@lipi/language-service' || bin === undefined) {
-    throw new Error(`${manifestPath} is not an @lipi/language-service package with a server.`);
+  if (manifest.name !== '@lipijs/language-service' || bin === undefined) {
+    throw new Error(`${manifestPath} is not an @lipijs/language-service package with a server.`);
   }
   const root = dirname(manifestPath);
   const module = resolve(root, bin);

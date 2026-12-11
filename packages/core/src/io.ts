@@ -14,8 +14,8 @@
  * They only work while LIPI is creating the component, because the framework
  * must find out which fields they were assigned to.
  */
-import { signal, untracked, type Signal, type WritableSignal } from '@lipi/reactivity';
-import { SIGNAL } from '@lipi/reactivity/internal';
+import { signal, untracked, type Signal, type WritableSignal } from '@lipijs/reactivity';
+import { SIGNAL } from '@lipijs/reactivity/internal';
 
 // ---------------------------------------------------------------------------
 // Construction context

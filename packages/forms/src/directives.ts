@@ -19,8 +19,8 @@ import {
   type OnInit,
   type OutputEmitterRef,
   type Signal,
-} from '@lipi/core';
-import { HOST_COMPONENT } from '@lipi/core/internal';
+} from '@lipijs/core';
+import { HOST_COMPONENT } from '@lipijs/core/internal';
 import { NG_VALUE_ACCESSOR, selectValueAccessor, type ControlValueAccessor } from './accessors.js';
 import {
   NG_ASYNC_VALIDATORS,

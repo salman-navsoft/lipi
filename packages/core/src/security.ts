@@ -9,7 +9,7 @@
  *   …): can't be made safe by inspection, so a value must be explicitly
  *   trusted with `bypassSecurityTrustResourceUrl`.
  */
-import { Injectable } from '@lipi/di';
+import { Injectable } from '@lipijs/di';
 
 /** The kind of DOM sink a value is bound into, which decides how it is checked. */
 export type SecurityContext = 'html' | 'url' | 'resourceUrl';

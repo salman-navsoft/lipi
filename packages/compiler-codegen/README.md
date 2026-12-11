@@ -1,11 +1,11 @@
-# @lipi/compiler-codegen
+# @lipijs/compiler-codegen
 
-> **Internal package.** Published only because `@lipi/compiler` depends on it.
-> Use `@lipi/compiler`; this package's API may change in any release.
+> **Internal package.** Published only because `@lipijs/compiler` depends on it.
+> Use `@lipijs/compiler`; this package's API may change in any release.
 
 - `generateTemplate()`: emits, for each view, one static HTML template plus
   a render function that walks to dynamic nodes (`firstChild`/`nextSibling`)
-  and attaches `@lipi/runtime` instructions. Bindings that read component
+  and attaches `@lipijs/runtime` instructions. Bindings that read component
   members also read `refresh` (ADR-006). Event handlers call
   `markForCheck()`. URL bindings go through `sanitizeUrl`. HTML that the
   browser parser would rearrange is reported (`LIPI-3001`/`3002`).

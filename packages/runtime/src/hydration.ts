@@ -1,10 +1,10 @@
 /**
  * Hooks for server rendering and client hydration (ADR-030). The runtime
- * only calls them; the implementations live in @lipi/platform-server
- * (recording where views go) and @lipi/hydration (claiming server nodes),
+ * only calls them; the implementations live in @lipijs/platform-server
+ * (recording where views go) and @lipijs/hydration (claiming server nodes),
  * so applications without SSR don't ship that code.
  */
-import { InjectionToken } from '@lipi/core';
+import { InjectionToken } from '@lipijs/core';
 
 /** Where a view's nodes go, so hydration can find them. */
 export type ViewPlace =
@@ -96,7 +96,7 @@ export function hasServerStyle(root: ParentNode, key: string): boolean {
 // Server
 // ---------------------------------------------------------------------------
 
-/** Installed on the server document by @lipi/platform-server. */
+/** Installed on the server document by @lipijs/platform-server. */
 export const SERVER_HOOKS = Symbol.for('lipi.serverHooks');
 
 /** Hooks the server document provides so the runtime can record hydration information. */

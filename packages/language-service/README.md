@@ -1,4 +1,4 @@
-# @lipi/language-service
+# @lipijs/language-service
 
 Editor support for LIPI templates, built on the same type-check blocks as
 `lipi check` (ADR-035, [template-grammar §10](../../docs/template-grammar.md#10-type-checking)):
@@ -35,12 +35,12 @@ Marketplace).
 
 The server finds the `tsconfig.json` nearest to each opened file and keeps
 one project per `tsconfig.json`. Install the package in the project, next
-to `@lipi/compiler`.
+to `@lipijs/compiler`.
 
 ## Use it as a library
 
 ```ts
-import { LanguageService } from '@lipi/language-service';
+import { LanguageService } from '@lipijs/language-service';
 
 const service = new LanguageService({ project: '/app/tsconfig.json' });
 service.setDocument('/app/src/app/app.component.html', unsavedText);

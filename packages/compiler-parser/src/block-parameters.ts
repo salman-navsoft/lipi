@@ -6,7 +6,7 @@ import {
   type Expression,
   type Span,
   type Variable,
-} from '@lipi/compiler-ast';
+} from '@lipijs/compiler-ast';
 import { Code, type DiagnosticSink } from './diagnostics.js';
 import { parseExpression } from './expression-parser.js';
 import { scanExpressionEnd } from './lexer.js';

@@ -46,7 +46,7 @@ export function schematicFiles(kind: Schematic, o: SchematicOptions): Record<str
       const selector = `${o.prefix}-${file}`;
       const cls = `${Name}Component`;
       files[`${file}.component.ts`] = o.inlineTemplate
-        ? `import { Component } from '@lipi/core';
+        ? `import { Component } from '@lipijs/core';
 
 @Component({
   selector: '${selector}',
@@ -55,7 +55,7 @@ export function schematicFiles(kind: Schematic, o: SchematicOptions): Record<str
 })
 export class ${cls} {}
 `
-        : `import { Component } from '@lipi/core';
+        : `import { Component } from '@lipijs/core';
 
 @Component({
   selector: '${selector}',
@@ -71,7 +71,7 @@ export class ${cls} {}
       spec(
         `${file}.component.spec.ts`,
         `import { afterEach, expect, it } from 'vitest';
-import { createComponent, type ComponentRef } from '@lipi/runtime';
+import { createComponent, type ComponentRef } from '@lipijs/runtime';
 import { ${cls} } from './${file}.component.js';
 
 let ref: ComponentRef<${cls}> | undefined;
@@ -89,7 +89,7 @@ it('renders', () => {
     case 'directive': {
       const attr = `${o.prefix}${Name}`;
       const cls = `${Name}Directive`;
-      files[`${file}.directive.ts`] = `import { Directive, ElementRef, inject } from '@lipi/core';
+      files[`${file}.directive.ts`] = `import { Directive, ElementRef, inject } from '@lipijs/core';
 
 @Directive({ selector: '[${attr}]' })
 export class ${cls} {
@@ -110,7 +110,7 @@ it('is a directive class', () => {
     }
     case 'pipe': {
       const cls = `${Name}Pipe`;
-      files[`${file}.pipe.ts`] = `import { Pipe, type PipeTransform } from '@lipi/core';
+      files[`${file}.pipe.ts`] = `import { Pipe, type PipeTransform } from '@lipijs/core';
 
 @Pipe({ name: '${camelCase(o.name)}' })
 export class ${cls} implements PipeTransform {
@@ -133,7 +133,7 @@ it('transforms values', () => {
     }
     case 'service': {
       const cls = `${Name}Service`;
-      files[`${file}.service.ts`] = `import { Injectable } from '@lipi/core';
+      files[`${file}.service.ts`] = `import { Injectable } from '@lipijs/core';
 
 @Injectable({ providedIn: 'root' })
 export class ${cls} {}
@@ -141,7 +141,7 @@ export class ${cls} {}
       spec(
         `${file}.service.spec.ts`,
         `import { expect, it } from 'vitest';
-import { createEnvironmentInjector } from '@lipi/core';
+import { createEnvironmentInjector } from '@lipijs/core';
 import { ${cls} } from './${file}.service.js';
 
 it('is provided in the root injector', () => {
@@ -155,7 +155,7 @@ it('is provided in the root injector', () => {
     }
     case 'guard': {
       const fn = `${camelCase(o.name)}Guard`;
-      files[`${file}.guard.ts`] = `import type { CanActivateFn } from '@lipi/router';
+      files[`${file}.guard.ts`] = `import type { CanActivateFn } from '@lipijs/router';
 
 /**
  * Return true to allow, false to cancel, or a UrlTree to redirect.
@@ -166,7 +166,7 @@ export const ${fn}: CanActivateFn = () => true;
       spec(
         `${file}.guard.spec.ts`,
         `import { expect, it } from 'vitest';
-import type { ActivatedRouteSnapshot, RouterStateSnapshot } from '@lipi/router';
+import type { ActivatedRouteSnapshot, RouterStateSnapshot } from '@lipijs/router';
 import { ${fn} } from './${file}.guard.js';
 
 it('allows navigation', () => {
@@ -178,14 +178,14 @@ it('allows navigation', () => {
     }
     case 'interceptor': {
       const fn = `${camelCase(o.name)}Interceptor`;
-      files[`${file}.interceptor.ts`] = `import type { HttpInterceptorFn } from '@lipi/http';
+      files[`${file}.interceptor.ts`] = `import type { HttpInterceptorFn } from '@lipijs/http';
 
 export const ${fn}: HttpInterceptorFn = (req, next) => next(req);
 `;
       spec(
         `${file}.interceptor.spec.ts`,
         `import { expect, it } from 'vitest';
-import { HttpRequest, HttpResponse } from '@lipi/http';
+import { HttpRequest, HttpResponse } from '@lipijs/http';
 import { ${fn} } from './${file}.interceptor.js';
 
 it('passes requests on', async () => {
@@ -199,14 +199,14 @@ it('passes requests on', async () => {
     }
     case 'resolver': {
       const fn = `${camelCase(o.name)}Resolver`;
-      files[`${file}.resolver.ts`] = `import type { ResolveFn } from '@lipi/router';
+      files[`${file}.resolver.ts`] = `import type { ResolveFn } from '@lipijs/router';
 
 export const ${fn}: ResolveFn<boolean> = () => true;
 `;
       spec(
         `${file}.resolver.spec.ts`,
         `import { expect, it } from 'vitest';
-import type { ActivatedRouteSnapshot, RouterStateSnapshot } from '@lipi/router';
+import type { ActivatedRouteSnapshot, RouterStateSnapshot } from '@lipijs/router';
 import { ${fn} } from './${file}.resolver.js';
 
 it('resolves a value', () => {
@@ -220,10 +220,10 @@ it('resolves a value', () => {
   return files;
 }
 
-/** The package a schematic's code imports, beyond @lipi/core. */
+/** The package a schematic's code imports, beyond @lipijs/core. */
 export const SCHEMATIC_PACKAGES: Partial<Record<Schematic, string>> = {
-  guard: '@lipi/router',
-  resolver: '@lipi/router',
-  interceptor: '@lipi/http',
-  component: '@lipi/runtime',
+  guard: '@lipijs/router',
+  resolver: '@lipijs/router',
+  interceptor: '@lipijs/http',
+  component: '@lipijs/runtime',
 };

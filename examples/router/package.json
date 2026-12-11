@@ -1,5 +1,5 @@
 {
-  "name": "@lipi/example-router",
+  "name": "@lipijs/example-router",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,13 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@lipi/core": "workspace:*",
-    "@lipi/platform-browser": "workspace:*",
-    "@lipi/router": "workspace:*",
-    "@lipi/runtime": "workspace:*"
+    "@lipijs/core": "workspace:*",
+    "@lipijs/platform-browser": "workspace:*",
+    "@lipijs/router": "workspace:*",
+    "@lipijs/runtime": "workspace:*"
   },
   "devDependencies": {
-    "@lipi/compiler": "workspace:*",
+    "@lipijs/compiler": "workspace:*",
     "vite": "^8.4.0"
   }
 }

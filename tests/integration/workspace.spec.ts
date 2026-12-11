@@ -60,18 +60,18 @@ describe('workspace', () => {
   });
 });
 
-describe.each(dirs.map((d) => [basename(d), d] as const))('@lipi/%s', (name, dir) => {
+describe.each(dirs.map((d) => [basename(d), d] as const))('@lipijs/%s', (name, dir) => {
   const manifest = readManifest(dir) as ReturnType<typeof readManifest> & Record<string, unknown>;
 
   it('follows the package manifest conventions', () => {
-    expect(manifest.name).toBe(`@lipi/${name}`);
+    expect(manifest.name).toBe(`@lipijs/${name}`);
     expect(manifest.version).toBe(rootManifest.version); // lockstep versioning (ADR-012)
     expect(manifest['type']).toBe('module');
     expect(manifest['sideEffects']).toBe(false);
     expect(manifest['license']).toBe('MIT');
     expect(manifest['exports']).toMatchObject({
       '.': {
-        '@lipi/source': './src/index.ts',
+        '@lipijs/source': './src/index.ts',
         types: './dist/index.d.ts',
         default: './dist/index.js',
       },

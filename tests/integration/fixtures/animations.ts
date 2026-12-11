@@ -1,5 +1,5 @@
-import { Component, signal } from '@lipi/core';
-import { ANIMATIONS, type AnimationSpec } from '@lipi/animations';
+import { Component, signal } from '@lipijs/core';
+import { ANIMATIONS, type AnimationSpec } from '@lipijs/animations';
 
 /** Animation functions the test controls. */
 export const calls: string[] = [];

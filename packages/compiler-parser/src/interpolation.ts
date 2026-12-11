@@ -1,4 +1,4 @@
-import type { Expression, Interpolation } from '@lipi/compiler-ast';
+import type { Expression, Interpolation } from '@lipijs/compiler-ast';
 import { Code, type DiagnosticSink } from './diagnostics.js';
 import { parseExpression } from './expression-parser.js';
 import { scanExpressionEnd } from './lexer.js';

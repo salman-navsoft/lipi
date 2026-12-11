@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { createEnvironmentInjector, type Injector } from '@lipi/core';
-import { HttpClient, HttpErrorResponse, provideHttpClient } from '@lipi/http';
-import { bootstrapApplication, type ApplicationRef } from '@lipi/platform-browser';
+import { createEnvironmentInjector, type Injector } from '@lipijs/core';
+import { HttpClient, HttpErrorResponse, provideHttpClient } from '@lipijs/http';
+import { bootstrapApplication, type ApplicationRef } from '@lipijs/platform-browser';
 import { appProviders } from './app.config.js';
 import { NotesComponent } from './notes.component.js';
 

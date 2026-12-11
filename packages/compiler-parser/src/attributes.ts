@@ -9,8 +9,8 @@ import type {
   StructuralAttribute,
   TextAttribute,
   TwoWayBinding,
-} from '@lipi/compiler-ast';
-import { span } from '@lipi/compiler-ast';
+} from '@lipijs/compiler-ast';
+import { span } from '@lipijs/compiler-ast';
 import { Code, type DiagnosticSink } from './diagnostics.js';
 import { parseExpression } from './expression-parser.js';
 import { parseInterpolation } from './interpolation.js';

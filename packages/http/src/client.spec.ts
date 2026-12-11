@@ -7,7 +7,7 @@ import {
   InjectionToken,
   signal,
   type Injector,
-} from '@lipi/core';
+} from '@lipijs/core';
 import {
   provideHttpClient,
   withInterceptors,

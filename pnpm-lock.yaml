@@ -11,52 +11,52 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.16.0(supports-color@8.1.1))
-      '@lipi/animations':
+      '@lipijs/animations':
         specifier: workspace:*
         version: link:packages/animations
-      '@lipi/common':
+      '@lipijs/common':
         specifier: workspace:*
         version: link:packages/common
-      '@lipi/compiler':
+      '@lipijs/compiler':
         specifier: workspace:*
         version: link:packages/compiler
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:packages/core
-      '@lipi/devtools':
+      '@lipijs/devtools':
         specifier: workspace:*
         version: link:packages/devtools
-      '@lipi/forms':
+      '@lipijs/forms':
         specifier: workspace:*
         version: link:packages/forms
-      '@lipi/http':
+      '@lipijs/http':
         specifier: workspace:*
         version: link:packages/http
-      '@lipi/hydration':
+      '@lipijs/hydration':
         specifier: workspace:*
         version: link:packages/hydration
-      '@lipi/i18n':
+      '@lipijs/i18n':
         specifier: workspace:*
         version: link:packages/i18n
-      '@lipi/language-service':
+      '@lipijs/language-service':
         specifier: workspace:*
         version: link:packages/language-service
-      '@lipi/platform-browser':
+      '@lipijs/platform-browser':
         specifier: workspace:*
         version: link:packages/platform-browser
-      '@lipi/platform-server':
+      '@lipijs/platform-server':
         specifier: workspace:*
         version: link:packages/platform-server
-      '@lipi/router':
+      '@lipijs/router':
         specifier: workspace:*
         version: link:packages/router
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:packages/runtime
-      '@lipi/ssr':
+      '@lipijs/ssr':
         specifier: workspace:*
         version: link:packages/ssr
-      '@lipi/testing':
+      '@lipijs/testing':
         specifier: workspace:*
         version: link:packages/testing
       '@types/node':
@@ -126,14 +126,14 @@ importers:
 
   benchmarks/frameworks/apps/lipi:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../../../../packages/core
-      '@lipi/platform-browser':
+      '@lipijs/platform-browser':
         specifier: workspace:*
         version: link:../../../../packages/platform-browser
     devDependencies:
-      '@lipi/compiler':
+      '@lipijs/compiler':
         specifier: workspace:*
         version: link:../../../../packages/compiler
       vite:
@@ -215,20 +215,20 @@ importers:
 
   examples/counter:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@lipi/platform-browser':
+      '@lipijs/platform-browser':
         specifier: workspace:*
         version: link:../../packages/platform-browser
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime
     devDependencies:
-      '@lipi/compiler':
+      '@lipijs/compiler':
         specifier: workspace:*
         version: link:../../packages/compiler
-      '@lipi/testing':
+      '@lipijs/testing':
         specifier: workspace:*
         version: link:../../packages/testing
       vite:
@@ -237,20 +237,20 @@ importers:
 
   examples/forms:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@lipi/forms':
+      '@lipijs/forms':
         specifier: workspace:*
         version: link:../../packages/forms
-      '@lipi/platform-browser':
+      '@lipijs/platform-browser':
         specifier: workspace:*
         version: link:../../packages/platform-browser
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime
     devDependencies:
-      '@lipi/compiler':
+      '@lipijs/compiler':
         specifier: workspace:*
         version: link:../../packages/compiler
       vite:
@@ -259,20 +259,20 @@ importers:
 
   examples/http:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@lipi/http':
+      '@lipijs/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@lipi/platform-browser':
+      '@lipijs/platform-browser':
         specifier: workspace:*
         version: link:../../packages/platform-browser
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime
     devDependencies:
-      '@lipi/compiler':
+      '@lipijs/compiler':
         specifier: workspace:*
         version: link:../../packages/compiler
       vite:
@@ -281,20 +281,20 @@ importers:
 
   examples/router:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@lipi/platform-browser':
+      '@lipijs/platform-browser':
         specifier: workspace:*
         version: link:../../packages/platform-browser
-      '@lipi/router':
+      '@lipijs/router':
         specifier: workspace:*
         version: link:../../packages/router
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime
     devDependencies:
-      '@lipi/compiler':
+      '@lipijs/compiler':
         specifier: workspace:*
         version: link:../../packages/compiler
       vite:
@@ -303,35 +303,35 @@ importers:
 
   examples/ssr:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@lipi/http':
+      '@lipijs/http':
         specifier: workspace:*
         version: link:../../packages/http
-      '@lipi/hydration':
+      '@lipijs/hydration':
         specifier: workspace:*
         version: link:../../packages/hydration
-      '@lipi/platform-browser':
+      '@lipijs/platform-browser':
         specifier: workspace:*
         version: link:../../packages/platform-browser
-      '@lipi/platform-server':
+      '@lipijs/platform-server':
         specifier: workspace:*
         version: link:../../packages/platform-server
-      '@lipi/router':
+      '@lipijs/router':
         specifier: workspace:*
         version: link:../../packages/router
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime
-      '@lipi/ssr':
+      '@lipijs/ssr':
         specifier: workspace:*
         version: link:../../packages/ssr
     devDependencies:
-      '@lipi/cli':
+      '@lipijs/cli':
         specifier: workspace:*
         version: link:../../packages/cli
-      '@lipi/compiler':
+      '@lipijs/compiler':
         specifier: workspace:*
         version: link:../../packages/compiler
       vite:
@@ -340,17 +340,17 @@ importers:
 
   examples/todo:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@lipi/platform-browser':
+      '@lipijs/platform-browser':
         specifier: workspace:*
         version: link:../../packages/platform-browser
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../../packages/runtime
     devDependencies:
-      '@lipi/compiler':
+      '@lipijs/compiler':
         specifier: workspace:*
         version: link:../../packages/compiler
       vite:
@@ -359,10 +359,10 @@ importers:
 
   packages/animations:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../core
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../runtime
 
@@ -374,29 +374,29 @@ importers:
 
   packages/common:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../core
     devDependencies:
-      '@lipi/compiler':
+      '@lipijs/compiler':
         specifier: workspace:*
         version: link:../compiler
 
   packages/compiler:
     dependencies:
-      '@lipi/compiler-analysis':
+      '@lipijs/compiler-analysis':
         specifier: workspace:*
         version: link:../compiler-analysis
-      '@lipi/compiler-ast':
+      '@lipijs/compiler-ast':
         specifier: workspace:*
         version: link:../compiler-ast
-      '@lipi/compiler-codegen':
+      '@lipijs/compiler-codegen':
         specifier: workspace:*
         version: link:../compiler-codegen
-      '@lipi/compiler-optimizer':
+      '@lipijs/compiler-optimizer':
         specifier: workspace:*
         version: link:../compiler-optimizer
-      '@lipi/compiler-parser':
+      '@lipijs/compiler-parser':
         specifier: workspace:*
         version: link:../compiler-parser
       typescript:
@@ -408,7 +408,7 @@ importers:
 
   packages/compiler-analysis:
     dependencies:
-      '@lipi/compiler-ast':
+      '@lipijs/compiler-ast':
         specifier: workspace:*
         version: link:../compiler-ast
 
@@ -416,53 +416,53 @@ importers:
 
   packages/compiler-codegen:
     dependencies:
-      '@lipi/compiler-analysis':
+      '@lipijs/compiler-analysis':
         specifier: workspace:*
         version: link:../compiler-analysis
-      '@lipi/compiler-ast':
+      '@lipijs/compiler-ast':
         specifier: workspace:*
         version: link:../compiler-ast
-      '@lipi/compiler-optimizer':
+      '@lipijs/compiler-optimizer':
         specifier: workspace:*
         version: link:../compiler-optimizer
 
   packages/compiler-optimizer:
     dependencies:
-      '@lipi/compiler-ast':
+      '@lipijs/compiler-ast':
         specifier: workspace:*
         version: link:../compiler-ast
     devDependencies:
-      '@lipi/compiler-parser':
+      '@lipijs/compiler-parser':
         specifier: workspace:*
         version: link:../compiler-parser
 
   packages/compiler-parser:
     dependencies:
-      '@lipi/compiler-ast':
+      '@lipijs/compiler-ast':
         specifier: workspace:*
         version: link:../compiler-ast
 
   packages/core:
     dependencies:
-      '@lipi/di':
+      '@lipijs/di':
         specifier: workspace:*
         version: link:../di
-      '@lipi/reactivity':
+      '@lipijs/reactivity':
         specifier: workspace:*
         version: link:../reactivity
 
   packages/devtools:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../core
-      '@lipi/di':
+      '@lipijs/di':
         specifier: workspace:*
         version: link:../di
-      '@lipi/router':
+      '@lipijs/router':
         specifier: workspace:*
         version: link:../router
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../runtime
 
@@ -470,34 +470,34 @@ importers:
 
   packages/forms:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../core
 
   packages/http:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../core
 
   packages/hydration:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../core
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../runtime
 
   packages/i18n:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../core
 
   packages/language-service:
     dependencies:
-      '@lipi/compiler':
+      '@lipijs/compiler':
         specifier: workspace:*
         version: link:../compiler
       typescript:
@@ -506,25 +506,25 @@ importers:
 
   packages/platform-browser:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../core
-      '@lipi/reactivity':
+      '@lipijs/reactivity':
         specifier: workspace:*
         version: link:../reactivity
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../runtime
 
   packages/platform-server:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../core
-      '@lipi/reactivity':
+      '@lipijs/reactivity':
         specifier: workspace:*
         version: link:../reactivity
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../runtime
 
@@ -532,22 +532,22 @@ importers:
 
   packages/router:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../core
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../runtime
 
   packages/runtime:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../core
-      '@lipi/di':
+      '@lipijs/di':
         specifier: workspace:*
         version: link:../di
-      '@lipi/reactivity':
+      '@lipijs/reactivity':
         specifier: workspace:*
         version: link:../reactivity
 
@@ -555,16 +555,16 @@ importers:
 
   packages/testing:
     dependencies:
-      '@lipi/core':
+      '@lipijs/core':
         specifier: workspace:*
         version: link:../core
-      '@lipi/reactivity':
+      '@lipijs/reactivity':
         specifier: workspace:*
         version: link:../reactivity
-      '@lipi/router':
+      '@lipijs/router':
         specifier: workspace:*
         version: link:../router
-      '@lipi/runtime':
+      '@lipijs/runtime':
         specifier: workspace:*
         version: link:../runtime
 

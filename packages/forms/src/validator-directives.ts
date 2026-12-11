@@ -3,7 +3,7 @@
  * with `ngModel`, `formControlName` and `[formControl]`, and update the
  * control's validity when their inputs change.
  */
-import { Directive, forwardRef, InjectionToken, input } from '@lipi/core';
+import { Directive, forwardRef, InjectionToken, input } from '@lipijs/core';
 import type { AbstractControl, AsyncValidatorFn, ValidationErrors, ValidatorFn } from './model.js';
 import { Validators } from './validators.js';
 

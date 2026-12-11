@@ -1,4 +1,4 @@
-import { Component, DomSanitizer, inject, signal, type SafeResourceUrl } from '@lipi/core';
+import { Component, DomSanitizer, inject, signal, type SafeResourceUrl } from '@lipijs/core';
 
 @Component({
   selector: 'x-security',

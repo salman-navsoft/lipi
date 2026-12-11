@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { bootstrapApplication, type ApplicationRef } from '@lipi/platform-browser';
-import { Router } from '@lipi/router';
+import { bootstrapApplication, type ApplicationRef } from '@lipijs/platform-browser';
+import { Router } from '@lipijs/router';
 import { AppComponent } from './app.component.js';
 import { appProviders } from './app.config.js';
 import { AuthService } from './auth.service.js';

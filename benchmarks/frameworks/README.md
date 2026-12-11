@@ -39,15 +39,15 @@ on them; each framework is a dependency of its own app package only.
 
 ## The apps
 
-| App       | Source                                                            | Build                                      |
-| --------- | ----------------------------------------------------------------- | ------------------------------------------ |
-| `vanilla` | Written for this suite (template cloning, one delegated listener) | Vite                                       |
-| `lipi`    | Written for this suite (a signal per row label)                   | Vite + `@lipi/compiler`, packages' `dist/` |
-| `angular` | js-framework-benchmark `keyed/angular-cf-signals-nozone`          | Angular CLI (`@angular/build:application`) |
-| `react`   | js-framework-benchmark `keyed/react-hooks`                        | Vite (JSX by Oxc, automatic runtime)       |
-| `vue`     | js-framework-benchmark `keyed/vue`                                | Vite + `@vitejs/plugin-vue`                |
-| `svelte`  | js-framework-benchmark `keyed/svelte` (runes)                     | Vite + `@sveltejs/vite-plugin-svelte`      |
-| `solid`   | js-framework-benchmark `keyed/solid-next` (Solid 2)               | Vite + `@solidjs/vite-plugin`              |
+| App       | Source                                                            | Build                                        |
+| --------- | ----------------------------------------------------------------- | -------------------------------------------- |
+| `vanilla` | Written for this suite (template cloning, one delegated listener) | Vite                                         |
+| `lipi`    | Written for this suite (a signal per row label)                   | Vite + `@lipijs/compiler`, packages' `dist/` |
+| `angular` | js-framework-benchmark `keyed/angular-cf-signals-nozone`          | Angular CLI (`@angular/build:application`)   |
+| `react`   | js-framework-benchmark `keyed/react-hooks`                        | Vite (JSX by Oxc, automatic runtime)         |
+| `vue`     | js-framework-benchmark `keyed/vue`                                | Vite + `@vitejs/plugin-vue`                  |
+| `svelte`  | js-framework-benchmark `keyed/svelte` (runes)                     | Vite + `@sveltejs/vite-plugin-svelte`        |
+| `solid`   | js-framework-benchmark `keyed/solid-next` (Solid 2)               | Vite + `@solidjs/vite-plugin`                |
 
 The five adapted apps come from
 [js-framework-benchmark](https://github.com/krausest/js-framework-benchmark)

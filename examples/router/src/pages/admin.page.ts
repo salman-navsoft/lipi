@@ -1,4 +1,4 @@
-import { Component, inject } from '@lipi/core';
+import { Component, inject } from '@lipijs/core';
 import { AuthService } from '../auth.service.js';
 
 @Component({

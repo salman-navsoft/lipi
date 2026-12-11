@@ -1,5 +1,5 @@
 /**
- * @lipi/compiler-analysis — name resolution, component matching and template
+ * @lipijs/compiler-analysis — name resolution, component matching and template
  * checks (LIPI-2xxx). Workspace-internal (ADR-012).
  */
 export {
@@ -25,5 +25,5 @@ export {
   type ElementDescription,
 } from './selector.js';
 
-/** Version of this package. All @lipi/* packages are versioned in lockstep. */
+/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

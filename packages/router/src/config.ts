@@ -1,7 +1,7 @@
 /**
  * Route configuration: types and validation.
  */
-import type { Provider, Type } from '@lipi/core';
+import type { Provider, Type } from '@lipijs/core';
 import type { ActivatedRouteSnapshot, RouterStateSnapshot } from './state.js';
 import type { UrlTree } from './url.js';
 

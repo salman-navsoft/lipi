@@ -1,6 +1,6 @@
 /**
  * The compiler has its own copy of the selector parser (ADR-003 forbids it
- * importing @lipi/core). Both must accept, reject and match identically.
+ * importing @lipijs/core). Both must accept, reject and match identically.
  */
 import { describe, expect, it } from 'vitest';
 import * as analysis from '../../packages/compiler-analysis/src/selector.ts';

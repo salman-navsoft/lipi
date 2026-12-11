@@ -1,11 +1,11 @@
-import { Component, computed, inject, Injectable, InjectionToken, signal } from '@lipi/core';
+import { Component, computed, inject, Injectable, InjectionToken, signal } from '@lipijs/core';
 import {
   ActivatedRoute,
   RouterLink,
   RouterLinkActive,
   RouterOutlet,
   type Routes,
-} from '@lipi/router';
+} from '@lipijs/router';
 
 /** Provided by the shell component (component tree). */
 export const SHELL_NAME = new InjectionToken<string>('SHELL_NAME');

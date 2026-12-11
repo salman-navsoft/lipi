@@ -1,5 +1,5 @@
 /**
- * Template AST (ARCHITECTURE §7). Produced by `@lipi/compiler-parser`,
+ * Template AST (ARCHITECTURE §7). Produced by `@lipijs/compiler-parser`,
  * consumed by analysis and lowering. Plain data: safe to snapshot and to
  * serialize.
  */

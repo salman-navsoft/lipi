@@ -1,5 +1,5 @@
 {
-  "name": "@lipi/example-http",
+  "name": "@lipijs/example-http",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,13 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@lipi/core": "workspace:*",
-    "@lipi/http": "workspace:*",
-    "@lipi/platform-browser": "workspace:*",
-    "@lipi/runtime": "workspace:*"
+    "@lipijs/core": "workspace:*",
+    "@lipijs/http": "workspace:*",
+    "@lipijs/platform-browser": "workspace:*",
+    "@lipijs/runtime": "workspace:*"
   },
   "devDependencies": {
-    "@lipi/compiler": "workspace:*",
+    "@lipijs/compiler": "workspace:*",
     "vite": "^8.4.0"
   }
 }

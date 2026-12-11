@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { provideHttpClient } from '@lipi/http';
-import { HttpTestingController, provideHttpClientTesting } from '@lipi/http/testing';
-import { cleanup, navigate, provideRouterTesting, render, TestBed } from '@lipi/testing';
+import { provideHttpClient } from '@lipijs/http';
+import { HttpTestingController, provideHttpClientTesting } from '@lipijs/http/testing';
+import { cleanup, navigate, provideRouterTesting, render, TestBed } from '@lipijs/testing';
 import {
   CounterComponent,
   Greeter,

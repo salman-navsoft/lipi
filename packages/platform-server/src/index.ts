@@ -1,5 +1,5 @@
 /**
- * @lipi/platform-server — renders LIPI applications to HTML on the server
+ * @lipijs/platform-server — renders LIPI applications to HTML on the server
  * (Node), with markers for hydration in the browser.
  */
 export { renderApplication, type RenderApplicationOptions, type RenderResult } from './render.js';
@@ -13,5 +13,5 @@ export {
   type SerializeOptions,
 } from './dom.js';
 
-/** Version of this package. All @lipi/* packages are versioned in lockstep. */
+/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

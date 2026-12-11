@@ -1,4 +1,4 @@
-import { Component, signal } from '@lipi/core';
+import { Component, signal } from '@lipijs/core';
 
 @Component({
   selector: 'app-counter',

@@ -1,8 +1,8 @@
-import { Component, inject, input, RESPONSE_INIT, signal } from '@lipi/core';
-import { NgIf } from '@lipi/common';
-import { httpResource } from '@lipi/http';
-import { ActivatedRoute, RouterLink, RouterOutlet, type Routes } from '@lipi/router';
-import { computed } from '@lipi/core';
+import { Component, inject, input, RESPONSE_INIT, signal } from '@lipijs/core';
+import { NgIf } from '@lipijs/common';
+import { httpResource } from '@lipijs/http';
+import { ActivatedRoute, RouterLink, RouterOutlet, type Routes } from '@lipijs/router';
+import { computed } from '@lipijs/core';
 
 @Component({
   selector: 'ssr-badge',

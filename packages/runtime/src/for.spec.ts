@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest';
-import { effect, signal, type WritableSignal } from '@lipi/reactivity';
+import { effect, signal, type WritableSignal } from '@lipijs/reactivity';
 import { bindAttribute, bindText, forBlock, template } from './index.js';
 import { longestIncreasingSubsequence } from './for.js';
 import { countMutations, mount } from './test-utils.js';

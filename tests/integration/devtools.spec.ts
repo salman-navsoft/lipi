@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { enableDevtools, preview, type Devtools } from '@lipi/devtools';
-import { cleanup, provideRouterTesting, render, TestBed } from '@lipi/testing';
+import { enableDevtools, preview, type Devtools } from '@lipijs/devtools';
+import { cleanup, provideRouterTesting, render, TestBed } from '@lipijs/testing';
 import { CartComponent, ItemComponent, RoutedShellComponent } from './fixtures/devtools.js';
 
 let devtools: Devtools;

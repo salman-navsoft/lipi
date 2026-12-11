@@ -1,4 +1,4 @@
-import type { Routes } from '@lipi/router';
+import type { Routes } from '@lipijs/router';
 import { HomePage } from './pages/home.page.js';
 import { NotFoundPage } from './pages/not-found.page.js';
 import { UserPage } from './pages/user.page.js';

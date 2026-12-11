@@ -1,10 +1,10 @@
 /**
- * @lipi/devtools — inspect a running LIPI app during development.
+ * @lipijs/devtools — inspect a running LIPI app during development.
  *
  * ```ts
  * // main.ts — before bootstrapApplication
  * if (import.meta.env.DEV) {
- *   const { enableDevtools } = await import('@lipi/devtools');
+ *   const { enableDevtools } = await import('@lipijs/devtools');
  *   enableDevtools(); // Ctrl+Shift+L toggles the panel; also globalThis.__LIPI_DEVTOOLS__
  * }
  * ```
@@ -12,9 +12,9 @@
  * In production builds `import.meta.env.DEV` is false, so none of this code
  * is bundled.
  */
-import { effect, signal, untracked, type Injector, type Signal } from '@lipi/core';
-import { tokenName } from '@lipi/di';
-import { setDevtoolsHook, type ComponentCreatedEvent } from '@lipi/runtime';
+import { effect, signal, untracked, type Injector, type Signal } from '@lipijs/core';
+import { tokenName } from '@lipijs/di';
+import { setDevtoolsHook, type ComponentCreatedEvent } from '@lipijs/runtime';
 import { createPanel, type Panel } from './panel.js';
 import { signalFields } from './signals.js';
 
@@ -213,5 +213,5 @@ export function enableDevtools(options: DevtoolsOptions = {}): Devtools {
   return devtools;
 }
 
-/** Version of this package. All @lipi/* packages are versioned in lockstep. */
+/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

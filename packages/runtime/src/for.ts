@@ -7,8 +7,8 @@
  * increasing subsequence of old positions in place. Fast paths: common
  * prefix/suffix, append-only, remove-only, create-all and clear-all.
  */
-import { effect, signal, untracked, type Signal, type WritableSignal } from '@lipi/reactivity';
-import { disposeOwner, getActiveOwner, type Owner } from '@lipi/reactivity/internal';
+import { effect, signal, untracked, type Signal, type WritableSignal } from '@lipijs/reactivity';
+import { disposeOwner, getActiveOwner, type Owner } from '@lipijs/reactivity/internal';
 import {
   anchorParent,
   destroyView,

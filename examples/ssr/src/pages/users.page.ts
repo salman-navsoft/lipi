@@ -1,6 +1,6 @@
-import { Component } from '@lipi/core';
-import { httpResource } from '@lipi/http';
-import { RouterLink } from '@lipi/router';
+import { Component } from '@lipijs/core';
+import { httpResource } from '@lipijs/http';
+import { RouterLink } from '@lipijs/router';
 
 interface User {
   readonly id: number;

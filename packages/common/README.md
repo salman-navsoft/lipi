@@ -1,9 +1,9 @@
-# @lipi/common
+# @lipijs/common
 
 Built-in directives and pipes. Import what a template uses:
 
 ```ts
-import { NgIf, NgFor, DatePipe, CurrencyPipe } from '@lipi/common';
+import { NgIf, NgFor, DatePipe, CurrencyPipe } from '@lipijs/common';
 
 @Component({ selector: 'app-orders', imports: [NgIf, NgFor, DatePipe, CurrencyPipe], templateUrl: './orders.html' })
 export class OrdersComponent { … }
