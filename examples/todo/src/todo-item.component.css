@@ -1,0 +1,15 @@
+:host {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+.done {
+  text-decoration: line-through;
+  color: rgb(150, 150, 150);
+}
+.remove {
+  border: none;
+  background: none;
+  cursor: pointer;
+}

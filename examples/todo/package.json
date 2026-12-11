@@ -1,0 +1,20 @@
+{
+  "name": "@lipi/example-todo",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lipi/core": "workspace:*",
+    "@lipi/platform-browser": "workspace:*",
+    "@lipi/runtime": "workspace:*"
+  },
+  "devDependencies": {
+    "@lipi/compiler": "workspace:*",
+    "vite": "^8.4.0"
+  }
+}

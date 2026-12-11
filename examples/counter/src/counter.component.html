@@ -1,0 +1,10 @@
+<div>
+  <h1>{{ title }}</h1>
+  <h2>Count: {{ count() }}</h2>
+
+  <button (click)="increment()">Increase</button>
+
+  @if (count() > 10) {
+    <p>Maximum reached!</p>
+  }
+</div>

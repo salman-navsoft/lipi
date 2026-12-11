@@ -1,0 +1,33 @@
+{
+  "name": "@lipi/common",
+  "version": "0.0.0",
+  "description": "Built-in directives and pipes.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@lipi/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "lipi-metadata.json"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@lipi/core": "workspace:*"
+  },
+  "lipi": {
+    "metadata": "./lipi-metadata.json",
+    "stability": "experimental"
+  },
+  "devDependencies": {
+    "@lipi/compiler": "workspace:*"
+  }
+}

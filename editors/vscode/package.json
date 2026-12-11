@@ -1,0 +1,44 @@
+{
+  "name": "lipi-vscode",
+  "displayName": "LIPI",
+  "version": "0.0.0",
+  "private": true,
+  "description": "LIPI template support for VS Code: template errors, hover, go to definition and completion, from the project's @lipi/language-service.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "./dist/extension.js",
+  "engines": {
+    "vscode": "^1.91.0",
+    "node": ">=22.18.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/node_modules/@lipi/language-service/package.json"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "The extension runs the workspace's own @lipi/language-service, which is code from the workspace."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "lipi.restartServer",
+        "title": "LIPI: Restart Language Server"
+      }
+    ]
+  },
+  "scripts": {},
+  "dependencies": {
+    "vscode-languageclient": "12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/vscode": "1.91.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "budgets": [
+    {
+      "type": "initial",
+      "maximumWarning": "36kB",
+      "maximumError": "43kB"
+    }
+  ]
+}

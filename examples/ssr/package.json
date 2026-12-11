@@ -1,0 +1,26 @@
+{
+  "name": "@lipi/example-ssr",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node ../../packages/cli/dist/bin.js build --ssr src/main.server.ts",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@lipi/core": "workspace:*",
+    "@lipi/http": "workspace:*",
+    "@lipi/hydration": "workspace:*",
+    "@lipi/platform-browser": "workspace:*",
+    "@lipi/platform-server": "workspace:*",
+    "@lipi/router": "workspace:*",
+    "@lipi/runtime": "workspace:*",
+    "@lipi/ssr": "workspace:*"
+  },
+  "devDependencies": {
+    "@lipi/cli": "workspace:*",
+    "@lipi/compiler": "workspace:*",
+    "vite": "^8.4.0"
+  }
+}

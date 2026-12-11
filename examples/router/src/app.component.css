@@ -1,0 +1,16 @@
+header {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding: 0.5rem 0;
+}
+nav a {
+  margin-right: 0.75rem;
+}
+nav a.active {
+  font-weight: bold;
+}
+.loading {
+  color: #888;
+}

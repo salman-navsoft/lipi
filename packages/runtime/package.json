@@ -1,0 +1,30 @@
+{
+  "name": "@lipi/runtime",
+  "version": "0.0.0",
+  "description": "The instructions compiled templates call: DOM creation, bindings, blocks and component creation. Used by compiled code, not written by hand.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@lipi/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@lipi/core": "workspace:*",
+    "@lipi/reactivity": "workspace:*",
+    "@lipi/di": "workspace:*"
+  },
+  "lipi": {
+    "stability": "experimental"
+  }
+}

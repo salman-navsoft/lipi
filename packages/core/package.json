@@ -1,0 +1,34 @@
+{
+  "name": "@lipi/core",
+  "version": "0.0.0",
+  "description": "Authoring API: components, directives, pipes, inputs and outputs, lifecycle, security, and the signals and DI it re-exports.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@lipi/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./internal": {
+      "@lipi/source": "./src/internal.ts",
+      "types": "./dist/internal.d.ts",
+      "default": "./dist/internal.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@lipi/reactivity": "workspace:*",
+    "@lipi/di": "workspace:*"
+  },
+  "lipi": {
+    "stability": "experimental"
+  }
+}

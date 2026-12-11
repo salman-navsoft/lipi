@@ -1,0 +1,28 @@
+{
+  "name": "@lipi/compiler-analysis",
+  "version": "0.0.0",
+  "description": "Scope resolution, selector matching and diagnostics (internal).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@lipi/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@lipi/compiler-ast": "workspace:*"
+  },
+  "lipi": {
+    "stability": "internal"
+  }
+}

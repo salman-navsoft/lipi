@@ -1,0 +1,30 @@
+{
+  "name": "@lipi/compiler-codegen",
+  "version": "0.0.0",
+  "description": "JavaScript code generation from analyzed templates: DOM instructions and scoped CSS (internal).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@lipi/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@lipi/compiler-ast": "workspace:*",
+    "@lipi/compiler-analysis": "workspace:*",
+    "@lipi/compiler-optimizer": "workspace:*"
+  },
+  "lipi": {
+    "stability": "internal"
+  }
+}

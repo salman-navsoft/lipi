@@ -1,0 +1,15 @@
+packages:
+  - 'packages/*'
+  - 'examples/*'
+  # Editor extensions (private; published to editor marketplaces, not npm).
+  - 'editors/*'
+  # Cross-framework benchmark apps (private; never published).
+  - 'benchmarks/frameworks/apps/*'
+
+# Install scripts stay disabled. These packages (pulled in by the Angular
+# benchmark app's build tools) ship prebuilt binaries as optional dependencies.
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: false
+  lmdb: false
+  msgpackr-extract: false

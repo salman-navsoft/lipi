@@ -1,0 +1,17 @@
+label {
+  display: block;
+  margin: 0.5rem 0;
+}
+.error {
+  color: #b00020;
+  margin: 0.25rem 0;
+}
+.hint {
+  color: #666;
+}
+input.ng-invalid.ng-touched {
+  border-color: #b00020;
+}
+fieldset {
+  margin: 0.75rem 0;
+}

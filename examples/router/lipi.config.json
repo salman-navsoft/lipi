@@ -1,0 +1,14 @@
+{
+  "budgets": [
+    {
+      "type": "initial",
+      "maximumWarning": "29kB",
+      "maximumError": "35kB"
+    },
+    {
+      "type": "bundle",
+      "name": "about.page",
+      "maximumError": "2kB"
+    }
+  ]
+}

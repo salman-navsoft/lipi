@@ -1,0 +1,364 @@
+{
+  "version": 1,
+  "declarations": [
+    {
+      "kind": "directive",
+      "name": "CheckboxControlValueAccessor",
+      "selector": "input[type=checkbox][formControlName],input[type=checkbox][formControl],input[type=checkbox][ngModel]",
+      "inputs": {},
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "CheckboxRequiredValidator",
+      "selector": "input[type=checkbox][required][ngModel],input[type=checkbox][required][formControlName],input[type=checkbox][required][formControl]",
+      "inputs": {
+        "required": {
+          "field": "required",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "DefaultValueAccessor",
+      "selector": "input:not([type=checkbox])[formControlName],textarea[formControlName],input:not([type=checkbox])[formControl],textarea[formControl],input:not([type=checkbox])[ngModel],textarea[ngModel],[ngDefaultControl]",
+      "inputs": {},
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "EmailValidator",
+      "selector": "[email][ngModel],[email][formControlName],[email][formControl]",
+      "inputs": {
+        "email": {
+          "field": "email",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "FormArrayName",
+      "selector": "[formArrayName]",
+      "inputs": {
+        "formArrayName": {
+          "field": "formArrayName",
+          "required": true
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "FormControlDirective",
+      "selector": "[formControl]",
+      "inputs": {
+        "formControl": {
+          "field": "formControl",
+          "required": true
+        }
+      },
+      "outputs": [],
+      "exportAs": "ngForm"
+    },
+    {
+      "kind": "directive",
+      "name": "FormControlName",
+      "selector": "[formControlName]",
+      "inputs": {
+        "formControlName": {
+          "field": "formControlName",
+          "required": true
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "FormGroupDirective",
+      "selector": "[formGroup]",
+      "inputs": {
+        "formGroup": {
+          "field": "formGroup",
+          "required": true
+        }
+      },
+      "outputs": [
+        "ngSubmit"
+      ],
+      "exportAs": "ngForm"
+    },
+    {
+      "kind": "directive",
+      "name": "FormGroupName",
+      "selector": "[formGroupName]",
+      "inputs": {
+        "formGroupName": {
+          "field": "formGroupName",
+          "required": true
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "group",
+      "name": "FormsModule",
+      "members": [
+        "NgForm",
+        "NgModel",
+        "NgModelGroup",
+        "VALUE_ACCESSORS",
+        "VALIDATOR_DIRECTIVES"
+      ]
+    },
+    {
+      "kind": "directive",
+      "name": "MaxLengthValidator",
+      "selector": "[maxlength][ngModel],[maxlength][formControlName],[maxlength][formControl]",
+      "inputs": {
+        "maxlength": {
+          "field": "maxlength",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "MaxValidator",
+      "selector": "input[type=number][max][ngModel],input[type=number][max][formControlName],input[type=number][max][formControl]",
+      "inputs": {
+        "max": {
+          "field": "max",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "MinLengthValidator",
+      "selector": "[minlength][ngModel],[minlength][formControlName],[minlength][formControl]",
+      "inputs": {
+        "minlength": {
+          "field": "minlength",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "MinValidator",
+      "selector": "input[type=number][min][ngModel],input[type=number][min][formControlName],input[type=number][min][formControl]",
+      "inputs": {
+        "min": {
+          "field": "min",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "NgForm",
+      "selector": "form:not([ngNoForm]):not([formGroup]),ng-form,[ngForm]",
+      "inputs": {
+        "ngFormOptions": {
+          "field": "ngFormOptions",
+          "required": false
+        }
+      },
+      "outputs": [
+        "ngSubmit"
+      ],
+      "exportAs": "ngForm"
+    },
+    {
+      "kind": "directive",
+      "name": "NgModel",
+      "selector": "[ngModel]:not([formControlName]):not([formControl])",
+      "inputs": {
+        "ngModel": {
+          "field": "model",
+          "required": false
+        },
+        "name": {
+          "field": "nameInput",
+          "required": false
+        },
+        "disabled": {
+          "field": "isDisabled",
+          "required": false
+        },
+        "ngModelOptions": {
+          "field": "ngModelOptions",
+          "required": false
+        }
+      },
+      "outputs": [
+        "ngModelChange"
+      ],
+      "outputFields": {
+        "ngModelChange": "update"
+      },
+      "exportAs": "ngModel"
+    },
+    {
+      "kind": "directive",
+      "name": "NgModelGroup",
+      "selector": "[ngModelGroup]",
+      "inputs": {
+        "ngModelGroup": {
+          "field": "ngModelGroup",
+          "required": true
+        }
+      },
+      "outputs": [],
+      "exportAs": "ngModelGroup"
+    },
+    {
+      "kind": "directive",
+      "name": "NgSelectOption",
+      "selector": "option",
+      "inputs": {
+        "ngValue": {
+          "field": "ngValue",
+          "required": false
+        },
+        "value": {
+          "field": "value",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "NumberValueAccessor",
+      "selector": "input[type=number][formControlName],input[type=number][formControl],input[type=number][ngModel]",
+      "inputs": {},
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "PatternValidator",
+      "selector": "[pattern][ngModel],[pattern][formControlName],[pattern][formControl]",
+      "inputs": {
+        "pattern": {
+          "field": "pattern",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "RadioControlValueAccessor",
+      "selector": "input[type=radio][formControlName],input[type=radio][formControl],input[type=radio][ngModel]",
+      "inputs": {
+        "value": {
+          "field": "value",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "RangeValueAccessor",
+      "selector": "input[type=range][formControlName],input[type=range][formControl],input[type=range][ngModel]",
+      "inputs": {},
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "group",
+      "name": "ReactiveFormsModule",
+      "members": [
+        "FormGroupDirective",
+        "FormControlDirective",
+        "FormControlName",
+        "FormGroupName",
+        "FormArrayName",
+        "VALUE_ACCESSORS",
+        "VALIDATOR_DIRECTIVES"
+      ]
+    },
+    {
+      "kind": "directive",
+      "name": "RequiredValidator",
+      "selector": ":not([type=checkbox])[required][ngModel],:not([type=checkbox])[required][formControlName],:not([type=checkbox])[required][formControl]",
+      "inputs": {
+        "required": {
+          "field": "required",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "SelectControlValueAccessor",
+      "selector": "select:not([multiple])[formControlName],select:not([multiple])[formControl],select:not([multiple])[ngModel]",
+      "inputs": {},
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "SelectMultipleControlValueAccessor",
+      "selector": "select[multiple][formControlName],select[multiple][formControl],select[multiple][ngModel]",
+      "inputs": {},
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "group",
+      "name": "VALIDATOR_DIRECTIVES",
+      "members": [
+        "RequiredValidator",
+        "CheckboxRequiredValidator",
+        "EmailValidator",
+        "MinLengthValidator",
+        "MaxLengthValidator",
+        "PatternValidator",
+        "MinValidator",
+        "MaxValidator"
+      ]
+    },
+    {
+      "kind": "group",
+      "name": "VALUE_ACCESSORS",
+      "members": [
+        "DefaultValueAccessor",
+        "NumberValueAccessor",
+        "RangeValueAccessor",
+        "CheckboxControlValueAccessor",
+        "RadioControlValueAccessor",
+        "SelectControlValueAccessor",
+        "SelectMultipleControlValueAccessor",
+        "NgSelectOption"
+      ]
+    }
+  ]
+}

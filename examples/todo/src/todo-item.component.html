@@ -1,0 +1,12 @@
+<label>
+  <input type="checkbox" [checked]="todo().done" (change)="toggle.emit()" />
+  <span class="title" [class.done]="todo().done">{{ todo().title }}</span>
+</label>
+<button
+  type="button"
+  class="remove"
+  [attr.aria-label]="'Delete ' + todo().title"
+  (click)="remove.emit()"
+>
+  ×
+</button>

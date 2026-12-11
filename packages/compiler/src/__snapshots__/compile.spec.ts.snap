@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`compileFile > compiles the counter template to direct DOM instructions 1`] = `
+"import { Component, signal } from '@lipi/core';
+export class CounterComponent {
+    title = 'Welcome to LIPI';
+    count = signal(0);
+    increment() { this.count.update((v) => v + 1); }
+}
+$$setComponentDef($$defineComponent(CounterComponent, { template: "", selector: "app-counter" }, { render: CounterComponent_render, styles: [], scopeId: "s7vpbn" }));
+
+// ---- compiled by @lipi/compiler ----
+import { defineComponent as $$defineComponent, setComponentDef as $$setComponentDef } from '@lipi/core/internal';
+import { bindText as $$bindText, ifBlock as $$ifBlock, listen as $$listen, str as $$str, template as $$template } from '@lipi/runtime';
+const $$CounterComponent_tpl1 = $$template("<div _lipi-c-s7vpbn><h1 _lipi-c-s7vpbn> </h1><h2 _lipi-c-s7vpbn> </h2><button _lipi-c-s7vpbn>Increase</button><!></div>");
+const $$CounterComponent_tpl10 = $$template("<p _lipi-c-s7vpbn>Maximum reached!</p>");
+function CounterComponent_render($$ctx, $$c) {
+  const $$root2 = $$CounterComponent_tpl1();
+  const $$n3 = $$root2.firstChild;
+  const $$n4 = $$n3.firstChild;
+  const $$n5 = $$n3.nextSibling;
+  const $$n6 = $$n5.firstChild;
+  const $$n7 = $$n5.nextSibling;
+  const $$n8 = $$n7.nextSibling;
+  $$listen($$n7, "click", ($event) => {
+    try {
+      $$ctx.increment();
+    } finally {
+      $$c.markForCheck();
+    }
+  });
+  $$bindText($$n4, () => ($$c.refresh(), $$ctx.title));
+  $$bindText($$n6, () => ($$c.refresh(), "Count: " + $$str($$ctx.count())));
+  $$ifBlock($$n8, [{ when: () => ($$c.refresh(), ($$ctx.count() > 10)), render: () => {
+      const $$root11 = $$CounterComponent_tpl10();
+      return $$root11;
+    } }]);
+  return $$root2;
+}
+"
+`;

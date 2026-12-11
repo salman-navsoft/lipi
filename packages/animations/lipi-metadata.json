@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "declarations": [
+    {
+      "kind": "directive",
+      "name": "AnimateEnter",
+      "selector": "[animateEnter]",
+      "inputs": {
+        "animateEnter": {
+          "field": "animateEnter",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "AnimateLeave",
+      "selector": "[animateLeave]",
+      "inputs": {
+        "animateLeave": {
+          "field": "animateLeave",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "group",
+      "name": "ANIMATIONS",
+      "members": [
+        "AnimateEnter",
+        "AnimateLeave"
+      ]
+    }
+  ]
+}

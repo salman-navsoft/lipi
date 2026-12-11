@@ -1,0 +1,23 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`the STEP 0 example template > parses without diagnostics 1`] = `
+"<div> [0,182]
+  text "\\n  " [5,8]
+  <h1> [8,28]
+    bound-text "" {{title}} ""[12,23]
+  text "\\n  " [28,31]
+  <h2> [31,60]
+    bound-text "Count: " {{count()}} ""[35,55]
+  text "\\n\\n  " [60,64]
+  <button> [64,119]
+      (click)=increment()
+    text "\\n    Increase\\n  " [94,110]
+  text "\\n\\n  " [119,123]
+  @if-block [123,175]
+    branch (count() > 10) [123,175]
+      text "\\n    " [143,148]
+      <p> [148,171]
+        text "Maximum reached!" [151,167]
+      text "\\n  " [171,174]
+  text "\\n" [175,176]"
+`;

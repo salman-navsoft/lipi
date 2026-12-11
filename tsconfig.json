@@ -1,0 +1,80 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/animations"
+    },
+    {
+      "path": "./packages/cli"
+    },
+    {
+      "path": "./packages/common"
+    },
+    {
+      "path": "./packages/compiler"
+    },
+    {
+      "path": "./packages/compiler-analysis"
+    },
+    {
+      "path": "./packages/compiler-ast"
+    },
+    {
+      "path": "./packages/compiler-codegen"
+    },
+    {
+      "path": "./packages/compiler-optimizer"
+    },
+    {
+      "path": "./packages/compiler-parser"
+    },
+    {
+      "path": "./packages/core"
+    },
+    {
+      "path": "./packages/devtools"
+    },
+    {
+      "path": "./packages/di"
+    },
+    {
+      "path": "./packages/forms"
+    },
+    {
+      "path": "./packages/http"
+    },
+    {
+      "path": "./packages/hydration"
+    },
+    {
+      "path": "./packages/i18n"
+    },
+    {
+      "path": "./packages/language-service"
+    },
+    {
+      "path": "./packages/platform-browser"
+    },
+    {
+      "path": "./packages/platform-server"
+    },
+    {
+      "path": "./packages/reactivity"
+    },
+    {
+      "path": "./packages/router"
+    },
+    {
+      "path": "./packages/runtime"
+    },
+    {
+      "path": "./packages/ssr"
+    },
+    {
+      "path": "./packages/testing"
+    },
+    {
+      "path": "./editors/vscode"
+    }
+  ]
+}

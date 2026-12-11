@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "declarations": [
+    {
+      "kind": "pipe",
+      "name": "TranslatePipe",
+      "pipeName": "translate",
+      "pure": false
+    }
+  ]
+}

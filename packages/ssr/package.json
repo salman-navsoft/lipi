@@ -1,0 +1,25 @@
+{
+  "name": "@lipi/ssr",
+  "version": "0.0.0",
+  "description": "Serving server-rendered LIPI apps: a Vite dev plugin and a Node request handler.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@lipi/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "lipi": {
+    "stability": "experimental"
+  }
+}

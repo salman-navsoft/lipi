@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "composite": false,
+    "declaration": false,
+    "declarationMap": false,
+    "incremental": false,
+    "allowImportingTsExtensions": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["node", "vitest/browser"],
+    "customConditions": ["@lipi/source"]
+  },
+  // The other frameworks' benchmark apps are compiled by their own toolchains.
+  "exclude": [
+    "benchmarks/frameworks/apps/angular",
+    "benchmarks/frameworks/apps/react",
+    "benchmarks/frameworks/apps/vue",
+    "benchmarks/frameworks/apps/svelte",
+    "benchmarks/frameworks/apps/solid"
+  ],
+  "include": [
+    "packages/*/src/**/*.ts",
+    "examples/*/src/**/*.ts",
+    "examples/*/vite.config.ts",
+    "examples/*/mock-api.ts",
+    "examples/*/*-api.ts",
+    "tests/**/*.ts",
+    "benchmarks/**/*.ts",
+    "tools/**/*.ts",
+    "vitest.config.ts",
+    "vitest.bench.config.ts",
+    "vitest.browser.config.ts"
+  ]
+}

@@ -1,0 +1,112 @@
+<h1>Sign up</h1>
+<form [formGroup]="signup" (ngSubmit)="submitSignup()" aria-label="Sign up">
+  <label>
+    Username
+    <input formControlName="username" autocomplete="username" />
+  </label>
+  @let username = signup.controls.username;
+  @if (username.pending()) {
+    <p class="hint" role="status">Checking…</p>
+  }
+  @if (username.touched() && username.hasError('required')) {
+    <p class="error">Username is required.</p>
+  }
+  @if (username.hasError('minlength')) {
+    <p class="error">At least 3 characters.</p>
+  }
+  @if (username.hasError('taken')) {
+    <p class="error">That username is taken.</p>
+  }
+
+  <label>
+    Email
+    <input type="email" formControlName="email" autocomplete="email" />
+  </label>
+  @if (signup.controls.email.touched() && signup.controls.email.invalid()) {
+    <p class="error">Enter a valid email address.</p>
+  }
+
+  <label>
+    Age
+    <input type="number" formControlName="age" />
+  </label>
+  @if (signup.controls.age.hasError('min')) {
+    <p class="error">You must be at least 13.</p>
+  }
+
+  <fieldset formGroupName="passwords">
+    <legend>Password</legend>
+    <label
+      >Password <input type="password" formControlName="password" autocomplete="new-password"
+    /></label>
+    <label
+      >Confirm <input type="password" formControlName="confirm" autocomplete="new-password"
+    /></label>
+    @if (signup.controls.passwords.hasError('mismatch') && signup.controls.passwords.touched()) {
+      <p class="error">Passwords don't match.</p>
+    }
+  </fieldset>
+
+  <fieldset>
+    <legend>Plan</legend>
+    <label><input type="radio" formControlName="plan" [value]="'free'" name="plan" /> Free</label>
+    <label><input type="radio" formControlName="plan" [value]="'pro'" name="plan" /> Pro</label>
+  </fieldset>
+
+  <fieldset formArrayName="phones">
+    <legend>Phone numbers</legend>
+    @for (phone of phones.controls; track phone; let i = $index) {
+      <div class="row">
+        <input [formControlName]="i" [attr.aria-label]="'Phone ' + (i + 1)" />
+        <button
+          type="button"
+          (click)="removePhone(i)"
+          [attr.aria-label]="'Remove phone ' + (i + 1)"
+        >
+          ×
+        </button>
+      </div>
+    }
+    <button type="button" (click)="addPhone()">Add phone</button>
+  </fieldset>
+
+  <div class="rating">How did you hear about LIPI? <app-rating formControlName="rating" /></div>
+
+  <label><input type="checkbox" formControlName="terms" /> I accept the terms</label>
+
+  <button type="submit">Create account</button>
+  <p class="status">Form status: {{ signup.status() }}</p>
+</form>
+@if (account()) {
+  <pre class="result">{{ summary() }}</pre>
+}
+
+<h2>Newsletter (template-driven)</h2>
+<form #news="ngForm" (ngSubmit)="subscribe(newsletterEmail())" aria-label="Newsletter">
+  <label>
+    Newsletter email
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="newsletterEmail"
+      required
+      email
+      #email="ngModel"
+    />
+  </label>
+  @if (email.touched() && email.invalid()) {
+    <p class="error">A valid email is required.</p>
+  }
+  <label>
+    Topics
+    <select name="topics" multiple [(ngModel)]="topics">
+      <option value="releases">Releases</option>
+      <option value="tutorials">Tutorials</option>
+      <option value="events">Events</option>
+    </select>
+  </label>
+  <button type="submit" [disabled]="news.invalid()">Subscribe</button>
+</form>
+@if (subscribed(); as who) {
+  <p class="subscribed">Subscribed {{ who }} to {{ topics().join(', ') }}.</p>
+}

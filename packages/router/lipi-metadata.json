@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "declarations": [
+    {
+      "kind": "directive",
+      "name": "RouterLink",
+      "selector": "[routerLink]",
+      "inputs": {
+        "routerLink": {
+          "field": "routerLink",
+          "required": false
+        },
+        "queryParams": {
+          "field": "queryParams",
+          "required": false
+        },
+        "fragment": {
+          "field": "fragment",
+          "required": false
+        },
+        "queryParamsHandling": {
+          "field": "queryParamsHandling",
+          "required": false
+        },
+        "replaceUrl": {
+          "field": "replaceUrl",
+          "required": false
+        },
+        "state": {
+          "field": "state",
+          "required": false
+        },
+        "relativeTo": {
+          "field": "relativeTo",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "RouterLinkActive",
+      "selector": "[routerLinkActive]",
+      "inputs": {
+        "routerLinkActive": {
+          "field": "routerLinkActive",
+          "required": false
+        },
+        "routerLinkActiveOptions": {
+          "field": "routerLinkActiveOptions",
+          "required": false
+        },
+        "ariaCurrentWhenActive": {
+          "field": "ariaCurrentWhenActive",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": "routerLinkActive"
+    },
+    {
+      "kind": "directive",
+      "name": "RouterOutlet",
+      "selector": "router-outlet",
+      "inputs": {},
+      "outputs": [
+        "activate",
+        "deactivate"
+      ],
+      "exportAs": "outlet"
+    }
+  ]
+}

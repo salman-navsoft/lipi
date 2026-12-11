@@ -1,0 +1,25 @@
+{
+  "name": "@lipi/compiler-ast",
+  "version": "0.0.0",
+  "description": "Template, expression and IR node definitions (internal).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@lipi/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "lipi": {
+    "stability": "internal"
+  }
+}

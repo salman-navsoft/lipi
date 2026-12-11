@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  font-family: system-ui, sans-serif;
+}
+h2 {
+  color: rgb(37, 99, 235);
+}
+p {
+  color: rgb(220, 38, 38);
+}

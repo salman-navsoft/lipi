@@ -1,0 +1,12 @@
+:host {
+  display: block;
+  max-width: 480px;
+  font-family: system-ui, sans-serif;
+}
+ul {
+  list-style: none;
+  padding: 0;
+}
+.empty {
+  color: rgb(120, 120, 120);
+}

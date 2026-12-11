@@ -1,0 +1,37 @@
+<section>
+  <header>
+    <h1>{{ title }}</h1>
+    <input
+      #newTodo
+      class="new-todo"
+      aria-label="New todo"
+      placeholder="What needs to be done?"
+      (keydown.enter)="store.add(newTodo.value); newTodo.value = ''"
+    />
+  </header>
+
+  @let left = store.remaining();
+  <ul>
+    @for (todo of visible(); track todo.id) {
+      <li
+        app-todo-item
+        [todo]="todo"
+        [class.completed]="todo.done"
+        (toggle)="store.toggle(todo.id)"
+        (remove)="store.remove(todo.id)"
+      ></li>
+    } @empty {
+      <li class="empty">Nothing here.</li>
+    }
+  </ul>
+
+  <footer>
+    <span class="count">{{ left }} {{ left === 1 ? 'item' : 'items' }} left</span>
+    <app-filter-bar [(filter)]="filter" />
+    @if (store.completed() > 0) {
+      <button type="button" class="clear" (click)="store.clearCompleted()">
+        Clear completed ({{ store.completed() }})
+      </button>
+    }
+  </footer>
+</section>

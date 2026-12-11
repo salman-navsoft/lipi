@@ -1,0 +1,75 @@
+/*
+ * One stylesheet for every benchmark app, so layout and paint cost are the
+ * same for all frameworks. It is a small stand-in for the Bootstrap 3 subset
+ * js-framework-benchmark uses (the class names match that markup).
+ */
+body {
+  margin: 0;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+  color: #333;
+}
+.container {
+  max-width: 1170px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+.jumbotron {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 0;
+}
+.jumbotron h1 {
+  flex: 1 1 100%;
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+.btn {
+  padding: 6px 12px;
+  border: 1px solid #2e6da4;
+  border-radius: 4px;
+  background: #337ab7;
+  color: #fff;
+  cursor: pointer;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table td {
+  padding: 6px 8px;
+  border-top: 1px solid #ddd;
+}
+.table-striped tbody tr:nth-of-type(odd) {
+  background: #f9f9f9;
+}
+.table-hover tbody tr:hover {
+  background: #f5f5f5;
+}
+tr.danger,
+.table-striped tbody tr.danger:nth-of-type(odd) {
+  background: #f2dede;
+}
+.col-md-1 {
+  width: 8.33%;
+}
+.col-md-4 {
+  width: 33.33%;
+}
+.col-md-6 {
+  width: 50%;
+}
+a {
+  color: #337ab7;
+  cursor: pointer;
+}
+.remove::before {
+  content: '\00d7';
+}
+.preloadicon {
+  position: absolute;
+  top: -9999px;
+}

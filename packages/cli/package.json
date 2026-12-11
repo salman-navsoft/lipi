@@ -1,0 +1,31 @@
+{
+  "name": "@lipi/cli",
+  "version": "0.0.0",
+  "description": "The `lipi` command-line tool.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@lipi/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "lipi": "./dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "peerDependencies": {
+    "vite": "^8.4.0"
+  },
+  "lipi": {
+    "stability": "experimental"
+  }
+}

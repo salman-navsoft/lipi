@@ -1,0 +1,25 @@
+<header>
+  <nav aria-label="Main">
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+      >Home</a
+    >
+    <a routerLink="/users" routerLinkActive="active" ariaCurrentWhenActive="page">Users</a>
+    <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">About</a>
+    <a routerLink="/admin" routerLinkActive="active" ariaCurrentWhenActive="page">Admin</a>
+  </nav>
+  @if (auth.user(); as user) {
+    <span class="user"
+      >Signed in as {{ user }} <button type="button" (click)="auth.logOut()">Sign out</button></span
+    >
+  }
+  @if (router.navigating()) {
+    <span class="loading" role="status">Loading…</span>
+  }
+</header>
+<main>
+  <router-outlet />
+</main>

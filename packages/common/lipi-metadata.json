@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "declarations": [
+    {
+      "kind": "pipe",
+      "name": "CurrencyPipe",
+      "pipeName": "currency",
+      "pure": true
+    },
+    {
+      "kind": "pipe",
+      "name": "DatePipe",
+      "pipeName": "date",
+      "pure": true
+    },
+    {
+      "kind": "pipe",
+      "name": "DecimalPipe",
+      "pipeName": "number",
+      "pure": true
+    },
+    {
+      "kind": "pipe",
+      "name": "JsonPipe",
+      "pipeName": "json",
+      "pure": false
+    },
+    {
+      "kind": "pipe",
+      "name": "KeyValuePipe",
+      "pipeName": "keyvalue",
+      "pure": false
+    },
+    {
+      "kind": "pipe",
+      "name": "LowerCasePipe",
+      "pipeName": "lowercase",
+      "pure": true
+    },
+    {
+      "kind": "directive",
+      "name": "NgClass",
+      "selector": "[ngClass]",
+      "inputs": {
+        "ngClass": {
+          "field": "ngClass",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "NgFor",
+      "selector": "[ngFor][ngForOf]",
+      "inputs": {
+        "ngForOf": {
+          "field": "ngForOf",
+          "required": false
+        },
+        "ngForTrackBy": {
+          "field": "ngForTrackBy",
+          "required": false
+        },
+        "ngForTemplate": {
+          "field": "ngForTemplate",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "NgIf",
+      "selector": "[ngIf]",
+      "inputs": {
+        "ngIf": {
+          "field": "ngIf",
+          "required": false
+        },
+        "ngIfThen": {
+          "field": "ngIfThen",
+          "required": false
+        },
+        "ngIfElse": {
+          "field": "ngIfElse",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "NgStyle",
+      "selector": "[ngStyle]",
+      "inputs": {
+        "ngStyle": {
+          "field": "ngStyle",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "NgSwitch",
+      "selector": "[ngSwitch]",
+      "inputs": {
+        "ngSwitch": {
+          "field": "ngSwitch",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "NgSwitchCase",
+      "selector": "[ngSwitchCase]",
+      "inputs": {
+        "ngSwitchCase": {
+          "field": "ngSwitchCase",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "NgSwitchDefault",
+      "selector": "[ngSwitchDefault]",
+      "inputs": {},
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "directive",
+      "name": "NgTemplateOutlet",
+      "selector": "[ngTemplateOutlet]",
+      "inputs": {
+        "ngTemplateOutlet": {
+          "field": "ngTemplateOutlet",
+          "required": false
+        },
+        "ngTemplateOutletContext": {
+          "field": "ngTemplateOutletContext",
+          "required": false
+        }
+      },
+      "outputs": [],
+      "exportAs": null
+    },
+    {
+      "kind": "pipe",
+      "name": "PercentPipe",
+      "pipeName": "percent",
+      "pure": true
+    },
+    {
+      "kind": "pipe",
+      "name": "SlicePipe",
+      "pipeName": "slice",
+      "pure": false
+    },
+    {
+      "kind": "pipe",
+      "name": "TitleCasePipe",
+      "pipeName": "titlecase",
+      "pure": true
+    },
+    {
+      "kind": "pipe",
+      "name": "UpperCasePipe",
+      "pipeName": "uppercase",
+      "pure": true
+    }
+  ]
+}

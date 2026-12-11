@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": { "analytics": false, "packageManager": "pnpm" },
+  "newProjectRoot": "projects",
+  "projects": {
+    "bench": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": { "base": "dist", "browser": "" },
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "polyfills": [],
+            "tsConfig": "tsconfig.app.json",
+            "styles": ["../../shared/bench.css"],
+            "baseHref": "./"
+          },
+          "configurations": {
+            "production": { "outputHashing": "all" }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    }
+  }
+}
