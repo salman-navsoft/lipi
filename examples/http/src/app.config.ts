@@ -1,5 +1,5 @@
-import type { Provider } from '@lipijs/core';
-import { provideHttpClient, withInterceptors, type HttpInterceptorFn } from '@lipijs/http';
+import type { Provider } from '@lipi-js/core';
+import { provideHttpClient, withInterceptors, type HttpInterceptorFn } from '@lipi-js/http';
 
 /** Tags every request to our API (an example interceptor). */
 export const clientHeader: HttpInterceptorFn = (req, next) =>

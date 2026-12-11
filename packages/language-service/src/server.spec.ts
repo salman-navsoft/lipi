@@ -72,15 +72,15 @@ beforeAll(() => {
         strict: true,
         skipLibCheck: true,
         types: [],
-        customConditions: ['@lipijs/source'],
-        paths: { '@lipijs/core': [join(PACKAGE, '../core/src/index.ts')] },
+        customConditions: ['@lipi-js/source'],
+        paths: { '@lipi-js/core': [join(PACKAGE, '../core/src/index.ts')] },
       },
       include: ['src'],
     }),
   );
   writeFileSync(
     join(dir, 'src/app.component.ts'),
-    `import { Component } from '@lipijs/core';
+    `import { Component } from '@lipi-js/core';
 
 @Component({ selector: 'app-root', templateUrl: './app.component.html' })
 export class AppComponent {

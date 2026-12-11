@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { renderApplication } from '@lipijs/platform-server';
-import { createComponent, type ComponentRef } from '@lipijs/runtime';
+import { renderApplication } from '@lipi-js/platform-server';
+import { createComponent, type ComponentRef } from '@lipi-js/runtime';
 import { EmbedComponent, SecurityComponent } from './fixtures/security.js';
 
 const refs: ComponentRef<object>[] = [];

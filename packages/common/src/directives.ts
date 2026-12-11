@@ -16,7 +16,7 @@ import {
   ViewContainerRef,
   type EmbeddedViewRef,
   type Signal,
-} from '@lipijs/core';
+} from '@lipi-js/core';
 
 /** Template context of a view created by `NgIf`; both fields hold the current condition value. */
 export interface NgIfContext<T> {

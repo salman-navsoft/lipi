@@ -10,7 +10,7 @@
  * order, so views rendered later (after navigation or data loading) still
  * find their nodes while the session is open.
  */
-import type { ClientHydration, ViewPlace } from '@lipijs/runtime';
+import type { ClientHydration, ViewPlace } from '@lipi-js/runtime';
 
 const TEXT_NODE = 3;
 const COMMENT_NODE = 8;

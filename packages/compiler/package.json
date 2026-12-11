@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/compiler",
+  "name": "@lipi-js/compiler",
   "version": "0.1.0",
   "description": "Template compiler and Vite plugin: compiles components to DOM instructions at build time.",
   "license": "MIT",
@@ -7,12 +7,12 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@lipijs/source": "./src/index.ts",
+      "@lipi-js/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
     "./internal": {
-      "@lipijs/source": "./src/internal.ts",
+      "@lipi-js/source": "./src/internal.ts",
       "types": "./dist/internal.d.ts",
       "default": "./dist/internal.js"
     },
@@ -25,11 +25,11 @@
     "node": ">=22.18.0"
   },
   "dependencies": {
-    "@lipijs/compiler-ast": "workspace:*",
-    "@lipijs/compiler-parser": "workspace:*",
-    "@lipijs/compiler-analysis": "workspace:*",
-    "@lipijs/compiler-optimizer": "workspace:*",
-    "@lipijs/compiler-codegen": "workspace:*"
+    "@lipi-js/compiler-ast": "workspace:*",
+    "@lipi-js/compiler-parser": "workspace:*",
+    "@lipi-js/compiler-analysis": "workspace:*",
+    "@lipi-js/compiler-optimizer": "workspace:*",
+    "@lipi-js/compiler-codegen": "workspace:*"
   },
   "peerDependencies": {
     "typescript": "~6.0.3",

@@ -1,5 +1,5 @@
 /**
- * @lipijs/core/internal — used by `@lipijs/runtime`, the compiler output and other
+ * @lipi-js/core/internal — used by `@lipi-js/runtime`, the compiler output and other
  * LIPI packages. Not part of the public API: it may change in any release.
  */
 export {

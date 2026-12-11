@@ -1,5 +1,5 @@
 /**
- * @lipijs/router — client-side routing: route matching, `<router-outlet>`,
+ * @lipi-js/router — client-side routing: route matching, `<router-outlet>`,
  * `routerLink`, guards, resolvers, lazy loading and history integration.
  */
 export {
@@ -51,5 +51,5 @@ export {
   type RouterLinkActiveOptions,
 } from './directives.js';
 
-/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
+/** Version of this package. All @lipi-js/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

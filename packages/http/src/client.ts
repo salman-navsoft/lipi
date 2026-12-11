@@ -8,7 +8,7 @@ import {
   PendingTasks,
   runInInjectionContext,
   type Provider,
-} from '@lipijs/core';
+} from '@lipi-js/core';
 import { FetchBackend, HttpBackend } from './backend.js';
 import {
   HTTP_TRANSFER_CACHE,

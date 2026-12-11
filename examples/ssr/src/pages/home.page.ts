@@ -1,4 +1,4 @@
-import { Component, signal } from '@lipijs/core';
+import { Component, signal } from '@lipi-js/core';
 
 @Component({
   selector: 'app-home',

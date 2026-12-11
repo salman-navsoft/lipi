@@ -1,9 +1,9 @@
-# @lipijs/animations
+# @lipi-js/animations
 
 Enter and leave animations for elements, with CSS classes or the Web
 Animations API.
 
-Dependencies: `@lipijs/core`, `@lipijs/runtime`.
+Dependencies: `@lipi-js/core`, `@lipi-js/runtime`.
 
 ```ts
 @Component({

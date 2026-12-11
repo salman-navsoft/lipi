@@ -1,4 +1,4 @@
-import { renderApplication } from '@lipijs/platform-server';
+import { renderApplication } from '@lipi-js/platform-server';
 import { appProviders } from './app.config.js';
 import { AppComponent } from './app.component.js';
 

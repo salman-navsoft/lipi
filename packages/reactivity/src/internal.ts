@@ -1,5 +1,5 @@
 /**
- * @lipijs/reactivity/internal — hooks used by `@lipijs/runtime` and other LIPI
+ * @lipi-js/reactivity/internal — hooks used by `@lipi-js/runtime` and other LIPI
  * packages. Not part of the public API: it may change in any release.
  */
 export { SIGNAL } from './api.js';

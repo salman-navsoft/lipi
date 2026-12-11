@@ -1,4 +1,4 @@
-import { Component } from '@lipijs/core';
+import { Component } from '@lipi-js/core';
 
 // Lets tests observe when this chunk is evaluated.
 (globalThis as { __lipiAboutLoaded?: boolean }).__lipiAboutLoaded = true;

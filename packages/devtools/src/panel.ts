@@ -3,8 +3,8 @@
  * either way), kept current by LIPI effects. Values are written with
  * `textContent` only, so inspected data can't inject markup.
  */
-import { effect, signal, untracked, type EffectRef, type Signal } from '@lipijs/core';
-import { Router } from '@lipijs/router';
+import { effect, signal, untracked, type EffectRef, type Signal } from '@lipi-js/core';
+import { Router } from '@lipi-js/router';
 import type { ComponentDetails, ComponentRecord } from './index.js';
 import { signalFields } from './signals.js';
 

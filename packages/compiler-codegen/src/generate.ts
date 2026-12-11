@@ -1,6 +1,6 @@
 /**
  * DOM-target code generation: template AST (optimized and analyzed) →
- * JavaScript that uses the @lipijs/runtime instructions.
+ * JavaScript that uses the @lipi-js/runtime instructions.
  *
  * Each view becomes one static HTML string (cloned at runtime) plus code that
  * walks to the dynamic nodes with firstChild/nextSibling and attaches one
@@ -17,14 +17,14 @@ import type {
   Span,
   TemplateNode,
   TwoWayBinding,
-} from '@lipijs/compiler-ast';
+} from '@lipi-js/compiler-ast';
 import {
   securityContext,
   type LocalSymbol,
   type ScopeComponent,
   type TemplateAnalysis,
-} from '@lipijs/compiler-analysis';
-import { isConstant, mergeTextAcrossLets } from '@lipijs/compiler-optimizer';
+} from '@lipi-js/compiler-analysis';
+import { isConstant, mergeTextAcrossLets } from '@lipi-js/compiler-optimizer';
 
 export interface GenerateOptions {
   /** Used to name the render function and template constants. */
@@ -39,9 +39,9 @@ export interface GeneratedTemplate {
   readonly code: string;
   /** Name of the render function declared in `code`: `(ctx, context) => Node`. */
   readonly renderName: string;
-  /** Runtime instructions used; import each `name` as `$$name` from @lipijs/runtime. */
+  /** Runtime instructions used; import each `name` as `$$name` from @lipi-js/runtime. */
   readonly runtimeImports: ReadonlySet<string>;
-  /** Imports from @lipijs/core used by the code (as `$$name`). */
+  /** Imports from @lipi-js/core used by the code (as `$$name`). */
   readonly coreImports: ReadonlySet<string>;
   readonly diagnostics: Diagnostic[];
 }

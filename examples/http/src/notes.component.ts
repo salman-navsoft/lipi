@@ -1,5 +1,5 @@
-import { Component, inject, signal } from '@lipijs/core';
-import { HttpClient, HttpErrorResponse, httpResource } from '@lipijs/http';
+import { Component, inject, signal } from '@lipi-js/core';
+import { HttpClient, HttpErrorResponse, httpResource } from '@lipi-js/http';
 
 export interface Note {
   readonly id: number;

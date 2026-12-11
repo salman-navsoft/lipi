@@ -4,7 +4,7 @@
  */
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { checkProject, formatDiagnostic } from '@lipijs/compiler';
+import { checkProject, formatDiagnostic } from '@lipi-js/compiler';
 import { REPO_ROOT } from '../../tools/scripts/workspace.ts';
 
 describe('template type-checking of this repository', () => {

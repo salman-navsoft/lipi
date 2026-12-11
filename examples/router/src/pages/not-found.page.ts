@@ -1,5 +1,5 @@
-import { Component, computed, inject } from '@lipijs/core';
-import { ActivatedRoute, RouterLink } from '@lipijs/router';
+import { Component, computed, inject } from '@lipi-js/core';
+import { ActivatedRoute, RouterLink } from '@lipi-js/router';
 
 @Component({
   selector: 'app-not-found',

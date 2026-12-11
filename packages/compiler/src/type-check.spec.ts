@@ -31,7 +31,7 @@ function summary(result: CheckProjectResult): string[] {
 
 /** Child component and pipe used by the templates below. */
 const SHARED = `
-import { Component, input, model, output, Pipe } from '@lipijs/core';
+import { Component, input, model, output, Pipe } from '@lipi-js/core';
 
 @Component({ selector: 'app-child', template: '' })
 export class ChildComponent {
@@ -53,7 +53,7 @@ function app(template: string, members: string): Record<string, string> {
   return {
     'shared.ts': SHARED,
     'app.component.html': template,
-    'app.component.ts': `import { Component, signal } from '@lipijs/core';
+    'app.component.ts': `import { Component, signal } from '@lipi-js/core';
 import { ChildComponent, DoublePipe } from './shared';
 
 @Component({
@@ -84,8 +84,8 @@ beforeAll(() => {
         noUnusedParameters: true,
         skipLibCheck: true,
         types: [],
-        customConditions: ['@lipijs/source'],
-        paths: { '@lipijs/core': [join(PACKAGES, 'core/src/index.ts')] },
+        customConditions: ['@lipi-js/source'],
+        paths: { '@lipi-js/core': [join(PACKAGES, 'core/src/index.ts')] },
       },
       include: ['src'],
     }),

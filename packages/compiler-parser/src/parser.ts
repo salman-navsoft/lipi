@@ -31,8 +31,8 @@ import type {
   TextAttribute,
   TwoWayBinding,
   Variable,
-} from '@lipijs/compiler-ast';
-import { span } from '@lipijs/compiler-ast';
+} from '@lipi-js/compiler-ast';
+import { span } from '@lipi-js/compiler-ast';
 import { classifyAttribute } from './attributes.js';
 import {
   expectNoParameters,

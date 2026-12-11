@@ -1,4 +1,4 @@
-import type { Routes } from '@lipijs/router';
+import type { Routes } from '@lipi-js/router';
 import { signedIn } from './auth.service.js';
 import { AdminPage } from './pages/admin.page.js';
 import { HomePage } from './pages/home.page.js';

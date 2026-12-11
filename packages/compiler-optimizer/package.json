@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/compiler-optimizer",
+  "name": "@lipi-js/compiler-optimizer",
   "version": "0.1.0",
   "description": "Template IR optimization passes (internal).",
   "license": "MIT",
@@ -7,7 +7,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@lipijs/source": "./src/index.ts",
+      "@lipi-js/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
@@ -20,10 +20,10 @@
     "node": ">=22.18.0"
   },
   "dependencies": {
-    "@lipijs/compiler-ast": "workspace:*"
+    "@lipi-js/compiler-ast": "workspace:*"
   },
   "devDependencies": {
-    "@lipijs/compiler-parser": "workspace:*"
+    "@lipi-js/compiler-parser": "workspace:*"
   },
   "lipi": {
     "stability": "internal"

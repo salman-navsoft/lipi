@@ -1,5 +1,5 @@
 /**
- * @lipijs/compiler/internal — building blocks shared with `@lipijs/language-service`.
+ * @lipi-js/compiler/internal — building blocks shared with `@lipi-js/language-service`.
  * Not public API: may change in any release.
  */
 export { analyzeFile, type AnalyzedComponent, type FileAnalysis } from './compile.js';

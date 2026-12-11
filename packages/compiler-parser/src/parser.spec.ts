@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Element, ForBlock, IfBlock, SwitchBlock, TemplateNode } from '@lipijs/compiler-ast';
+import type { Element, ForBlock, IfBlock, SwitchBlock, TemplateNode } from '@lipi-js/compiler-ast';
 import { parseTemplate } from './index.js';
 import { printTemplate } from './test-utils.js';
 

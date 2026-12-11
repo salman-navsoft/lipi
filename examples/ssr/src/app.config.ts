@@ -1,6 +1,6 @@
-import type { Provider } from '@lipijs/core';
-import { provideHttpClient, withHttpTransferCache } from '@lipijs/http';
-import { provideRouter } from '@lipijs/router';
+import type { Provider } from '@lipi-js/core';
+import { provideHttpClient, withHttpTransferCache } from '@lipi-js/http';
+import { provideRouter } from '@lipi-js/router';
 import { routes } from './app.routes.js';
 
 /** Providers shared by the browser (main.ts) and the server (main.server.ts). */

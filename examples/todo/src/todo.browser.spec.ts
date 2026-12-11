@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { bootstrapApplication, type ApplicationRef } from '@lipijs/platform-browser';
+import { bootstrapApplication, type ApplicationRef } from '@lipi-js/platform-browser';
 import { TodoAppComponent } from './todo-app.component.js';
 import { TodoStore } from './todo.store.js';
 

@@ -15,8 +15,8 @@ this repository (see [INSTALLATION.md](INSTALLATION.md) for details):
 node packages/cli/dist/bin.js new tasks --router --skip-install \
   --package-manager pnpm --lipi-source "$PWD" --directory ../tasks
 # This guide also uses forms and the test utilities:
-(L="$PWD"; cd ../tasks && npm pkg set "dependencies.@lipijs/forms=link:$L/packages/forms" \
-  "devDependencies.@lipijs/testing=link:$L/packages/testing")
+(L="$PWD"; cd ../tasks && npm pkg set "dependencies.@lipi-js/forms=link:$L/packages/forms" \
+  "devDependencies.@lipi-js/testing=link:$L/packages/testing")
 pnpm install --dir ../tasks
 cd ../tasks
 pnpm dev
@@ -24,7 +24,7 @@ pnpm dev
 
 Open the printed URL: you see the starter app with a Home and an About page.
 
-> Add `@lipijs/*` packages that link to a checkout before the first install, as
+> Add `@lipi-js/*` packages that link to a checkout before the first install, as
 > above: in this setup, a later `pnpm add link:…` removes the `lipi` command
 > from `node_modules/.bin`. With the published packages, `npm install` or
 > `pnpm add` works at any time.
@@ -44,7 +44,7 @@ Templates that read them update by themselves when they change. Create
 `src/app/tasks/task.store.ts`:
 
 ```ts
-import { computed, Injectable, signal } from '@lipijs/core';
+import { computed, Injectable, signal } from '@lipi-js/core';
 
 export interface Task {
   readonly id: number;
@@ -83,7 +83,7 @@ that calls `inject(TaskStore)`.
 declares an input the parent must bind; `output()` declares an event:
 
 ```ts
-import { Component, input, output } from '@lipijs/core';
+import { Component, input, output } from '@lipi-js/core';
 import type { Task } from './task.store.js';
 
 @Component({
@@ -110,11 +110,11 @@ scoped to the component.
 ## 4. A page with a form and a list
 
 `src/app/tasks/task-list.page.ts` uses the store, the item component and
-`[(ngModel)]` from `@lipijs/forms` (added in step 1):
+`[(ngModel)]` from `@lipi-js/forms` (added in step 1):
 
 ```ts
-import { Component, inject, signal } from '@lipijs/core';
-import { FormsModule } from '@lipijs/forms';
+import { Component, inject, signal } from '@lipi-js/core';
+import { FormsModule } from '@lipi-js/forms';
 import { TaskItemComponent } from './task-item.component.js';
 import { TaskStore } from './task.store.js';
 
@@ -177,7 +177,7 @@ Add the page to `src/app/app.routes.ts`. `loadComponent` loads it on the
 first visit, as a separate chunk, using the module's default export:
 
 ```ts
-import type { Routes } from '@lipijs/router';
+import type { Routes } from '@lipi-js/router';
 import { HomePage } from './home/home.page.js';
 
 export const routes: Routes = [
@@ -197,12 +197,12 @@ and a link to `src/app/app.component.html`:
 
 ## 6. A test
 
-`render()` from `@lipijs/testing` (added in step 1) creates a component for a
+`render()` from `@lipi-js/testing` (added in step 1) creates a component for a
 test. Add `src/app/tasks/task-list.page.spec.ts`:
 
 ```ts
 import { expect, it } from 'vitest';
-import { render } from '@lipijs/testing';
+import { render } from '@lipi-js/testing';
 import TaskListPage from './task-list.page.js';
 import { TaskStore } from './task.store.js';
 
@@ -236,9 +236,9 @@ budgets in `lipi.config.ts` are exceeded. The output is in `dist/`.
 ## Next steps
 
 - Generate code: `pnpm exec lipi generate component|service|guard|… <name>`.
-- Load data: `@lipijs/http` and `httpResource()` ([README](packages/http/README.md)).
+- Load data: `@lipi-js/http` and `httpResource()` ([README](packages/http/README.md)).
 - Server rendering: [examples/ssr](examples/ssr) and
-  [@lipijs/ssr](packages/ssr/README.md).
+  [@lipi-js/ssr](packages/ssr/README.md).
 - Every export: [API_REFERENCE.md](API_REFERENCE.md). Every error code:
   [docs/errors.md](docs/errors.md). Template syntax in full:
   [docs/template-grammar.md](docs/template-grammar.md).

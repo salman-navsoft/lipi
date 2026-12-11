@@ -1,5 +1,5 @@
 /**
- * @lipijs/common — built-in directives and pipes. Import them into a
+ * @lipi-js/common — built-in directives and pipes. Import them into a
  * component: `imports: [NgIf, NgFor, DatePipe]`, or all at once with
  * `COMMON_DIRECTIVES` / `COMMON_PIPES` in code that does not need
  * compile-time metadata.
@@ -32,5 +32,5 @@ export {
   type KeyValue,
 } from './pipes.js';
 
-/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
+/** Version of this package. All @lipi-js/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

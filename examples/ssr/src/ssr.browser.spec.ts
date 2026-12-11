@@ -5,8 +5,8 @@
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
-import { provideClientHydration } from '@lipijs/hydration';
-import { bootstrapApplication, type ApplicationRef } from '@lipijs/platform-browser';
+import { provideClientHydration } from '@lipi-js/hydration';
+import { bootstrapApplication, type ApplicationRef } from '@lipi-js/platform-browser';
 import { appProviders } from './app.config.js';
 import { AppComponent } from './app.component.js';
 

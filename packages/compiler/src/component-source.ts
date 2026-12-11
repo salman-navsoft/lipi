@@ -9,7 +9,7 @@ import {
   SelectorError,
   type ComponentMeta,
   type PipeMeta,
-} from '@lipijs/compiler-analysis';
+} from '@lipi-js/compiler-analysis';
 
 /** A problem in a TypeScript file (offsets into that file). */
 export interface SourceProblem {
@@ -52,12 +52,12 @@ export interface ComponentDeclaration {
   readonly problems: SourceProblem[];
 }
 
-/** Local names of the bindings imported from '@lipijs/core'. */
+/** Local names of the bindings imported from '@lipi-js/core'. */
 function coreImports(sf: ts.SourceFile): Map<string, string> {
   const local = new Map<string, string>(); // local name → exported name
   for (const stmt of sf.statements) {
     if (!ts.isImportDeclaration(stmt) || !ts.isStringLiteral(stmt.moduleSpecifier)) continue;
-    if (stmt.moduleSpecifier.text !== '@lipijs/core') continue;
+    if (stmt.moduleSpecifier.text !== '@lipi-js/core') continue;
     const bindings = stmt.importClause?.namedBindings;
     if (bindings && ts.isNamedImports(bindings)) {
       for (const el of bindings.elements)

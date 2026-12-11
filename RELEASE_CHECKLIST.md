@@ -31,7 +31,7 @@ part 2 or 3), **Blocker**.
 | 15  | Public APIs are consistent        | Pass with notes | All public exports of 23 packages were reviewed. Clear defects fixed (below); design decisions listed for the owner.                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 16  | Versioning is configured          | Pass            | All packages share one version (lockstep), checked by `pnpm release:check` together with each package's `VERSION` constant. `pnpm release:version <x.y.z>` sets it everywhere and dates the CHANGELOG section. Prereleases are tagged `next` on npm.                                                                                                                                                                                                                                                                              |
 | 17  | Changelog is prepared             | Pass            | [CHANGELOG.md](CHANGELOG.md) (Keep a Changelog), an "Unreleased" section listing what exists today. The release script (part 3) turns it into the version entry.                                                                                                                                                                                                                                                                                                                                                                  |
-| 18  | npm publishing configuration      | Blocker         | Ready: `pnpm release:pack` stages and packs every package (no `@lipijs/source` condition, exact `@lipijs/*` versions, LICENSE added, `publishConfig.access: public`) and prints the `npm publish` commands; nothing is published by any script. Blocked by blockers 1 and 3 (the npm scope, the repository URL).                                                                                                                                                                                                                  |
+| 18  | npm publishing configuration      | Blocker         | Ready: `pnpm release:pack` stages and packs every package (no `@lipi-js/source` condition, exact `@lipi-js/*` versions, LICENSE added, `publishConfig.access: public`) and prints the `npm publish` commands; nothing is published by any script. Blocked by blockers 1 and 3 (the npm scope, the repository URL).                                                                                                                                                                                                                |
 
 ## Fixed during the audit
 
@@ -52,12 +52,12 @@ part 2 or 3), **Blocker**.
   Removed.
 - **Public API:**
   - `Type` was declared twice (core and di); core now re-exports di's;
-  - `@lipijs/core` now re-exports `InjectorOptions` and `AbstractType`, which
+  - `@lipi-js/core` now re-exports `InjectorOptions` and `AbstractType`, which
     its own `Injector` API uses;
   - core's `ResponseInit` shadowed the DOM type of the same name; renamed
     `ServerResponseInit` (matching `RESPONSE_INIT`);
   - removed internal helpers from public entries: `escapeForScript` and
-    `TRANSFER_STATE_ID` (moved to `@lipijs/core/internal`), `mergeErrors`
+    `TRANSFER_STATE_ID` (moved to `@lipi-js/core/internal`), `mergeErrors`
     (forms), `staticFile` (ssr).
 - **SSR:** rendered pages now send `X-Content-Type-Options: nosniff`, like
   static files (test added).
@@ -82,7 +82,7 @@ part 2 or 3), **Blocker**.
 
 ## Fixed in part 3 (publishing)
 
-- **`@lipijs/compiler` depended on five private packages** and could not be
+- **`@lipi-js/compiler` depended on five private packages** and could not be
   installed from npm. The compiler stages (`compiler-ast`, `-parser`,
   `-analysis`, `-optimizer`, `-codegen`) are now published with stability
   _internal_ (see decision 5).
@@ -137,10 +137,10 @@ Nothing here publishes; the last step is manual and needs the owner.
 
 These change public API or project policy, so they are not made unilaterally.
 
-1. **`@lipijs/runtime` is public but compiler-private.** Compiled templates
+1. **`@lipi-js/runtime` is public but compiler-private.** Compiled templates
    import its instructions, so it must be published. Proposal: label it
    "internal, no semver guarantees" and move the hooks other packages use
-   (devtools, hydration, animations, server) to `@lipijs/runtime/internal`.
+   (devtools, hydration, animations, server) to `@lipi-js/runtime/internal`.
 2. **`@internal` members ship in type declarations** (`stripInternal` is off),
    e.g. `RouterEvents.emit`, `AbstractControl.setParent`. Enabling
    `stripInternal` breaks packages that use each other's internal members;
@@ -154,11 +154,11 @@ These change public API or project policy, so they are not made unilaterally.
 4. **Naming conventions:** provider shapes (`provideHttpClient(...withX)` vs
    `provideRouter(routes, options)`), declaration groups (`FormsModule` vs
    `VALIDATOR_DIRECTIVES` vs `ANIMATIONS`), testing entry points
-   (`@lipijs/http/testing` vs router testing in `@lipijs/testing`), boolean signal
+   (`@lipi-js/http/testing` vs router testing in `@lipi-js/testing`), boolean signal
    names (`isLoading` vs `navigating`), abort-signal parameters (`abortSignal`
    vs `signal`). Most follow Angular; the rules should be written down.
 5. **Publish the compiler stages, or bundle them?** They are published as
-   five _internal_ packages because `@lipijs/compiler`'s type declarations
+   five _internal_ packages because `@lipi-js/compiler`'s type declarations
    refer to their types; bundling would need a declaration bundler. Either
    works for users; publishing is simpler to maintain.
 6. **Which packages are stable in 1.0?** All are _experimental_ today. Only
@@ -168,11 +168,11 @@ These change public API or project policy, so they are not made unilaterally.
 
 1. **Resolved: npm scope.** The `@lipi` scope belongs to an existing `lipi`
    organization we can't publish to, so the packages are published as
-   `@lipijs/*` (the `lipijs` npm organization, owned by the project owner,
+   `@lipi-js/*` (the `lipi-js` npm organization, owned by the project owner,
    2026-12-11).
 2. **The VS Code extension is experimental and unpublished.** Templates
    are type-checked by `lipi check` and `lipi build`, and
-   `@lipijs/language-service` (an LSP server) gives editors template errors,
+   `@lipi-js/language-service` (an LSP server) gives editors template errors,
    hover, go-to-definition and completion (milestone 12b). The extension in
    `editors/vscode` starts that server; it has not been tested inside VS
    Code here, and publishing it needs a Marketplace publisher account. The

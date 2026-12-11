@@ -18,6 +18,6 @@ describe('API_REFERENCE.md (regenerate: node tools/scripts/api-reference.ts)', (
   });
 
   it('does not list /internal entry points', () => {
-    expect(generated).not.toMatch(/^## @lipijs\/[a-z-]+\/internal$/m);
+    expect(generated).not.toMatch(/^## @lipi-js\/[a-z-]+\/internal$/m);
   });
 });

@@ -3,7 +3,7 @@
  * throws; problems are reported to the {@link DiagnosticSink} and lexing
  * continues.
  */
-import { span, type Span } from '@lipijs/compiler-ast';
+import { span, type Span } from '@lipi-js/compiler-ast';
 import { Code, type DiagnosticSink } from './diagnostics.js';
 import { matchEntity } from './entities.js';
 import {

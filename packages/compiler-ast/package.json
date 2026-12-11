@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/compiler-ast",
+  "name": "@lipi-js/compiler-ast",
   "version": "0.1.0",
   "description": "Template, expression and IR node definitions (internal).",
   "license": "MIT",
@@ -7,7 +7,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@lipijs/source": "./src/index.ts",
+      "@lipi-js/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },

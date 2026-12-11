@@ -1,5 +1,5 @@
 /**
- * Release tooling for the `@lipijs/*` packages. All packages share one version
+ * Release tooling for the `@lipi-js/*` packages. All packages share one version
  * (lockstep). This script never publishes: `pack` writes tarballs and prints
  * the `npm publish` commands for a person to run.
  *
@@ -11,7 +11,7 @@
  *                                                         # (default: release/); build first
  *
  * Staging turns each workspace manifest into what npm users get: the in-repo
- * `@lipijs/source` export condition is removed, `workspace:*` becomes the exact
+ * `@lipi-js/source` export condition is removed, `workspace:*` becomes the exact
  * release version, and the repository LICENSE is added. Source maps are left
  * out because the TypeScript sources are not shipped.
  */
@@ -59,7 +59,7 @@ export interface WorkspacePackage {
 }
 
 const SEMVER = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/;
-const SOURCE_CONDITION = '@lipijs/source';
+const SOURCE_CONDITION = '@lipi-js/source';
 const VERSION_CONST = /^export const VERSION = '([^']*)';$/m;
 
 /** The file that declares a package's `VERSION` constant. */
@@ -232,16 +232,16 @@ export function releaseProblems(
       errors.push(`${at} files must include its metadata file ${m.lipi.metadata}.`);
     }
     for (const [dep, range] of Object.entries(m.dependencies ?? {})) {
-      if (!dep.startsWith('@lipijs/')) continue;
+      if (!dep.startsWith('@lipi-js/')) continue;
       if (range !== 'workspace:*')
         errors.push(`${at} depends on ${dep}@${range}, not workspace:*.`);
       if (!names.has(dep)) errors.push(`${at} depends on ${dep}, which is not published.`);
     }
     if (
       m.peerDependencies &&
-      Object.keys(m.peerDependencies).some((d) => d.startsWith('@lipijs/'))
+      Object.keys(m.peerDependencies).some((d) => d.startsWith('@lipi-js/'))
     ) {
-      errors.push(`${at} has a @lipijs/* peer dependency; lockstep packages use dependencies.`);
+      errors.push(`${at} has a @lipi-js/* peer dependency; lockstep packages use dependencies.`);
     }
     const targets = [...exportTargets(m.exports), ...Object.values(m.bin ?? {})];
     for (const target of targets) {
@@ -265,7 +265,7 @@ export function releaseProblems(
 // Staging and packing
 // ---------------------------------------------------------------------------
 
-/** The manifest as published: no source condition, exact @lipijs/* versions, no dev fields. */
+/** The manifest as published: no source condition, exact @lipi-js/* versions, no dev fields. */
 export function publishManifest(manifest: PackageManifest, version: string): PackageManifest {
   const out: PackageManifest = { ...manifest, version };
   delete out.devDependencies;

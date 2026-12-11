@@ -1,8 +1,8 @@
 import { playwright } from '@vitest/browser-playwright';
 import { defaultClientConditions } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { lipi } from '@lipijs/compiler';
-import { lipiSsr } from '@lipijs/ssr';
+import { lipi } from '@lipi-js/compiler';
+import { lipiSsr } from '@lipi-js/ssr';
 import { mockApi } from './examples/http/mock-api.ts';
 import { usersApi } from './examples/ssr/users-api.ts';
 import { standardDecorators } from './tools/build/vite-standard-decorators.ts';
@@ -30,7 +30,7 @@ export default defineConfig({
       base: '/__ssr',
     }),
   ],
-  resolve: { conditions: ['@lipijs/source', ...defaultClientConditions] },
+  resolve: { conditions: ['@lipi-js/source', ...defaultClientConditions] },
   test: {
     // The persistent module cache is keyed by source text only; it would
     // serve stale output after changes to the compiler plugin in this repo.

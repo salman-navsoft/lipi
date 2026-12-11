@@ -9,7 +9,7 @@ import {
   type Signal,
   type Type,
   type WritableSignal,
-} from '@lipijs/core';
+} from '@lipi-js/core';
 import type { Data, Route } from './config.js';
 import {
   arrayEqual,

@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/language-service",
+  "name": "@lipi-js/language-service",
   "version": "0.1.0",
   "description": "Editor support for LIPI templates: diagnostics, hover, go-to-definition and completion, as a library and a Language Server Protocol server.",
   "license": "MIT",
@@ -7,7 +7,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@lipijs/source": "./src/index.ts",
+      "@lipi-js/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
@@ -23,7 +23,7 @@
     "node": ">=22.18.0"
   },
   "dependencies": {
-    "@lipijs/compiler": "workspace:*"
+    "@lipi-js/compiler": "workspace:*"
   },
   "peerDependencies": {
     "typescript": "~6.0.3"

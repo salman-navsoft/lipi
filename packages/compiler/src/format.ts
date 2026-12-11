@@ -1,4 +1,4 @@
-import type { Diagnostic, SourceFile } from '@lipijs/compiler-ast';
+import type { Diagnostic, SourceFile } from '@lipi-js/compiler-ast';
 
 /**
  * Formats a diagnostic with its location and a code frame:

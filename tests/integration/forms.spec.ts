@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { FormControl } from '@lipijs/forms';
-import { createComponent, type ComponentRef } from '@lipijs/runtime';
+import { FormControl } from '@lipi-js/forms';
+import { createComponent, type ComponentRef } from '@lipi-js/runtime';
 import {
   CustomControlComponent,
   DynamicFormComponent,

@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/example-forms",
+  "name": "@lipi-js/example-forms",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,13 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@lipijs/core": "workspace:*",
-    "@lipijs/forms": "workspace:*",
-    "@lipijs/platform-browser": "workspace:*",
-    "@lipijs/runtime": "workspace:*"
+    "@lipi-js/core": "workspace:*",
+    "@lipi-js/forms": "workspace:*",
+    "@lipi-js/platform-browser": "workspace:*",
+    "@lipi-js/runtime": "workspace:*"
   },
   "devDependencies": {
-    "@lipijs/compiler": "workspace:*",
+    "@lipi-js/compiler": "workspace:*",
     "vite": "^8.4.0"
   }
 }

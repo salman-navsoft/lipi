@@ -1,8 +1,8 @@
 /**
  * Small helpers called by compiled templates.
  */
-import { sanitizeUrlValue, unwrapSafeValue } from '@lipijs/core/internal';
-import { isSignal, type WritableSignal } from '@lipijs/reactivity';
+import { sanitizeUrlValue, unwrapSafeValue } from '@lipi-js/core/internal';
+import { isSignal, type WritableSignal } from '@lipi-js/reactivity';
 
 /** Interpolation part: `null`/`undefined` → '', everything else stringified. */
 export function str(value: unknown): string {

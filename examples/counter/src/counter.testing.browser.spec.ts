@@ -1,7 +1,7 @@
-/** The same component tested with @lipijs/testing, in a real browser. */
+/** The same component tested with @lipi-js/testing, in a real browser. */
 import { afterEach, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { cleanup, render } from '@lipijs/testing';
+import { cleanup, render } from '@lipi-js/testing';
 import { CounterComponent } from './counter.component.js';
 
 afterEach(cleanup);

@@ -1,9 +1,9 @@
-# @lipijs/platform-browser
+# @lipi-js/platform-browser
 
 Starts LIPI applications in the browser.
 
 ```ts
-import { bootstrapApplication } from '@lipijs/platform-browser';
+import { bootstrapApplication } from '@lipi-js/platform-browser';
 import { AppComponent } from './app.component';
 
 const app = bootstrapApplication(AppComponent); // renders into <app-root>
@@ -22,4 +22,4 @@ The root component renders into the first element that matches its selector
 
 `bootstrapApplication(Component, { providers, target })` takes the
 application's root providers; `DomSanitizer` and the other services are in
-`@lipijs/core`.
+`@lipi-js/core`.

@@ -25,23 +25,23 @@ The reasons behind each major choice are recorded in
 ```
                          BUILD TIME                                    RUN TIME
 ┌───────────────────────────────────────────────────┐   ┌─────────────────────────────────────┐
-│  @lipijs/cli ──► Vite + @lipijs/compiler plugin        │   │  app code (compiled)                │
+│  @lipi-js/cli ──► Vite + @lipi-js/compiler plugin        │   │  app code (compiled)                │
 │                    │                               │   │     │ imports                       │
 │                    ▼                               │   │     ▼                               │
-│  @lipijs/compiler (facade, TS transform)             │   │  @lipijs/core  (public API)           │
-│    ├─ compiler-parser   template → AST             │   │  @lipijs/common / router / forms /    │
+│  @lipi-js/compiler (facade, TS transform)             │   │  @lipi-js/core  (public API)           │
+│    ├─ compiler-parser   template → AST             │   │  @lipi-js/common / router / forms /    │
 │    ├─ compiler-ast      node types                 │   │       http / animations / i18n      │
 │    ├─ compiler-analysis scopes, matching, checks   │   │     │                               │
 │    ├─ compiler-optimizer IR passes                 │   │     ▼                               │
-│    └─ compiler-codegen  DOM / SSR / hydrate JS     │──►│  @lipijs/runtime (instructions)       │
-│                                                    │   │     ├─ @lipijs/reactivity             │
-└───────────────────────────────────────────────────┘   │     └─ @lipijs/di                     │
-                                                         │  @lipijs/platform-browser | -server   │
+│    └─ compiler-codegen  DOM / SSR / hydrate JS     │──►│  @lipi-js/runtime (instructions)       │
+│                                                    │   │     ├─ @lipi-js/reactivity             │
+└───────────────────────────────────────────────────┘   │     └─ @lipi-js/di                     │
+                                                         │  @lipi-js/platform-browser | -server   │
                                                          └─────────────────────────────────────┘
 ```
 
 The two halves only meet through **generated code**. The compiler emits ES
-modules that import instruction functions from `@lipijs/runtime`. The compiler
+modules that import instruction functions from `@lipi-js/runtime`. The compiler
 never imports runtime code, and the runtime never imports compiler code
 (ADR-003).
 
@@ -60,7 +60,7 @@ never imports runtime code, and the runtime never imports compiler code
 A package may only import from lower layers. `pnpm lint` enforces this with
 `tools/scripts/check-layers.ts`, whose layer table mirrors the one above. It also
 checks that `package.json` dependencies, `tsconfig.json` project references and
-actual `@lipijs/*` imports agree, and that runtime packages have no third-party
+actual `@lipi-js/*` imports agree, and that runtime packages have no third-party
 dependencies (ADR-015).
 
 ---
@@ -97,20 +97,20 @@ dependencies (ADR-015).
 
 ### 2.2 Package responsibilities (compiler side)
 
-| Package                      | Responsibility                                                                                                                                                                           | Public?    |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| `@lipijs/compiler-ast`       | Node type definitions for templates, expressions and IR, `SourceSpan`, visitors. No logic beyond traversal.                                                                              | Internal   |
-| `@lipijs/compiler-parser`    | Hand-written lexer and recursive-descent parser for templates and expressions. Error recovery, so one pass reports several errors.                                                       | Internal   |
-| `@lipijs/compiler-analysis`  | Scope resolution (`@let`, `@for` locals, `#refs`, component members), directive/component selector matching, element schema (DOM properties and events), security contexts, diagnostics. | Internal   |
-| `@lipijs/compiler-optimizer` | Pure IR → IR passes. Each pass is independent and tested on its own.                                                                                                                     | Internal   |
-| `@lipijs/compiler-codegen`   | IR → JavaScript for the three targets, plus source maps.                                                                                                                                 | Internal   |
-| `@lipijs/compiler`           | Public facade: `compileComponent()`, `compileFile()`, the TS transformer, the Vite plugin, the diagnostic format, `checkProject()` (template type-checking).                             | **Public** |
-| `@lipijs/language-service`   | Editor support on top of the compiler's type-check blocks: diagnostics, hover, definition, completion; an LSP server (`lipi-language-server`).                                           | **Public** |
+| Package                       | Responsibility                                                                                                                                                                           | Public?    |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| `@lipi-js/compiler-ast`       | Node type definitions for templates, expressions and IR, `SourceSpan`, visitors. No logic beyond traversal.                                                                              | Internal   |
+| `@lipi-js/compiler-parser`    | Hand-written lexer and recursive-descent parser for templates and expressions. Error recovery, so one pass reports several errors.                                                       | Internal   |
+| `@lipi-js/compiler-analysis`  | Scope resolution (`@let`, `@for` locals, `#refs`, component members), directive/component selector matching, element schema (DOM properties and events), security contexts, diagnostics. | Internal   |
+| `@lipi-js/compiler-optimizer` | Pure IR → IR passes. Each pass is independent and tested on its own.                                                                                                                     | Internal   |
+| `@lipi-js/compiler-codegen`   | IR → JavaScript for the three targets, plus source maps.                                                                                                                                 | Internal   |
+| `@lipi-js/compiler`           | Public facade: `compileComponent()`, `compileFile()`, the TS transformer, the Vite plugin, the diagnostic format, `checkProject()` (template type-checking).                             | **Public** |
+| `@lipi-js/language-service`   | Editor support on top of the compiler's type-check blocks: diagnostics, hover, definition, completion; an LSP server (`lipi-language-server`).                                           | **Public** |
 
 The `compiler-*` packages are internal: they are published (with
-`lipi.stability: "internal"`, at the same version as `@lipijs/compiler`) only
-because `@lipijs/compiler` depends on them, and applications use
-`@lipijs/compiler` alone. ADR-012 first planned to bundle them; see its
+`lipi.stability: "internal"`, at the same version as `@lipi-js/compiler`) only
+because `@lipi-js/compiler` depends on them, and applications use
+`@lipi-js/compiler` alone. ADR-012 first planned to bundle them; see its
 amendment.
 
 ### 2.3 Expression handling
@@ -181,7 +181,7 @@ Input:
 Output shape (simplified):
 
 ```js
-import { template, bindText, listen, ifBlock } from '@lipijs/runtime';
+import { template, bindText, listen, ifBlock } from '@lipi-js/runtime';
 
 const _t0 = template('<div><h1> </h1><h2>Count: </h2><button>Increase</button><!></div>');
 const _t1 = template('<p>Maximum reached!</p>');
@@ -216,7 +216,7 @@ Key properties:
   read it.
 
 > The instruction set is implemented in
-> `@lipijs/runtime` under these names: `template`, `bindText`, `bindProperty`,
+> `@lipi-js/runtime` under these names: `template`, `bindText`, `bindProperty`,
 > `bindAttribute`, `bindClass`, `bindClassMap`, `bindStyle`, `bindStyleMap`,
 > `listen`, `ifBlock`, `switchBlock`, `forBlock`, `createComponent` and
 > `component`. Component definitions carry the compiled `render(instance)`
@@ -278,7 +278,7 @@ available. Styles are injected once per component type.
 
 ---
 
-## 4. Reactive engine architecture (`@lipijs/reactivity`)
+## 4. Reactive engine architecture (`@lipi-js/reactivity`)
 
 Public API: `signal`, `computed`, `effect`, `untracked`, `batch`, `resource`,
 `isSignal`, and the types `Signal<T>`, `WritableSignal<T>`.
@@ -325,7 +325,7 @@ Public API: `signal`, `computed`, `effect`, `untracked`, `batch`, `resource`,
 there is one. Disposing an owner disposes its children newest-first, then
 runs its own cleanups newest-first. Components and views will be owners,
 which is how cleanup becomes automatic. The runtime creates and enters owner
-scopes through `@lipijs/reactivity/internal` (`createOwner`, `runWithOwner`,
+scopes through `@lipi-js/reactivity/internal` (`createOwner`, `runWithOwner`,
 `disposeOwner`, `addCleanup`).
 
 **Liveness**: a computed subscribes to its sources only while it is observed
@@ -349,7 +349,7 @@ transition table is in `packages/reactivity/README.md`.
 ### 5.1 Authoring API
 
 ```ts
-import { Component, signal, input, output, inject } from '@lipijs/core';
+import { Component, signal, input, output, inject } from '@lipi-js/core';
 
 @Component({
   selector: 'app-user-card',
@@ -426,7 +426,7 @@ implemented. The hook names are Angular-compatible for familiarity. Each has a T
 ### 5.4 Component instance creation
 
 `createComponentInstance(type, { inputs, parentOwner })` in
-`@lipijs/core/internal` is DOM-independent:
+`@lipi-js/core/internal` is DOM-independent:
 
 1. Creates an owner scope (child of `parentOwner`, by default the active
    owner).
@@ -446,7 +446,7 @@ DOM, and then calls `afterViewInit()`.
 
 ---
 
-## 6. Dependency injection architecture (`@lipijs/di`)
+## 6. Dependency injection architecture (`@lipi-js/di`)
 
 - **Tokens**: a class, or an `InjectionToken<T>`.
 - **Providers**: `useClass`, `useValue`, `useFactory` (+ `deps` or `inject()`
@@ -473,13 +473,13 @@ DOM, and then calls `afterViewInit()`.
   Node injector lookup walks only views that declared providers. Views
   without providers share their parent's injector reference.
 
-`@lipijs/di` has no dependency on the DOM or the runtime, so it is usable on its
+`@lipi-js/di` has no dependency on the DOM or the runtime, so it is usable on its
 own.
 
 Every component gets a node injector, which is cheap because records are
 created lazily. That way `inject(DestroyRef)` is always scoped to the
 component. Elements with directives get an element injector
-(`elementInjector` in `@lipijs/runtime`) that provides `ElementRef` and the
+(`elementInjector` in `@lipi-js/runtime`) that provides `ElementRef` and the
 directives' providers; directive instances are registered on it, so
 descendants can inject them.
 
@@ -585,7 +585,7 @@ written `&#123;` `&#125;`.
 - **Package builds**: `tsc --build` with project references emits ESM `.js` +
   `.d.ts` + source maps. No extra bundler is used for libraries until
   publishing needs it (compiler bundling, ADR-012).
-- **Application builds**: Vite, with the `@lipijs/compiler` Vite plugin
+- **Application builds**: Vite, with the `@lipi-js/compiler` Vite plugin
   (ADR-009). Vite provides the dev server, HMR transport, Rollup-based
   production bundling, tree-shaking and minification. LIPI owns the
   `.ts`/template transform.
@@ -640,11 +640,11 @@ does not check them. (Projects check their own size budgets with
 `lipi build`; see [packages/cli/README.md](packages/cli/README.md).
 Measured sizes are in [PERFORMANCE.md](PERFORMANCE.md).)
 
-| Metric                                | Target                                                  |
-| ------------------------------------- | ------------------------------------------------------- |
-| Hello-world production JS (min+gzip)  | ≤ 10 kB                                                 |
-| `@lipijs/reactivity` alone (min+gzip) | ≤ 2.5 kB                                                |
-| Template compile time                 | ≤ 1 ms for a typical 100-line template on a dev machine |
+| Metric                                 | Target                                                  |
+| -------------------------------------- | ------------------------------------------------------- |
+| Hello-world production JS (min+gzip)   | ≤ 10 kB                                                 |
+| `@lipi-js/reactivity` alone (min+gzip) | ≤ 2.5 kB                                                |
+| Template compile time                  | ≤ 1 ms for a typical 100-line template on a dev machine |
 
 ---
 

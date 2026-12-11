@@ -1,5 +1,5 @@
-import { Component, forwardRef, signal } from '@lipijs/core';
-import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@lipijs/forms';
+import { Component, forwardRef, signal } from '@lipi-js/core';
+import { NG_VALUE_ACCESSOR, type ControlValueAccessor } from '@lipi-js/forms';
 
 /** A custom form control: 1–5 stars. */
 @Component({

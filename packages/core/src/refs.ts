@@ -2,7 +2,7 @@
  * References to rendered structure, available to directives through
  * injection. The runtime provides the implementations.
  */
-import { InjectionToken, type Injector } from '@lipijs/di';
+import { InjectionToken, type Injector } from '@lipi-js/di';
 
 /** Wraps the DOM node a directive or component is attached to. */
 export class ElementRef<T = Element> {

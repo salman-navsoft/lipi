@@ -7,7 +7,7 @@ import { LanguageService } from './service.js';
 
 const PACKAGES = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
-const COMPONENT = `import { Component, signal } from '@lipijs/core';
+const COMPONENT = `import { Component, signal } from '@lipi-js/core';
 
 @Component({ selector: 'app-root', templateUrl: './app.component.html' })
 export class AppComponent {
@@ -61,8 +61,8 @@ beforeAll(() => {
         strict: true,
         skipLibCheck: true,
         types: [],
-        customConditions: ['@lipijs/source'],
-        paths: { '@lipijs/core': [join(PACKAGES, 'core/src/index.ts')] },
+        customConditions: ['@lipi-js/source'],
+        paths: { '@lipi-js/core': [join(PACKAGES, 'core/src/index.ts')] },
       },
       include: ['src'],
     }),

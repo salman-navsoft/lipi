@@ -10,7 +10,7 @@
     "allowImportingTsExtensions": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["node", "vitest/browser"],
-    "customConditions": ["@lipijs/source"]
+    "customConditions": ["@lipi-js/source"]
   },
   // The other frameworks' benchmark apps are compiled by their own toolchains.
   "exclude": [

@@ -1,7 +1,7 @@
 /**
- * Component selectors (compiler copy). Must accept exactly what @lipijs/core
+ * Component selectors (compiler copy). Must accept exactly what @lipi-js/core
  * accepts; tests/integration/selectors.spec.ts checks both agree (ADR-003
- * forbids importing @lipijs/core here).
+ * forbids importing @lipi-js/core here).
  *
  * Supported: element (`app-card`), universal (`*`), attribute (`[x]`,
  * `[x=value]`, `[x="value"]`), class (`.primary`), `:not(<compound>)`, and

@@ -2,7 +2,7 @@
  * Components compiled by the LIPI Vite plugin for the integration tests.
  * (Files under tests/ are compiled; see vitest.config.ts.)
  */
-import { Component, ViewEncapsulation, input, model, output, signal } from '@lipijs/core';
+import { Component, ViewEncapsulation, input, model, output, signal } from '@lipi-js/core';
 
 @Component({
   selector: 'x-bindings',

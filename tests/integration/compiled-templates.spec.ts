@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { markForCheck } from '@lipijs/core';
-import { createComponent, type ComponentRef } from '@lipijs/runtime';
+import { markForCheck } from '@lipi-js/core';
+import { createComponent, type ComponentRef } from '@lipi-js/runtime';
 import {
   BindingsComponent,
   BlocksComponent,

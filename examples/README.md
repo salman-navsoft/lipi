@@ -10,4 +10,4 @@ project of your own, use `lipi new` (see [GETTING_STARTED.md](../GETTING_STARTED
 - [forms/](forms/): reactive and template-driven forms with sync, async and cross-field validation, a dynamic list and a custom control.
 - [router/](router/): routing with nested routes, resolvers, a guard with a login redirect, a lazily loaded page, redirects and a not-found page.
 
-Run `pnpm build` once (the Vite configs load the compiler from its build output), then `pnpm --filter @lipijs/example-<name> dev`.
+Run `pnpm build` once (the Vite configs load the compiler from its build output), then `pnpm --filter @lipi-js/example-<name> dev`.

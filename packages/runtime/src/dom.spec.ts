@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest';
-import { effect, signal } from '@lipijs/reactivity';
-import { createOwner, disposeOwner, runWithOwner } from '@lipijs/reactivity/internal';
+import { effect, signal } from '@lipi-js/reactivity';
+import { createOwner, disposeOwner, runWithOwner } from '@lipi-js/reactivity/internal';
 import {
   bindAttribute,
   bindClass,

@@ -10,8 +10,8 @@ import {
   type ComponentMetadata,
   type Type,
 } from './metadata.js';
-import type { Injector, Provider } from '@lipijs/di';
-import type { Signal } from '@lipijs/reactivity';
+import type { Injector, Provider } from '@lipi-js/di';
+import type { Signal } from '@lipi-js/reactivity';
 import { parseSelector, type CssSelector } from './selector.js';
 
 /**
@@ -49,7 +49,7 @@ export interface RenderContext {
 
 /**
  * Creates a component's DOM for `instance`. Produced by the compiler (STEP 6)
- * or written by hand; called by `@lipijs/runtime` inside the component's view
+ * or written by hand; called by `@lipi-js/runtime` inside the component's view
  * scope. Returns a Node (element, text or fragment).
  */
 // Method syntax keeps the parameter bivariant, so ComponentDef<T> remains

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest';
-import { effect, signal } from '@lipijs/reactivity';
+import { effect, signal } from '@lipi-js/reactivity';
 import { bindText, ifBlock, switchBlock, template } from './index.js';
 import { countMutations, mount, text } from './test-utils.js';
 

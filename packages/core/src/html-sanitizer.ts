@@ -1,7 +1,7 @@
 /**
  * An allowlist HTML sanitizer for `[innerHTML]` and `[srcdoc]` bindings.
  * Works with any DOM that implements `<template>` parsing (browsers, and the
- * server DOM of @lipijs/platform-server).
+ * server DOM of @lipi-js/platform-server).
  */
 import { trustedHtml } from './security.js';
 

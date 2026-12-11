@@ -1,4 +1,4 @@
-import { Component } from '@lipijs/core';
+import { Component } from '@lipi-js/core';
 
 /** Loaded with loadComponent; counts module evaluations. */
 export const evaluated = { count: 0 };

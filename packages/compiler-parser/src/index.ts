@@ -1,9 +1,9 @@
 /**
- * @lipijs/compiler-parser — hand-written lexer and parser for LIPI templates
+ * @lipi-js/compiler-parser — hand-written lexer and parser for LIPI templates
  * and template expressions. Workspace-internal (ADR-012); use
- * `@lipijs/compiler` from outside the compiler.
+ * `@lipi-js/compiler` from outside the compiler.
  */
-import { SourceFile, type Diagnostic, type TemplateNode } from '@lipijs/compiler-ast';
+import { SourceFile, type Diagnostic, type TemplateNode } from '@lipi-js/compiler-ast';
 import { DiagnosticSink } from './diagnostics.js';
 import {
   parseExpression as parseExpressionText,
@@ -48,5 +48,5 @@ export type { ExpressionMode } from './expression-parser.js';
 export { tokenize, type Token } from './lexer.js';
 export { NAMED_ENTITIES } from './entities.js';
 
-/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
+/** Version of this package. All @lipi-js/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

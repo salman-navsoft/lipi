@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/http",
+  "name": "@lipi-js/http",
   "version": "0.1.0",
   "description": "HTTP client based on fetch: interceptors, cancellation, XSRF protection and httpResource().",
   "license": "MIT",
@@ -7,12 +7,12 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@lipijs/source": "./src/index.ts",
+      "@lipi-js/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
     "./testing": {
-      "@lipijs/source": "./src/testing.ts",
+      "@lipi-js/source": "./src/testing.ts",
       "types": "./dist/testing.d.ts",
       "default": "./dist/testing.js"
     },
@@ -25,7 +25,7 @@
     "node": ">=22.18.0"
   },
   "dependencies": {
-    "@lipijs/core": "workspace:*"
+    "@lipi-js/core": "workspace:*"
   },
   "lipi": {
     "stability": "experimental"

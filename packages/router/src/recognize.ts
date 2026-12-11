@@ -3,7 +3,7 @@
  * order, depth first; a route whose children can't match the rest of the URL
  * is skipped (backtracking).
  */
-import type { Injector } from '@lipijs/core';
+import type { Injector } from '@lipi-js/core';
 import type { GuardResult, Route, Routes } from './config.js';
 import { parseUrl, UrlTree, type Params } from './url.js';
 

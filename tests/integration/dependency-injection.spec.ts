@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { bootstrapApplication, type ApplicationRef } from '@lipijs/platform-browser';
+import { bootstrapApplication, type ApplicationRef } from '@lipi-js/platform-browser';
 import { Counter, DiRootComponent, GREETING, Panel } from './fixtures/di.js';
 
 let app: ApplicationRef<DiRootComponent> | null = null;

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { createEnvironmentInjector } from '@lipijs/di';
+import { createEnvironmentInjector } from '@lipi-js/di';
 import { PendingTasks } from './pending-tasks.js';
 import { PLATFORM } from './platform.js';
 import {

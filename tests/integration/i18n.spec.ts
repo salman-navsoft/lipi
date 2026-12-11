@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { provideI18n, type I18nOptions } from '@lipijs/i18n';
-import { renderApplication } from '@lipijs/platform-server';
-import { cleanup, render } from '@lipijs/testing';
+import { provideI18n, type I18nOptions } from '@lipi-js/i18n';
+import { renderApplication } from '@lipi-js/platform-server';
+import { cleanup, render } from '@lipi-js/testing';
 import { I18nComponent } from './fixtures/i18n.js';
 
 afterEach(cleanup);

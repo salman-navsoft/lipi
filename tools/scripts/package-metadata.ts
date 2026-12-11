@@ -38,7 +38,7 @@ export function metadataPackages(): MetadataPackage[] {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
-  const { extractPackageMetadata } = await import('@lipijs/compiler');
+  const { extractPackageMetadata } = await import('@lipi-js/compiler');
   for (const pkg of metadataPackages()) {
     const json = JSON.stringify(extractPackageMetadata(pkg.sources), null, 2) + '\n';
     writeFileSync(pkg.file, json);

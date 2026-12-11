@@ -1,5 +1,5 @@
-import { Component } from '@lipijs/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@lipijs/router';
+import { Component } from '@lipi-js/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@lipi-js/router';
 
 @Component({
   selector: 'app-root',

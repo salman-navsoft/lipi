@@ -1,4 +1,4 @@
-# @lipijs/cli
+# @lipi-js/cli
 
 The `lipi` command-line tool: create projects, run the dev server, build
 with size budgets, generate code, test, lint, analyze bundles, and check
@@ -7,7 +7,7 @@ versions.
 Requires Node ≥ 22.18. Vite is a peer dependency: the CLI uses the
 project's own Vite (and its own Vitest and ESLint for `test` and `lint`).
 
-> The `@lipijs/*` packages are not published to npm yet, so `lipi new`
+> The `@lipi-js/*` packages are not published to npm yet, so `lipi new`
 > generates projects that depend on version `0.0.0`. To try it from a
 > checkout of this repository, see [CONTRIBUTING.md](../../CONTRIBUTING.md)
 > ("Trying the CLI").
@@ -24,7 +24,7 @@ project's own Vite (and its own Vitest and ESLint for `test` and `lint`).
 | `lipi test`                         | The project's Vitest (`run`; `--watch`/`-w` to watch). Arguments after `--` pass through                                                                                                                                            |
 | `lipi lint`                         | The project's ESLint on `.` (`--fix`; extra paths or arguments pass through)                                                                                                                                                        |
 | `lipi analyze`                      | Builds without writing, lists the largest modules per chunk, sizes per package and duplicated packages (`--json`, `--top n`)                                                                                                        |
-| `lipi update`                       | Installed vs latest `@lipijs/*` versions from the npm registry (`--offline` skips it), then registered migrations                                                                                                                   |
+| `lipi update`                       | Installed vs latest `@lipi-js/*` versions from the npm registry (`--offline` skips it), then registered migrations                                                                                                                  |
 | `lipi i18n extract`                 | Collects literal translation keys (`'key' \| translate`, `t('key')`) into a catalog (`--src`, `--out`, `--dry-run`)                                                                                                                 |
 
 Every command has `--help`. Exit codes: 0 on success, 1 on failure, 2 on
@@ -34,7 +34,7 @@ wrong usage.
 
 ```bash
 lipi new my-app                # counter starter
-lipi new my-app --router       # with @lipijs/router: a home page and a lazily loaded page
+lipi new my-app --router       # with @lipi-js/router: a home page and a lazily loaded page
 ```
 
 Options: `--directory`, `--prefix` (selector prefix, default `app`),
@@ -56,21 +56,21 @@ Its scripts are `dev`, `build`, `test`, `lint` and `analyze`, which call
 | `directive` (`d`)   | `<name>.directive.ts` (+ spec)                  | Selector `[<prefix><Name>]`                       |
 | `pipe` (`p`)        | `<name>.pipe.ts` (+ spec)                       | Pipe name in camelCase                            |
 | `service` (`s`)     | `<name>.service.ts` (+ spec)                    | `providedIn: 'root'`                              |
-| `guard` (`g`)       | `<name>.guard.ts` (+ spec)                      | A `CanActivateFn` (@lipijs/router)                |
-| `interceptor` (`i`) | `<name>.interceptor.ts` (+ spec)                | An `HttpInterceptorFn` (@lipijs/http)             |
-| `resolver` (`r`)    | `<name>.resolver.ts` (+ spec)                   | A `ResolveFn` (@lipijs/router)                    |
+| `guard` (`g`)       | `<name>.guard.ts` (+ spec)                      | A `CanActivateFn` (@lipi-js/router)               |
+| `interceptor` (`i`) | `<name>.interceptor.ts` (+ spec)                | An `HttpInterceptorFn` (@lipi-js/http)            |
+| `resolver` (`r`)    | `<name>.resolver.ts` (+ spec)                   | A `ResolveFn` (@lipi-js/router)                   |
 
 `lipi g c admin/user-card` creates `src/app/admin/user-card/…` with
 selector `app-user-card` and class `UserCardComponent`. Existing files are
 never overwritten without `--force`; `--dry-run` shows what would be
 written; `--skip-tests` leaves out the spec. When generated code needs a
-package the project doesn't have yet (e.g. `@lipijs/router` for a guard), a
+package the project doesn't have yet (e.g. `@lipi-js/router` for a guard), a
 note says so.
 
 ## lipi.config.ts
 
 ```ts
-import { defineConfig } from '@lipijs/cli';
+import { defineConfig } from '@lipi-js/cli';
 
 export default defineConfig({
   prefix: 'app', // selector prefix for generated code

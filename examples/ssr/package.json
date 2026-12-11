@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/example-ssr",
+  "name": "@lipi-js/example-ssr",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,18 +9,18 @@
     "start": "node server.mjs"
   },
   "dependencies": {
-    "@lipijs/core": "workspace:*",
-    "@lipijs/http": "workspace:*",
-    "@lipijs/hydration": "workspace:*",
-    "@lipijs/platform-browser": "workspace:*",
-    "@lipijs/platform-server": "workspace:*",
-    "@lipijs/router": "workspace:*",
-    "@lipijs/runtime": "workspace:*",
-    "@lipijs/ssr": "workspace:*"
+    "@lipi-js/core": "workspace:*",
+    "@lipi-js/http": "workspace:*",
+    "@lipi-js/hydration": "workspace:*",
+    "@lipi-js/platform-browser": "workspace:*",
+    "@lipi-js/platform-server": "workspace:*",
+    "@lipi-js/router": "workspace:*",
+    "@lipi-js/runtime": "workspace:*",
+    "@lipi-js/ssr": "workspace:*"
   },
   "devDependencies": {
-    "@lipijs/cli": "workspace:*",
-    "@lipijs/compiler": "workspace:*",
+    "@lipi-js/cli": "workspace:*",
+    "@lipi-js/compiler": "workspace:*",
     "vite": "^8.4.0"
   }
 }

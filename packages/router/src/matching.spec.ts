@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createEnvironmentInjector, type Injector } from '@lipijs/core';
+import { createEnvironmentInjector, type Injector } from '@lipi-js/core';
 import { createUrlTree } from './commands.js';
 import { validateRoutes, type Route, type Routes } from './config.js';
 import { applyRedirect, matchPath, matchRoutes, type MatchHooks } from './recognize.js';

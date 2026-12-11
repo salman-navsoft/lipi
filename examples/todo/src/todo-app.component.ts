@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@lipijs/core';
+import { Component, computed, inject, signal } from '@lipi-js/core';
 import { FilterBarComponent } from './filter-bar.component.js';
 import { TodoItemComponent } from './todo-item.component.js';
 import type { Filter } from './todo.js';

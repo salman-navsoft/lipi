@@ -1,8 +1,8 @@
-# @lipijs/i18n
+# @lipi-js/i18n
 
 Translations with a reactive locale and ICU message syntax.
 
-Dependencies: `@lipijs/core`.
+Dependencies: `@lipi-js/core`.
 
 ```ts
 bootstrapApplication(App, {
@@ -83,7 +83,7 @@ built at runtime (`t(prefix + id)`) can't be found.
 
 - An `i18n` attribute or compile-time translation of templates. Messages
   are looked up at runtime.
-- Locale-aware `LOCALE_ID` switching for `@lipijs/common`'s pipes. They use
+- Locale-aware `LOCALE_ID` switching for `@lipi-js/common`'s pipes. They use
   the `LOCALE_ID` provided at startup; for live switching, format inside
   messages with `{n, number}` / `{d, date}`.
 - Right-to-left layout handling; set `dir` yourself.

@@ -1,7 +1,7 @@
-# @lipijs/compiler-analysis
+# @lipi-js/compiler-analysis
 
-> **Internal package.** Published only because `@lipijs/compiler` depends on it.
-> Use `@lipijs/compiler`; this package's API may change in any release.
+> **Internal package.** Published only because `@lipi-js/compiler` depends on it.
+> Use `@lipi-js/compiler`; this package's API may change in any release.
 
 Template analysis. It produces `LIPI-2xxx` diagnostics, plus the information
 code generation needs:
@@ -17,8 +17,8 @@ code generation needs:
   that arrive in later steps (pipes, `*` directives, exportAs, forms).
 
 The package also contains the compiler's selector parser. It is a copy of
-`@lipijs/core`'s, because ADR-003 forbids compiler → runtime-side imports
+`@lipi-js/core`'s, because ADR-003 forbids compiler → runtime-side imports
 (ADR-019). `tests/integration/selectors.spec.ts` keeps the two in sync.
 
-This is a workspace-internal package. It will be bundled into `@lipijs/compiler`
+This is a workspace-internal package. It will be bundled into `@lipi-js/compiler`
 (ADR-012).

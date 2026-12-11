@@ -9,7 +9,7 @@ import {
   signal,
   type ResourceRef,
   type Signal,
-} from '@lipijs/core';
+} from '@lipi-js/core';
 import { HttpClient } from './client.js';
 import type { HttpContext, HttpHeaders } from './headers.js';
 import {

@@ -120,12 +120,12 @@ published without owner approval), and a blockers list.
 - **TypeScript 6.0, not 7.** See ADR-017.
 - **Vite is a dev dependency already**, because Vitest requires it as a peer.
   It is still not a dependency of any runtime package.
-- **One Vitest config, not a project per package.** Tests resolve `@lipijs/*` to
-  sources through the `@lipijs/source` export condition.
+- **One Vitest config, not a project per package.** Tests resolve `@lipi-js/*` to
+  sources through the `@lipi-js/source` export condition.
 - The built `exports` are verified by `pnpm check:exports`, which has each
   package import itself by name under plain Node.
 - The layering check is `tools/scripts/check-layers.ts`, run by `pnpm lint`.
-  ESLint additionally blocks deep `@lipijs/*/*` imports.
+  ESLint additionally blocks deep `@lipi-js/*/*` imports.
 - `tools/*` is not a workspace package pattern. The scripts are plain `.ts`
   files run by Node.
 - **Copyright holder** in `LICENSE` is "LIPI Framework contributors". Change it
@@ -140,8 +140,8 @@ published without owner approval), and a blockers list.
 - **`resource()` semantics:** a params change resets the value to
   `defaultValue` (status `loading`), while `reload()` keeps the value (status
   `reloading`).
-- **`@lipijs/reactivity/internal`** subpath for the runtime's owner hooks.
-  ESLint allows `@lipijs/*/internal` imports, and `check:exports` loads every
+- **`@lipi-js/reactivity/internal`** subpath for the runtime's owner hooks.
+  ESLint allows `@lipi-js/*/internal` imports, and `check:exports` loads every
   export subpath.
 - **Benchmarks run against the built `dist`**, through
   `vitest.bench.config.ts`. Under Vitest's module runner, every
@@ -174,7 +174,7 @@ published without owner approval), and a blockers list.
 - **Toolchain:** Oxc (Vite 8) can't lower standard decorators. A TS-based
   Vite plugin handles decorated files in tests (ADR-018).
 - **Open question for STEP 6:** the compiler needs selector parsing for
-  template matching. The parser currently lives in `@lipijs/core`, and
+  template matching. The parser currently lives in `@lipi-js/core`, and
   ADR-003 forbids compiler → runtime-side imports. Options: move it to a
   dependency-free shared package, or give the compiler its own copy. To be
   decided in STEP 6.
@@ -182,14 +182,14 @@ published without owner approval), and a blockers list.
 ## STEP 4 notes
 
 - **Implemented:**
-  - `@lipijs/compiler-ast`: template and expression ASTs, `SourceFile`,
+  - `@lipi-js/compiler-ast`: template and expression ASTs, `SourceFile`,
     `Diagnostic` and walkers.
-  - `@lipijs/compiler-parser`: the template lexer and parser (elements,
+  - `@lipi-js/compiler-parser`: the template lexer and parser (elements,
     void/self-closing rules, raw-text elements, entities, comments, every
     binding form, `@if`/`@else if`/`@else`, `@for`/`@empty`,
     `@switch`/`@case`/`@default`, `@let`) and the expression lexer and
     parser (binding and action modes).
-  - `@lipijs/compiler`: `parseTemplate`, `parseExpression`,
+  - `@lipi-js/compiler`: `parseTemplate`, `parseExpression`,
     `formatDiagnostic`.
 - **Diagnostics:** 32 codes (`LIPI-1001`…`LIPI-1309`), all documented in
   [docs/template-grammar.md](docs/template-grammar.md) and covered by
@@ -221,15 +221,15 @@ published without owner approval), and a blockers list.
 ## STEP 5 notes
 
 - **Implemented:**
-  - `@lipijs/runtime`: static templates, every binding kind, `listen`,
+  - `@lipi-js/runtime`: static templates, every binding kind, `listen`,
     views, `ifBlock`, `switchBlock`, keyed `forBlock`, `createComponent`,
     and the child `component` instruction.
-  - `@lipijs/platform-browser`: `bootstrapApplication`.
+  - `@lipi-js/platform-browser`: `bootstrapApplication`.
   - `examples/counter`: runnable with Vite dev and build.
 - **Changes to earlier packages:**
-  - `@lipijs/reactivity/internal`: `addDisposeHook`, which runs first on
+  - `@lipi-js/reactivity/internal`: `addDisposeHook`, which runs first on
     permanent disposal but not on effect re-runs.
-  - `@lipijs/core`: `ngOnDestroy` now runs whenever a component's scope is
+  - `@lipi-js/core`: `ngOnDestroy` now runs whenever a component's scope is
     disposed, including through a parent view, and always before its
     effects. `defineComponent(type, metadata, { render })` carries the
     compiled template. Components without one fail with `LIPI-R102`.
@@ -261,7 +261,7 @@ published without owner approval), and a blockers list.
     folding;
   - `compiler-codegen`: static templates, node walking, instructions, CSS
     scoping, `LIPI-3xxx` checks;
-  - `@lipijs/compiler`: static metadata reading through the TypeScript API,
+  - `@lipi-js/compiler`: static metadata reading through the TypeScript API,
     cross-file component resolution, `templateUrl`/`styleUrl` inlining,
     decorator replacement with source maps, and the `lipi()` Vite plugin.
 - **Runtime/core additions:**
@@ -293,7 +293,7 @@ published without owner approval), and a blockers list.
 
 ## STEP 7 notes
 
-- **Implemented in `@lipijs/di`:**
+- **Implemented in `@lipi-js/di`:**
   - `InjectionToken` (optionally with `providedIn` + `factory`);
   - `@Injectable({ providedIn })`;
   - `inject()` with `optional`/`self`/`skipSelf`/`host`, and
@@ -339,12 +339,12 @@ published without owner approval), and a blockers list.
     flattening of `<ng-container>`;
   - content projection: `<ng-content select>`, compile-time slot
     assignment, content owned by the parent and kept across hide/show;
-  - `@lipijs/common`: NgIf, NgFor, NgClass, NgStyle,
+  - `@lipi-js/common`: NgIf, NgFor, NgClass, NgStyle,
     NgSwitch/Case/Default, NgTemplateOutlet; and the pipes uppercase,
     lowercase, titlecase, json, slice, keyvalue, number, percent, currency
     and date (via `Intl`, `LOCALE_ID`).
 - **Package metadata (ADR-021):** the compiler now resolves declarations
-  from packages through `lipi-metadata.json`. `@lipijs/common` ships one,
+  from packages through `lipi-metadata.json`. `@lipi-js/common` ships one,
   generated by `extractPackageMetadata()` and checked by a test.
 - **Problems found while building:**
   - Vitest's persistent module cache served stale compiled fixtures, which
@@ -373,7 +373,7 @@ published without owner approval), and a blockers list.
 
 ## STEP 9 notes
 
-- **Implemented (`@lipijs/router`):**
+- **Implemented (`@lipi-js/router`):**
   - route configuration with validation (`LIPI-RT001`): `path` with
     `:params` and `**`, `pathMatch`, `component`/`loadComponent`,
     `children`/`loadChildren`, `redirectTo` with parameter substitution,
@@ -398,7 +398,7 @@ published without owner approval), and a blockers list.
     `RouterLink` (`href`, modified-click handling, relative links) and
     `RouterLinkActive` (same element or descendants, `aria-current`).
 - **Changes to earlier packages:**
-  - `@lipijs/di`: node injectors can name an `environment` injector
+  - `@lipi-js/di`: node injectors can name an `environment` injector
     (ADR-023, `LIPI-DI008`), for route providers.
   - Compiler analysis: an element is known when a directive selects it by
     name, so `<router-outlet>` is valid (fixed `LIPI-2001`).
@@ -444,13 +444,13 @@ published without owner approval), and a blockers list.
     and the component is injectable on the element (by class, and as the
     internal `HOST_COMPONENT`). This is how `ngModel` finds a custom
     control's `NG_VALUE_ACCESSOR`.
-  - **`forwardRef`** in `@lipijs/di`/`@lipijs/core`, for providers that name
+  - **`forwardRef`** in `@lipi-js/di`/`@lipi-js/core`, for providers that name
     their own class.
   - **`Injector.get(token, { optional: true })`** is typed `T | null`.
   - **Declaration groups** (ADR-026): `imports: [FormsModule]` expands an
     exported `const` array of declarations (nested groups, files and package
     metadata); duplicates are removed.
-- **`@lipijs/forms`** (ADR-027):
+- **`@lipi-js/forms`** (ADR-027):
   - `FormControl`, `FormGroup`, `FormArray` with signal state, typed values,
     sync validators as `computed()`, and async validators with
     `AbortSignal`, `PENDING` and stale-run cancellation;
@@ -490,7 +490,7 @@ published without owner approval), and a blockers list.
 
 ## STEP 11 notes
 
-- **Implemented (`@lipijs/http`, ADR-028):**
+- **Implemented (`@lipi-js/http`, ADR-028):**
   - `HttpClient` on `fetch` with `get`, `post`, `put`, `patch`, `delete`,
     `head`, `options`, `request` and `send`, returning Promises. Return types
     follow `observe` and `responseType` (json, text, blob, arraybuffer);
@@ -508,7 +508,7 @@ published without owner approval), and a blockers list.
   - `httpResource()` (+ `.text`, `.blob`, `.arrayBuffer`), built on
     `resource()`: reloads on signal changes, aborts outdated requests, and
     exposes `statusCode()`/`headers()`, `parse` and `defaultValue`;
-  - `@lipijs/http/testing`: `provideHttpClientTesting()` and
+  - `@lipi-js/http/testing`: `provideHttpClientTesting()` and
     `HttpTestingController` (`expectOne`, `expectNone`, `match`, `verify`,
     `flush`, `error`, cancellation); `HTTP_FETCH` to replace `fetch`.
 - **Example and test server:** `examples/http` (notes list with reactive
@@ -527,7 +527,7 @@ published without owner approval), and a blockers list.
 
 ## STEP 12 notes
 
-- **Implemented (`@lipijs/cli`, ADR-029):**
+- **Implemented (`@lipi-js/cli`, ADR-029):**
   - `lipi new`: a project with the compiler plugin, Vitest, ESLint, strict
     TypeScript, a budget, and a passing spec; `--router` adds a lazy page;
     install with the detected package manager;
@@ -543,8 +543,8 @@ published without owner approval), and a blockers list.
     so);
   - `lipi.config.ts`/`.mjs`/`.js`/`.json`, loaded with Node's own type
     stripping.
-- **Package changes:** Vite is a peer dependency of `@lipijs/cli`, and the
-  unused dependency on `@lipijs/compiler` was removed.
+- **Package changes:** Vite is a peer dependency of `@lipi-js/cli`, and the
+  unused dependency on `@lipi-js/compiler` was removed.
 - **CI:** every example has a `lipi.config.json` with budgets set about
   25% (warning) and 50% (error) above its measured initial load. `pnpm
 verify` now runs `pnpm build:examples`, which builds each example with
@@ -572,13 +572,13 @@ verify` now runs `pnpm build:examples`, which builds each example with
   against a small server DOM, rather than a separate string codegen target.
   Parity with the client then holds by construction, and the test checks it.
 - **Implemented:**
-  - `@lipijs/platform-server`: a server DOM (parser, serializer with escaping,
+  - `@lipi-js/platform-server`: a server DOM (parser, serializer with escaping,
     form-state reflection, declarative shadow DOM) and
     `renderApplication(App, { url, document, providers, timeout })`, with
     per-request documents through `AsyncLocalStorage`, waiting for
     stability, status/headers through `RESPONSE_INIT`, and 302 for
     redirecting navigations;
-  - `@lipijs/hydration`: `provideClientHydration()`. The client claims server
+  - `@lipi-js/hydration`: `provideClientHydration()`. The client claims server
     nodes by markers, checks structure, falls back per part on mismatch
     (`LIPI-R201`), sets aside routed hosts for their outlets, and cleans up
     once stable;
@@ -591,7 +591,7 @@ verify` now runs `pnpm build:examples`, which builds each example with
   - http: requests as pending tasks, `withHttpTransferCache()`,
     `httpResource()` starting from transferred data, and server-side
     resolution of relative URLs against the configured origin;
-  - `@lipijs/ssr`: the `lipiSsr()` Vite plugin (dev) and
+  - `@lipi-js/ssr`: the `lipiSsr()` Vite plugin (dev) and
     `createRequestHandler()` (production Node: static files, rendering,
     path-traversal and Host-header protections); `lipi build --ssr`;
   - `examples/ssr`: a routed app with API data, 404 and 302, and a
@@ -641,7 +641,7 @@ verify` now runs `pnpm build:examples`, which builds each example with
     stable (mutation XSS), running in the browser and on the server DOM.
   - **`DomSanitizer`** with context-bound trusted values; the Trusted Types
     policies `lipi` and `lipi#unsafe-bypass`.
-- **`@lipijs/testing`:** `render()` fixtures (inputs, queries, text,
+- **`@lipi-js/testing`:** `render()` fixtures (inputs, queries, text,
   component injection, `whenStable`), `TestBed`
   (configure/override/inject/injector), `cleanup()` (automatic with a
   global `afterEach`), `provideRouterTesting()`, and `navigate()`.
@@ -652,19 +652,19 @@ verify` now runs `pnpm build:examples`, which builds each example with
   - 1 compiler context test;
   - 4 real-Chrome tests with Trusted Types enforced (the first proves the
     enforcement is active);
-  - 6 `@lipijs/testing` integration tests (jsdom) and 1 real-browser test
+  - 6 `@lipi-js/testing` integration tests (jsdom) and 1 real-browser test
     using it.
 
 ## STEP 14 notes (part 2: animations, i18n)
 
-- **`@lipijs/animations` (ADR-032):**
+- **`@lipi-js/animations` (ADR-032):**
   - the `animateEnter`/`animateLeave` directives, with CSS classes (waiting
     for end events or the computed duration) or a Web Animation function;
   - a runtime hook delays view node removal until leave animations
     settle; `@for`'s bulk clear is skipped while one is registered;
   - inactive on the server, while hydrating, under reduced motion, and with
     `provideNoopAnimations()`.
-- **`@lipijs/i18n` (ADR-032):**
+- **`@lipi-js/i18n` (ADR-032):**
   - an ICU message subset (parameters, plural with `=N`/categories/`#`,
     selectordinal, select, number, date, quoting) with positioned syntax
     errors;
@@ -689,7 +689,7 @@ verify` now runs `pnpm build:examples`, which builds each example with
 
 ## STEP 14 notes (part 3: devtools)
 
-- **`@lipijs/devtools` (ADR-033):**
+- **`@lipi-js/devtools` (ADR-033):**
   - a runtime hook (null by default) and a registry of live components,
     nested by DOM position;
   - `inspect()` reports signals, inputs, outputs and providers (a new
@@ -812,7 +812,7 @@ report after each:
    in RELEASE_CHECKLIST.md.
 3. **Publishing configuration** (nothing is published): lockstep versions,
    a release script that checks, versions and packs (`--dry-run` only), a
-   `publishConfig` that strips the in-repo `@lipijs/source` export condition,
+   `publishConfig` that strips the in-repo `@lipi-js/source` export condition,
    per-package stability labels (no unfinished feature is marked stable), a
    tarball-content test, and the v1.0 checklist with remaining blockers. **Done:** `pnpm release:check`,
    `release:version`, `release:pack` (`tools/scripts/release.ts`; there is no
@@ -825,7 +825,7 @@ Known blockers before starting:
 - **The `@lipi` npm scope already exists** (the registry knows the `lipi`
   organization; it has no public packages). Publishing needs its owner's
   access, or another scope. (Resolved 2026-12-11: packages are published as
-  `@lipijs/*`.)
+  `@lipi-js/*`.)
 - **Template type-checking and IDE support** (milestone "12b" below) were
   never built. Template expressions are not type-checked against component
   classes.
@@ -847,13 +847,13 @@ release blocker 2. Two parts, with a report after each:
    and directive inputs (including static attributes and `[(x)]`), `$event`
    of outputs and DOM events, and template references. `lipi check` reports
    TypeScript and template errors; `lipi build` runs it first. **Done:**
-   `checkProject()` in `@lipijs/compiler`, `lipi check`, `lipi build`
+   `checkProject()` in `@lipi-js/compiler`, `lipi check`, `lipi build`
    (`--no-type-check` to skip), ADR-035, template-grammar §10. The whole
    repository (79 templates) type-checks without errors; two false
    positives found on the way were fixed at the source (`NgFor`'s
    `trackBy` type, `NgModel`'s `ngModelChange` type). Output field names
    were added to package metadata (`outputFields`) to type `$event`.
-2. **Language service** (editor support). **2a done:** `@lipijs/language-service`,
+2. **Language service** (editor support). **2a done:** `@lipi-js/language-service`,
    a library and an LSP server (`lipi-language-server`, stdio, no new
    dependencies) built on the type-check blocks: diagnostics from unsaved
    text in `.html` and inline templates, hover, go-to-definition (class

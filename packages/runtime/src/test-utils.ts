@@ -2,7 +2,7 @@
  * Helpers for this package's tests. Excluded from the package build.
  * @internal
  */
-import { createOwner, disposeOwner, runWithOwner, type Owner } from '@lipijs/reactivity/internal';
+import { createOwner, disposeOwner, runWithOwner, type Owner } from '@lipi-js/reactivity/internal';
 
 /** Renders `render()` into a fresh container inside a root owner. */
 export function mount(render: () => Node): {

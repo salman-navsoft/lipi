@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/platform-server",
+  "name": "@lipi-js/platform-server",
   "version": "0.1.0",
   "description": "Server rendering: renders an application to HTML on Node with a lightweight server DOM.",
   "license": "MIT",
@@ -7,7 +7,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@lipijs/source": "./src/index.ts",
+      "@lipi-js/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
@@ -20,9 +20,9 @@
     "node": ">=22.18.0"
   },
   "dependencies": {
-    "@lipijs/core": "workspace:*",
-    "@lipijs/runtime": "workspace:*",
-    "@lipijs/reactivity": "workspace:*"
+    "@lipi-js/core": "workspace:*",
+    "@lipi-js/runtime": "workspace:*",
+    "@lipi-js/reactivity": "workspace:*"
   },
   "lipi": {
     "stability": "experimental"

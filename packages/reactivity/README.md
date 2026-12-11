@@ -1,11 +1,11 @@
-# @lipijs/reactivity
+# @lipi-js/reactivity
 
 LIPI's fine-grained reactive engine: signals, computed values, effects,
 batching and async resources. It has no dependencies and is platform-neutral.
 The only platform API it uses is `AbortController`, in `resource()`.
 
 ```ts
-import { signal, computed, effect, batch } from '@lipijs/reactivity';
+import { signal, computed, effect, batch } from '@lipi-js/reactivity';
 
 const count = signal(0);
 const doubled = computed(() => count() * 2);
@@ -24,7 +24,7 @@ batch(() => {
 ref.destroy();
 ```
 
-App code normally imports these from `@lipijs/core`, which re-exports them.
+App code normally imports these from `@lipi-js/core`, which re-exports them.
 
 ## API
 
@@ -99,9 +99,9 @@ or the owner scope it was created in, aborts the current load.
 
 ## Internal entry point
 
-`@lipijs/reactivity/internal` exposes owner scopes (`createOwner`,
+`@lipi-js/reactivity/internal` exposes owner scopes (`createOwner`,
 `runWithOwner`, `disposeOwner`, `addCleanup`, `getActiveOwner`) for
-`@lipijs/runtime`. It isn't part of the public API and may change in any
+`@lipi-js/runtime`. It isn't part of the public API and may change in any
 release.
 
 ## Known limitations

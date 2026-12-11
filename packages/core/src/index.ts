@@ -1,8 +1,8 @@
 /**
- * @lipijs/core — the main import for LIPI application code.
+ * @lipi-js/core — the main import for LIPI application code.
  *
  * Framework integration APIs (definitions, instance creation, selector
- * matching) live in `@lipijs/core/internal` and are not part of the stable API.
+ * matching) live in `@lipi-js/core/internal` and are not part of the stable API.
  */
 
 // Components
@@ -65,7 +65,7 @@ export { PLATFORM, REQUEST_URL, RESPONSE_INIT, type ServerResponseInit } from '.
 export { PendingTasks } from './pending-tasks.js';
 export { makeStateKey, TransferState, type StateKey } from './transfer-state.js';
 
-// Dependency injection (re-exported from @lipijs/di)
+// Dependency injection (re-exported from @lipi-js/di)
 export {
   createEnvironmentInjector,
   DestroyRef,
@@ -85,9 +85,9 @@ export {
   type Provider,
   type ProviderToken,
   type ValueProvider,
-} from '@lipijs/di';
+} from '@lipi-js/di';
 
-// Reactivity (re-exported so apps import everything from @lipijs/core)
+// Reactivity (re-exported so apps import everything from @lipi-js/core)
 export {
   batch,
   computed,
@@ -108,7 +108,7 @@ export {
   type Signal,
   type ValueEqualityFn,
   type WritableSignal,
-} from '@lipijs/reactivity';
+} from '@lipi-js/reactivity';
 
-/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
+/** Version of this package. All @lipi-js/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

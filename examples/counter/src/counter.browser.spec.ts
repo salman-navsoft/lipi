@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
-import { bootstrapApplication, type ApplicationRef } from '@lipijs/platform-browser';
+import { bootstrapApplication, type ApplicationRef } from '@lipi-js/platform-browser';
 import { CounterComponent } from './counter.component.js';
 
 let app: ApplicationRef<CounterComponent> | undefined;

@@ -1,9 +1,9 @@
-import * as reactivity from '@lipijs/reactivity';
+import * as reactivity from '@lipi-js/reactivity';
 import { describe, expect, it } from 'vitest';
 import * as core from './index.js';
 import * as internal from './internal.js';
 
-describe('@lipijs/core public API', () => {
+describe('@lipi-js/core public API', () => {
   it('exports exactly the documented runtime values', () => {
     expect(Object.keys(core).sort()).toEqual(
       [
@@ -60,7 +60,7 @@ describe('@lipijs/core public API', () => {
 
   it('keeps framework integration APIs out of the public entry', () => {
     for (const name of Object.keys(internal)) {
-      expect(core, `'${name}' should only be in @lipijs/core/internal`).not.toHaveProperty(name);
+      expect(core, `'${name}' should only be in @lipi-js/core/internal`).not.toHaveProperty(name);
     }
   });
 });

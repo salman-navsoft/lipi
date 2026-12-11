@@ -4,13 +4,13 @@ import { join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { findProjectRoot, type CliContext, type Command } from '../context.js';
 
-/** A diagnostic as `@lipijs/compiler` reports it (only what the CLI reads). */
+/** A diagnostic as `@lipi-js/compiler` reports it (only what the CLI reads). */
 interface CheckDiagnostic {
   readonly severity: 'error' | 'warning';
   readonly source: unknown;
 }
 
-/** The parts of `@lipijs/compiler` the CLI uses. */
+/** The parts of `@lipi-js/compiler` the CLI uses. */
 interface CompilerApi {
   checkProject(options: { project: string; includeCompilerErrors?: boolean }): {
     diagnostics: CheckDiagnostic[];
@@ -20,14 +20,14 @@ interface CompilerApi {
   formatDiagnostic(diagnostic: CheckDiagnostic, source: unknown): string;
 }
 
-/** The project's `@lipijs/compiler`. */
+/** The project's `@lipi-js/compiler`. */
 async function importCompiler(root: string): Promise<CompilerApi> {
   try {
-    const resolved = createRequire(join(root, 'package.json')).resolve('@lipijs/compiler');
+    const resolved = createRequire(join(root, 'package.json')).resolve('@lipi-js/compiler');
     return (await import(pathToFileURL(resolved).href)) as CompilerApi;
   } catch {
     throw new Error(
-      '@lipijs/compiler is not installed in this project. Add it: npm install --save-dev @lipijs/compiler',
+      '@lipi-js/compiler is not installed in this project. Add it: npm install --save-dev @lipi-js/compiler',
     );
   }
 }

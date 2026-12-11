@@ -23,7 +23,7 @@ describe('serverModule', () => {
       other,
       JSON.stringify({ name: 'other', bin: { 'lipi-language-server': 'x.js' } }),
     );
-    expect(() => serverModule(other)).toThrow(/is not an @lipijs\/language-service package/);
+    expect(() => serverModule(other)).toThrow(/is not an @lipi-js\/language-service package/);
   });
 
   it('rejects a server outside the package', () => {
@@ -31,7 +31,7 @@ describe('serverModule', () => {
     for (const bin of ['../evil.js', '/tmp/evil.js', '.']) {
       writeFileSync(
         manifest,
-        JSON.stringify({ name: '@lipijs/language-service', bin: { 'lipi-language-server': bin } }),
+        JSON.stringify({ name: '@lipi-js/language-service', bin: { 'lipi-language-server': bin } }),
       );
       expect(() => serverModule(manifest), bin).toThrow(/must be inside the package/);
     }

@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createEnvironmentInjector, PLATFORM } from '@lipijs/core';
-import { cssDuration, playAnimation, provideNoopAnimations } from '@lipijs/animations';
-import { createComponent, type ComponentRef } from '@lipijs/runtime';
+import { createEnvironmentInjector, PLATFORM } from '@lipi-js/core';
+import { cssDuration, playAnimation, provideNoopAnimations } from '@lipi-js/animations';
+import { createComponent, type ComponentRef } from '@lipi-js/runtime';
 import { AnimatedComponent, calls, finishLeave } from './fixtures/animations.js';
 
 const refs: ComponentRef<object>[] = [];

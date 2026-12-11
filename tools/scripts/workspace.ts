@@ -40,11 +40,11 @@ function listSourceFiles(dir: string): string[] {
     .map((f) => join(dir, f));
 }
 
-/** `@lipijs/*` package names referenced by real import/export declarations and import() calls. */
+/** `@lipi-js/*` package names referenced by real import/export declarations and import() calls. */
 export function lipiImports(fileName: string, text: string): string[] {
   const found: string[] = [];
   const add = (specifier: string): void => {
-    const m = /^@lipijs\/([a-z0-9-]+)/.exec(specifier);
+    const m = /^@lipi-js\/([a-z0-9-]+)/.exec(specifier);
     if (m?.[1]) found.push(m[1]);
   };
   const visit = (node: ts.Node): void => {
@@ -84,14 +84,14 @@ export function readPackageInfo(dir: string): PackageInfo {
   return {
     name: basename(dir),
     lipiDeps: depNames
-      .filter((d) => d.startsWith('@lipijs/'))
-      .map((d) => d.slice('@lipijs/'.length)),
-    externalDeps: depNames.filter((d) => !d.startsWith('@lipijs/')),
+      .filter((d) => d.startsWith('@lipi-js/'))
+      .map((d) => d.slice('@lipi-js/'.length)),
+    externalDeps: depNames.filter((d) => !d.startsWith('@lipi-js/')),
     tsReferences: (tsconfig.references ?? []).map((r) => basename(r.path)),
     importedLipi: [...importedLipi],
     testImportedLipi: [...testImportedLipi],
     lipiDevDeps: Object.keys(manifest.devDependencies ?? {})
-      .filter((d) => d.startsWith('@lipijs/'))
-      .map((d) => d.slice('@lipijs/'.length)),
+      .filter((d) => d.startsWith('@lipi-js/'))
+      .map((d) => d.slice('@lipi-js/'.length)),
   };
 }

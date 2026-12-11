@@ -35,8 +35,8 @@ export default tseslint.config(
           patterns: [
             {
               // Public subpaths: /internal (framework packages) and /testing.
-              group: ['@lipijs/*/*', '!@lipijs/*/internal', '!@lipijs/*/testing'],
-              message: 'Import @lipijs packages only through their public entry.',
+              group: ['@lipi-js/*/*', '!@lipi-js/*/internal', '!@lipi-js/*/testing'],
+              message: 'Import @lipi-js packages only through their public entry.',
             },
           ],
         },

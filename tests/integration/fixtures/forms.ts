@@ -1,4 +1,4 @@
-import { Component, forwardRef, signal } from '@lipijs/core';
+import { Component, forwardRef, signal } from '@lipi-js/core';
 import {
   FormArray,
   FormControl,
@@ -8,7 +8,7 @@ import {
   ReactiveFormsModule,
   Validators,
   type ControlValueAccessor,
-} from '@lipijs/forms';
+} from '@lipi-js/forms';
 
 /** Reactive form covering every accessor, nesting and arrays. */
 @Component({

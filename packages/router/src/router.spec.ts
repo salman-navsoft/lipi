@@ -7,7 +7,7 @@ import {
   inject,
   InjectionToken,
   type Injector,
-} from '@lipijs/core';
+} from '@lipi-js/core';
 import type { Routes } from './config.js';
 import type { RouterEvent } from './events.js';
 import { MemoryHistory } from './history.js';

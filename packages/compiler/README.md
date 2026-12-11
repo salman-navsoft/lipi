@@ -1,4 +1,4 @@
-# @lipijs/compiler
+# @lipi-js/compiler
 
 The LIPI compiler: turns `@Component` classes and their templates into
 direct DOM instructions at build time.
@@ -6,7 +6,7 @@ direct DOM instructions at build time.
 ```ts
 // vite.config.ts
 import { defineConfig } from 'vite';
-import { lipi } from '@lipijs/compiler';
+import { lipi } from '@lipi-js/compiler';
 
 export default defineConfig({ plugins: [lipi()] });
 ```

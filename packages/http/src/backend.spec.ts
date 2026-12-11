@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createEnvironmentInjector, PLATFORM, REQUEST_URL, type Injector } from '@lipijs/core';
+import { createEnvironmentInjector, PLATFORM, REQUEST_URL, type Injector } from '@lipi-js/core';
 import { FetchBackend, HTTP_FETCH } from './backend.js';
 import { HttpErrorResponse, HttpRequest } from './request.js';
 

@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 if (import.meta.env.DEV) {
-  const { enableDevtools } = await import('@lipijs/devtools');
+  const { enableDevtools } = await import('@lipi-js/devtools');
   enableDevtools();
 }
 

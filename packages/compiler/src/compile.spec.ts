@@ -16,7 +16,7 @@ function compile(files: Record<string, string>, entry = 'main.ts'): CompileResul
 
 function component(template: string, extra = '', imports = ''): string {
   return [
-    `import { Component, input, output, model, signal } from '@lipijs/core';`,
+    `import { Component, input, output, model, signal } from '@lipi-js/core';`,
     imports,
     `@Component({ selector: 'app-main', template: ${JSON.stringify(template)}${extra} })`,
     `export class Main { value = signal(1); }`,
@@ -28,7 +28,7 @@ function codes(result: CompileResult): string[] {
 }
 
 const CHILD = [
-  `import { Component, input, output, model } from '@lipijs/core';`,
+  `import { Component, input, output, model } from '@lipi-js/core';`,
   `@Component({ selector: 'app-child', template: '<b>{{ name() }}</b>' })`,
   `export class Child {`,
   `  name = input.required<string>();`,
@@ -42,7 +42,7 @@ describe('compileFile', () => {
   it('compiles the counter template to direct DOM instructions', () => {
     const result = compile({
       'main.ts': [
-        `import { Component, signal } from '@lipijs/core';`,
+        `import { Component, signal } from '@lipi-js/core';`,
         `@Component({ selector: 'app-counter', templateUrl: './counter.html' })`,
         `export class CounterComponent {`,
         `  title = 'Welcome to LIPI';`,
@@ -160,7 +160,7 @@ describe('template diagnostics', () => {
 
   it('reports template diagnostics against the template file', () => {
     const result = compile({
-      'main.ts': `import { Component } from '@lipijs/core';\n@Component({ selector: 'x-a', templateUrl: './a.html' })\nexport class A {}`,
+      'main.ts': `import { Component } from '@lipi-js/core';\n@Component({ selector: 'x-a', templateUrl: './a.html' })\nexport class A {}`,
       'a.html': '<div>\n  <app-nope />\n</div>',
     });
     const d = result.diagnostics[0];
@@ -248,7 +248,7 @@ describe('metadata diagnostics', () => {
       'combinators are not supported',
     ],
   ])('%s', (_label, body, message) => {
-    const result = compile({ 'main.ts': `import { Component } from '@lipijs/core';\n${body}` });
+    const result = compile({ 'main.ts': `import { Component } from '@lipi-js/core';\n${body}` });
     expect(result.diagnostics.map((d) => d.message).join('\n')).toContain(message);
   });
 
@@ -257,14 +257,14 @@ describe('metadata diagnostics', () => {
     expect(codes(result)).toEqual(['LIPI-2007']);
     expect(result.diagnostics[0]?.message).toContain('on <input>');
     expect(result.diagnostics[0]?.hint).toContain(
-      "Add FormsModule (or NgModel) from @lipijs/forms to the 'imports' of Main",
+      "Add FormsModule (or NgModel) from @lipi-js/forms to the 'imports' of Main",
     );
   });
 
   it('reports an invalid selector once, under LIPI-2015', () => {
     for (const decorator of ['Component', 'Directive']) {
       const result = compile({
-        'main.ts': `import { ${decorator} } from '@lipijs/core';\n@${decorator}({ selector: 'a b', template: '' })\nexport class A {}`,
+        'main.ts': `import { ${decorator} } from '@lipi-js/core';\n@${decorator}({ selector: 'a b', template: '' })\nexport class A {}`,
       });
       expect(codes(result)).toEqual(['LIPI-2015']);
       expect(result.diagnostics[0]?.message).toMatch(
@@ -273,7 +273,7 @@ describe('metadata diagnostics', () => {
     }
   });
 
-  it('ignores decorators named Component that are not from @lipijs/core', () => {
+  it('ignores decorators named Component that are not from @lipi-js/core', () => {
     const result = compile({
       'main.ts': `function Component(_m: unknown) { return (_c: unknown, _x: unknown) => {}; }\n@Component({})\nexport class A {}`,
     });
@@ -294,7 +294,7 @@ describe('providers', () => {
   it('passes providers through as written and keeps their imports', () => {
     const result = compile({
       'main.ts': [
-        `import { Component, InjectionToken } from '@lipijs/core';`,
+        `import { Component, InjectionToken } from '@lipi-js/core';`,
         `import { Store } from './store.js';`,
         `const TOKEN = new InjectionToken<string>('T');`,
         `@Component({ template: '', providers: [Store, { provide: TOKEN,`,
@@ -310,7 +310,7 @@ describe('providers', () => {
   it('lowers provider expressions like the rest of the file', () => {
     const result = compile({
       'main.ts': [
-        `import { Component } from '@lipijs/core';`,
+        `import { Component } from '@lipi-js/core';`,
         `import { Store } from './store.js';`,
         `export const banner = "see //# sourceMappingURL=x.map and __lipi_define_0__(x);";`,
         `@Component({`,
@@ -338,7 +338,7 @@ describe('providers', () => {
 
 describe('directives, pipes and projection', () => {
   const DIR = [
-    `import { Directive, Pipe, Component, input } from '@lipijs/core';`,
+    `import { Directive, Pipe, Component, input } from '@lipi-js/core';`,
     `@Directive({ selector: '[appTip]', exportAs: 'tip' })`,
     `export class Tip { appTip = input.required<string>(); level = input.required<number>(); }`,
     `@Pipe({ name: 'twice' })`,
@@ -351,7 +351,7 @@ describe('directives, pipes and projection', () => {
 
   const host = (template: string, imports: string): string =>
     [
-      `import { Component } from '@lipijs/core';`,
+      `import { Component } from '@lipi-js/core';`,
       `import { ${imports} } from './lib.js';`,
       `@Component({ selector: 'x-main', template: ${JSON.stringify(template)}, imports: [${imports}] })`,
       `export class Main { n = 2; }`,
@@ -359,7 +359,7 @@ describe('directives, pipes and projection', () => {
 
   it('expands declaration groups (local, other files, nested, packages) into indexed references', () => {
     const lib = [
-      `import { Directive, Pipe } from '@lipijs/core';`,
+      `import { Directive, Pipe } from '@lipi-js/core';`,
       `@Directive({ selector: '[appA]' }) export class A {}`,
       `@Directive({ selector: '[appB]' }) export class B {}`,
       `@Pipe({ name: 'p' }) export class P { transform(v: unknown) { return v; } }`,
@@ -378,7 +378,7 @@ describe('directives, pipes and projection', () => {
     const metadata = JSON.stringify(extractPackageMetadata([{ fileName: '/lib.ts', text: lib }]));
     const fromPackage = compileFile(
       [
-        `import { Component } from '@lipijs/core';`,
+        `import { Component } from '@lipi-js/core';`,
         `import { ALL } from 'some-lib';`,
         `@Component({ selector: 'x-main', template: '<i appB></i>', imports: [ALL] })`,
         `export class Main {}`,
@@ -411,7 +411,7 @@ describe('directives, pipes and projection', () => {
       {
         fileName: '/lib.ts',
         text: [
-          `import { Directive } from '@lipijs/core';`,
+          `import { Directive } from '@lipi-js/core';`,
           `@Directive({ selector: '[a]' }) export class A {}`,
           `export class NotADeclaration {}`,
           `export const GROUP = [A];`,
@@ -438,7 +438,7 @@ describe('directives, pipes and projection', () => {
 
   it('accepts custom elements selected by a directive by name, not by attribute', () => {
     const lib = [
-      `import { Directive } from '@lipijs/core';`,
+      `import { Directive } from '@lipi-js/core';`,
       `@Directive({ selector: 'x-outlet' })`,
       `export class Outlet {}`,
       `@Directive({ selector: '[appMark]' })`,
@@ -488,7 +488,7 @@ describe('directives, pipes and projection', () => {
       declarations: [{ kind: 'pipe', name: 'Shout', pipeName: 'shout', pure: true }],
     });
     const result = compileFile(
-      `import { Component } from '@lipijs/core';\nimport { Shout } from 'some-lib';\n@Component({ template: '{{ 1 | shout }}', imports: [Shout] })\nexport class A {}`,
+      `import { Component } from '@lipi-js/core';\nimport { Shout } from 'some-lib';\n@Component({ template: '{{ 1 | shout }}', imports: [Shout] })\nexport class A {}`,
       '/app/a.ts',
       {
         readFile: () => null,
@@ -514,7 +514,7 @@ describe('directives, pipes and projection', () => {
     ],
   ])('reports package metadata with %s as a diagnostic', (_label, metadata, message) => {
     const result = compileFile(
-      `import { Component } from '@lipijs/core';\nimport { Shout } from 'some-lib';\n@Component({ template: '', imports: [Shout] })\nexport class A {}`,
+      `import { Component } from '@lipi-js/core';\nimport { Shout } from 'some-lib';\n@Component({ template: '', imports: [Shout] })\nexport class A {}`,
       '/app/a.ts',
       { readFile: () => null, readPackageMetadata: () => metadata },
     );

@@ -1,5 +1,5 @@
-import { Component, computed, inject } from '@lipijs/core';
-import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@lipijs/router';
+import { Component, computed, inject } from '@lipi-js/core';
+import { ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet } from '@lipi-js/router';
 import type { User } from '../users.service.js';
 
 @Component({

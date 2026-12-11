@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/devtools",
+  "name": "@lipi-js/devtools",
   "version": "0.1.0",
   "description": "In-page inspector for development: component tree, signal values and router state.",
   "license": "MIT",
@@ -7,7 +7,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@lipijs/source": "./src/index.ts",
+      "@lipi-js/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
@@ -20,10 +20,10 @@
     "node": ">=22.18.0"
   },
   "dependencies": {
-    "@lipijs/core": "workspace:*",
-    "@lipijs/di": "workspace:*",
-    "@lipijs/router": "workspace:*",
-    "@lipijs/runtime": "workspace:*"
+    "@lipi-js/core": "workspace:*",
+    "@lipi-js/di": "workspace:*",
+    "@lipi-js/router": "workspace:*",
+    "@lipi-js/runtime": "workspace:*"
   },
   "lipi": {
     "stability": "experimental"

@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/ssr",
+  "name": "@lipi-js/ssr",
   "version": "0.1.0",
   "description": "Serving server-rendered LIPI apps: a Vite dev plugin and a Node request handler.",
   "license": "MIT",
@@ -7,7 +7,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@lipijs/source": "./src/index.ts",
+      "@lipi-js/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },

@@ -20,7 +20,7 @@ import {
   type Span,
   type TemplateNode,
   type TextAttribute,
-} from '@lipijs/compiler-ast';
+} from '@lipi-js/compiler-ast';
 import {
   matchesSelector,
   parseSelector,
@@ -417,7 +417,7 @@ export function analyzeTemplate(
             : `'${b.name}' is not an input of ${(match as ScopeComponent).meta.name}${dirs.length ? ' or its directives' : ''}.`,
           b.nameSpan,
           isTemplate
-            ? `Import the directive that provides '${b.name}' (e.g. NgIf/NgFor from @lipijs/common).`
+            ? `Import the directive that provides '${b.name}' (e.g. NgIf/NgFor from @lipi-js/common).`
             : inputHint((match as ScopeComponent).meta),
         );
       }
@@ -430,7 +430,7 @@ export function analyzeTemplate(
           `Two-way binding '[(${t.name})]' on <${el.name}> needs a directive that provides an input '${t.name}' and an output '${t.name}Change', and none matches this element.`,
           t.nameSpan,
           t.name === 'ngModel'
-            ? `Add FormsModule (or NgModel) from @lipijs/forms to the 'imports' of ${options.componentName}.`
+            ? `Add FormsModule (or NgModel) from @lipi-js/forms to the 'imports' of ${options.componentName}.`
             : `Import such a directive, or use [${t.name}]="…" with an (input) or (change) event.`,
         );
       } else if (!hasInput(consumers, t.name) || !hasOutput(consumers, `${t.name}Change`)) {

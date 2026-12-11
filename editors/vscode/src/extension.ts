@@ -1,6 +1,6 @@
 /**
  * VS Code extension: starts the project's `lipi-language-server` (from its
- * installed @lipijs/language-service, so it matches the project's compiler)
+ * installed @lipi-js/language-service, so it matches the project's compiler)
  * for HTML templates and TypeScript files.
  */
 import { commands, window, workspace, type ExtensionContext } from 'vscode';
@@ -16,13 +16,13 @@ let client: LanguageClient | undefined;
 
 async function start(): Promise<void> {
   const [manifest] = await workspace.findFiles(
-    '**/node_modules/@lipijs/language-service/package.json',
+    '**/node_modules/@lipi-js/language-service/package.json',
     null,
     1,
   );
   if (manifest === undefined) {
     void window.showWarningMessage(
-      'LIPI: @lipijs/language-service is not installed in this workspace (npm install --save-dev @lipijs/language-service).',
+      'LIPI: @lipi-js/language-service is not installed in this workspace (npm install --save-dev @lipi-js/language-service).',
     );
     return;
   }

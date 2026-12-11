@@ -13,7 +13,7 @@ import type {
   TemplateNode,
   Text,
   TextAttribute,
-} from '@lipijs/compiler-ast';
+} from '@lipi-js/compiler-ast';
 
 /** Elements whose text content is kept exactly as written. */
 const PRESERVE_WHITESPACE = new Set(['pre', 'textarea', 'style', 'script']);

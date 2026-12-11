@@ -66,7 +66,7 @@ beforeAll(async () => {
   );
   expect(created, log).toBe(0);
 
-  // Every @lipijs/* package, direct or transitive, comes from its tarball.
+  // Every @lipi-js/* package, direct or transitive, comes from its tarball.
   const fromTarball = Object.fromEntries(tarballs.map((t) => [t.name, `file:${t.tarball}`]));
   const manifestFile = join(app, 'package.json');
   const manifest = JSON.parse(readFileSync(manifestFile, 'utf8')) as Record<
@@ -129,7 +129,7 @@ describe('the release tarballs', () => {
       expect(installed.startsWith(REPO_ROOT), name).toBe(false);
       expect(existsSync(join(installed, 'src')), name).toBe(false);
     }
-    const lipi = join(app, 'node_modules/@lipijs/cli/dist/bin.js');
+    const lipi = join(app, 'node_modules/@lipi-js/cli/dist/bin.js');
     expect(await exec(process.execPath, [lipi, 'build'], app), log).toBe(0);
     expect(log).toContain('Budgets: 1 of 1 within limits.');
     expect(await exec(process.execPath, [lipi, 'test'], app), log).toBe(0);

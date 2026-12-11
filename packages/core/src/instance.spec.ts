@@ -20,7 +20,7 @@ import {
   type SimpleChanges,
 } from './index.js';
 import { createComponentInstance } from './internal.js';
-import { createOwner, disposeOwner } from '@lipijs/reactivity/internal';
+import { createOwner, disposeOwner } from '@lipi-js/reactivity/internal';
 
 describe('createComponentInstance', () => {
   it('creates an instance of the component class', () => {

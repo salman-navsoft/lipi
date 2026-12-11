@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { ElementRef, Injector, TemplateRef, ViewContainerRef, effect } from '@lipijs/core';
-import { createOwner, disposeOwner, runWithOwner } from '@lipijs/reactivity/internal';
+import { ElementRef, Injector, TemplateRef, ViewContainerRef, effect } from '@lipi-js/core';
+import { createOwner, disposeOwner, runWithOwner } from '@lipi-js/reactivity/internal';
 import { bindText, elementInjector, reactiveContext, template, templateRef } from './index.js';
 
 const itemTpl = template('<li> </li>');

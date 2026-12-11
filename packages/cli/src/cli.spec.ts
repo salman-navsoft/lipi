@@ -119,11 +119,11 @@ describe('lipi new', () => {
       devDependencies: Record<string, string>;
     };
     expect(pkg.dependencies).toEqual({
-      '@lipijs/core': VERSION,
-      '@lipijs/runtime': VERSION,
-      '@lipijs/platform-browser': VERSION,
+      '@lipi-js/core': VERSION,
+      '@lipi-js/runtime': VERSION,
+      '@lipi-js/platform-browser': VERSION,
     });
-    expect(pkg.devDependencies['@lipijs/cli']).toBe(VERSION);
+    expect(pkg.devDependencies['@lipi-js/cli']).toBe(VERSION);
     expect(readFileSync(join(dir, 'my-app/index.html'), 'utf8')).toContain('<app-root>');
     expect(r.out).toContain('cd my-app');
   });
@@ -146,7 +146,7 @@ describe('lipi new', () => {
     expect(files).toContain('src/app/app.routes.ts');
     expect(files).toContain('src/app/about/about.page.ts');
     const pkg = readFileSync(join(dir, 'shop/package.json'), 'utf8');
-    expect(pkg).toContain('"@lipijs/router": "file:/repo/packages/router"');
+    expect(pkg).toContain('"@lipi-js/router": "file:/repo/packages/router"');
     expect(readFileSync(join(dir, 'shop/src/app/app.component.ts'), 'utf8')).toContain(
       "selector: 'shop-root'",
     );
@@ -182,7 +182,7 @@ describe('lipi generate', () => {
   beforeEach(() => {
     writeFileSync(
       join(dir, 'package.json'),
-      JSON.stringify({ name: 'p', dependencies: { '@lipijs/core': '0' } }),
+      JSON.stringify({ name: 'p', dependencies: { '@lipi-js/core': '0' } }),
     );
     writeFileSync(join(dir, 'lipi.config.json'), JSON.stringify({ prefix: 'acme' }));
   });
@@ -245,7 +245,7 @@ describe('lipi generate', () => {
 
   it('notes missing packages, supports --flat and inline templates, and never overwrites silently', async () => {
     const guard = await lipi(['g', 'guard', 'admin']);
-    expect(guard.err).toContain('uses @lipijs/router, which is not in package.json yet');
+    expect(guard.err).toContain('uses @lipi-js/router, which is not in package.json yet');
     await lipi(['g', 'c', 'badge', '--flat', '-t']);
     expect(tree(dir).filter((f) => f.includes('badge'))).toEqual([
       'src/app/badge.component.spec.ts',
@@ -314,8 +314,8 @@ describe('lipi update', () => {
     writeFileSync(
       join(dir, 'package.json'),
       JSON.stringify({
-        dependencies: { '@lipijs/core': '0.0.0', other: '1' },
-        devDependencies: { '@lipijs/cli': '0.0.0' },
+        dependencies: { '@lipi-js/core': '0.0.0', other: '1' },
+        devDependencies: { '@lipi-js/cli': '0.0.0' },
       }),
     );
   });
@@ -338,11 +338,11 @@ describe('lipi update', () => {
     });
     expect(r.code).toBe(0);
     expect(asked).toEqual([
-      'https://registry.npmjs.org/@lipijs%2fcore',
-      'https://registry.npmjs.org/@lipijs%2fcli',
+      'https://registry.npmjs.org/@lipi-js%2fcore',
+      'https://registry.npmjs.org/@lipi-js%2fcli',
     ]);
-    expect(r.out).toMatch(/@lipijs\/core\s+0\.0\.0\s+1\.2\.3/);
-    expect(r.out).toMatch(/@lipijs\/cli\s+0\.0\.0\s+not published/);
+    expect(r.out).toMatch(/@lipi-js\/core\s+0\.0\.0\s+1\.2\.3/);
+    expect(r.out).toMatch(/@lipi-js\/cli\s+0\.0\.0\s+not published/);
     expect(r.out).toContain('No migrations are registered yet');
   });
 
@@ -350,7 +350,7 @@ describe('lipi update', () => {
     const offline = await lipi(['update', '--offline'], {
       fetch: () => Promise.reject(new Error('should not be called')),
     });
-    expect(offline.out).toMatch(/@lipijs\/core\s+0\.0\.0\s+-/);
+    expect(offline.out).toMatch(/@lipi-js\/core\s+0\.0\.0\s+-/);
     const down = await lipi(['update'], { fetch: () => Promise.reject(new Error('ENOTFOUND')) });
     expect(down.out).toContain('registry unreachable');
   });

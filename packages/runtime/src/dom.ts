@@ -3,9 +3,9 @@
  * effect owned by the active view scope; it writes to the DOM only when the
  * bound value actually changed.
  */
-import { batch, effect, untracked } from '@lipijs/reactivity';
-import { addCleanup, getActiveOwner } from '@lipijs/reactivity/internal';
-import { trustedHtml } from '@lipijs/core/internal';
+import { batch, effect, untracked } from '@lipi-js/reactivity';
+import { addCleanup, getActiveOwner } from '@lipi-js/reactivity/internal';
+import { trustedHtml } from '@lipi-js/core/internal';
 import { claimTemplate, SERVER_HOOKS } from './hydration.js';
 
 const COMMENT_NODE = 8;

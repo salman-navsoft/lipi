@@ -1,9 +1,9 @@
 /** Public metadata types accepted by `@Component`. */
 
-import type { Provider, Type } from '@lipijs/di';
+import type { Provider, Type } from '@lipi-js/di';
 
-/** A class constructor (the same type as in @lipijs/di). */
-export type { Type } from '@lipijs/di';
+/** A class constructor (the same type as in @lipi-js/di). */
+export type { Type } from '@lipi-js/di';
 
 /** How component styles are scoped (ARCHITECTURE §3.6). */
 export const ViewEncapsulation = {

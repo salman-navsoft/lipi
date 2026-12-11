@@ -1,6 +1,6 @@
 /**
- * @lipijs/di — hierarchical dependency injection. Usually imported through
- * `@lipijs/core`.
+ * @lipi-js/di — hierarchical dependency injection. Usually imported through
+ * `@lipi-js/core`.
  */
 export {
   createEnvironmentInjector,
@@ -27,5 +27,5 @@ export {
   type ValueProvider,
 } from './injector.js';
 
-/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
+/** Version of this package. All @lipi-js/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

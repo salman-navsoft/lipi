@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
-import { createComponent, type ComponentRef } from '@lipijs/runtime';
+import { createComponent, type ComponentRef } from '@lipi-js/runtime';
 import {
   DirectivesComponent,
   BlockInjectorsComponent,
@@ -42,7 +42,7 @@ describe('attribute directives', () => {
   });
 });
 
-describe('structural directives from @lipijs/common', () => {
+describe('structural directives from @lipi-js/common', () => {
   it('NgIf with else template and as-alias', () => {
     const ref = mount(DirectivesComponent);
     const box = $(ref.hostElement, '#if');

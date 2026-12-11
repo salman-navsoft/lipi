@@ -17,7 +17,7 @@ dependency injection, directives, pipes, content projection, the router,
 forms, the HTTP client, the `lipi` CLI, server rendering and hydration, the
 HTML sanitizer with Trusted Types, testing utilities, animations, i18n and
 devtools. Templates are type-checked (`lipi check`), and a language server
-(`@lipijs/language-service`) brings template errors, hover, go-to-definition
+(`@lipi-js/language-service`) brings template errors, hover, go-to-definition
 and completion to editors with LSP support. Not available yet: a VS Code
 extension (see [ROADMAP.md](ROADMAP.md)).
 
@@ -28,7 +28,7 @@ with measured results for one machine in [PERFORMANCE.md](PERFORMANCE.md).
 ## Example
 
 ```ts
-import { Component, signal } from '@lipijs/core';
+import { Component, signal } from '@lipi-js/core';
 
 @Component({
   selector: 'app-home',
@@ -56,18 +56,18 @@ export class HomeComponent {
 To build an app of your own, follow [GETTING_STARTED.md](GETTING_STARTED.md).
 The [examples](examples/README.md) (counter, todo, router, forms, HTTP, SSR)
 run from this repository: `pnpm build`, then for example
-`pnpm --filter @lipijs/example-todo dev`.
+`pnpm --filter @lipi-js/example-todo dev`.
 
 ## Repository layout
 
-| Path          | Contents                                                                                                                       |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `packages/`   | The `@lipijs/*` packages (see the table in [ARCHITECTURE.md §8](ARCHITECTURE.md#8-package-responsibilities-and-communication)) |
-| `tools/`      | Repository scripts and build helpers                                                                                           |
-| `examples/`   | Example applications                                                                                                           |
-| `tests/`      | Cross-package unit, integration and e2e tests                                                                                  |
-| `benchmarks/` | Benchmark suites                                                                                                               |
-| `docs/`       | Documentation                                                                                                                  |
+| Path          | Contents                                                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/`   | The `@lipi-js/*` packages (see the table in [ARCHITECTURE.md §8](ARCHITECTURE.md#8-package-responsibilities-and-communication)) |
+| `tools/`      | Repository scripts and build helpers                                                                                            |
+| `examples/`   | Example applications                                                                                                            |
+| `tests/`      | Cross-package unit, integration and e2e tests                                                                                   |
+| `benchmarks/` | Benchmark suites                                                                                                                |
+| `docs/`       | Documentation                                                                                                                   |
 
 ## Development
 

@@ -1,5 +1,5 @@
 /**
- * @lipijs/forms — reactive and template-driven forms with signal-backed state.
+ * @lipi-js/forms — reactive and template-driven forms with signal-backed state.
  */
 import {
   CheckboxControlValueAccessor,
@@ -136,5 +136,5 @@ export const ReactiveFormsModule = [
   VALIDATOR_DIRECTIVES,
 ] as const;
 
-/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
+/** Version of this package. All @lipi-js/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

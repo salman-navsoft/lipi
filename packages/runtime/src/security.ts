@@ -1,15 +1,15 @@
 /**
  * Instructions for bindings into security-sensitive sinks (ADR-031). The
  * compiler wraps such bindings by context (see `securityContext` in
- * @lipijs/compiler-analysis).
+ * @lipi-js/compiler-analysis).
  */
-import { sanitizeHtml } from '@lipijs/core';
+import { sanitizeHtml } from '@lipi-js/core';
 import {
   bypassTrusted,
   sanitizeSrcset as checkSrcset,
   trustedHtml,
   unwrapSafeValue,
-} from '@lipijs/core/internal';
+} from '@lipi-js/core/internal';
 import { str } from './helpers.js';
 
 /**

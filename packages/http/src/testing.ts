@@ -1,5 +1,5 @@
 /**
- * @lipijs/http/testing — a backend that records requests so tests can answer
+ * @lipi-js/http/testing — a backend that records requests so tests can answer
  * them.
  *
  * ```ts
@@ -12,7 +12,7 @@
  * controller.verify();
  * ```
  */
-import type { Provider } from '@lipijs/core';
+import type { Provider } from '@lipi-js/core';
 import { HttpBackend } from './backend.js';
 import { HttpHeaders } from './headers.js';
 import { HttpErrorResponse, HttpResponse, type HttpRequest } from './request.js';

@@ -1,4 +1,4 @@
-import type { AbstractControl, AsyncValidatorFn, ValidationErrors } from '@lipijs/forms';
+import type { AbstractControl, AsyncValidatorFn, ValidationErrors } from '@lipi-js/forms';
 
 const TAKEN = new Set(['admin', 'root', 'lipi']);
 

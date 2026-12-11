@@ -15,14 +15,14 @@ import {
   untracked,
   type Signal,
   type Type,
-} from '@lipijs/core';
+} from '@lipi-js/core';
 import {
   claimHostAfter,
   createComponent,
   DEFAULT_HOST_TAG,
   type ComponentRef,
-} from '@lipijs/runtime';
-import { getComponentDef } from '@lipijs/core/internal';
+} from '@lipi-js/runtime';
+import { getComponentDef } from '@lipi-js/core/internal';
 import type { QueryParamsHandling } from './commands.js';
 import { hasComponent } from './config.js';
 import { Router, setRoutedComponent } from './router.js';

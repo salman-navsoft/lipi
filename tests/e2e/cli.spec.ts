@@ -130,7 +130,7 @@ describe('a project created by lipi new', () => {
     const file = join(app, 'src/app/broken.component.ts');
     writeFileSync(
       file,
-      `import { Component, signal } from '@lipijs/core';
+      `import { Component, signal } from '@lipi-js/core';
 
 @Component({ selector: 'app-broken', template: '<p>{{ count().toUpperCase() }}</p>' })
 export class BrokenComponent {
@@ -162,7 +162,7 @@ export class BrokenComponent {
       duplicates: unknown[];
     };
     expect(analysis.packages.map((p) => p.name)).toEqual(
-      expect.arrayContaining(['@lipijs/router', '@lipijs/core', '(app)']),
+      expect.arrayContaining(['@lipi-js/router', '@lipi-js/core', '(app)']),
     );
     expect(analysis.duplicates).toEqual([]);
   }, 120_000);

@@ -1,17 +1,17 @@
 import { defaultServerConditions } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { lipi } from '@lipijs/compiler';
+import { lipi } from '@lipi-js/compiler';
 import { standardDecorators } from './tools/build/vite-standard-decorators.ts';
 
 /** Apps and integration tests are compiled by LIPI; package unit tests exercise uncompiled decorators. */
 const compiled = (file: string): boolean => /\/(examples|tests)\//.test(file);
 
 /**
- * Tests run against package sources, not `dist`: the `@lipijs/source` export
- * condition maps `@lipijs/*` imports to `src/index.ts`, so no build is needed
+ * Tests run against package sources, not `dist`: the `@lipi-js/source` export
+ * condition maps `@lipi-js/*` imports to `src/index.ts`, so no build is needed
  * before testing. `pnpm check:exports` separately verifies the built output.
  */
-const conditions = ['@lipijs/source', ...defaultServerConditions];
+const conditions = ['@lipi-js/source', ...defaultServerConditions];
 
 export default defineConfig({
   plugins: [lipi({ include: compiled }), standardDecorators({ exclude: compiled })],

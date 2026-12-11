@@ -7,7 +7,7 @@ export interface AppTemplateOptions {
   readonly name: string;
   readonly prefix: string;
   readonly router: boolean;
-  /** Dependency specifier for @lipijs/* packages, by package dir name (default: `VERSION`). */
+  /** Dependency specifier for @lipi-js/* packages, by package dir name (default: `VERSION`). */
   readonly lipiSpecifier: (pkg: string) => string;
   /** The package manager the README's commands are written for (default npm). */
   readonly packageManager?: 'npm' | 'pnpm' | 'yarn';
@@ -63,7 +63,7 @@ export function defaultSpecifier(): string {
 
 /** Relative path → content. */
 export function appFiles(o: AppTemplateOptions): Record<string, string> {
-  const lipi = (pkg: string): [string, string] => [`@lipijs/${pkg}`, o.lipiSpecifier(pkg)];
+  const lipi = (pkg: string): [string, string] => [`@lipi-js/${pkg}`, o.lipiSpecifier(pkg)];
   const runtimePackages = ['core', 'runtime', 'platform-browser', ...(o.router ? ['router'] : [])];
   const files: Record<string, string> = {
     'package.json': json({
@@ -103,14 +103,14 @@ export function appFiles(o: AppTemplateOptions): Record<string, string> {
       },
       include: ['src', '*.config.ts'],
     }),
-    'vite.config.ts': `import { lipi } from '@lipijs/compiler';
+    'vite.config.ts': `import { lipi } from '@lipi-js/compiler';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
   plugins: [lipi()],
 });
 `,
-    'vitest.config.ts': `import { lipi } from '@lipijs/compiler';
+    'vitest.config.ts': `import { lipi } from '@lipi-js/compiler';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
@@ -130,7 +130,7 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
 );
 `,
-    'lipi.config.ts': `import { defineConfig } from '@lipijs/cli';
+    'lipi.config.ts': `import { defineConfig } from '@lipi-js/cli';
 
 export default defineConfig({
   prefix: '${o.prefix}',
@@ -159,21 +159,21 @@ export default defineConfig({
 }
 `,
     'src/main.ts': o.router
-      ? `import { bootstrapApplication } from '@lipijs/platform-browser';
-import { provideRouter } from '@lipijs/router';
+      ? `import { bootstrapApplication } from '@lipi-js/platform-browser';
+import { provideRouter } from '@lipi-js/router';
 import { AppComponent } from './app/app.component.js';
 import { routes } from './app/app.routes.js';
 
 bootstrapApplication(AppComponent, { providers: [provideRouter(routes)] });
 `
-      : `import { bootstrapApplication } from '@lipijs/platform-browser';
+      : `import { bootstrapApplication } from '@lipi-js/platform-browser';
 import { AppComponent } from './app/app.component.js';
 
 bootstrapApplication(AppComponent);
 `,
     'src/app/app.component.ts': o.router
-      ? `import { Component } from '@lipijs/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@lipijs/router';
+      ? `import { Component } from '@lipi-js/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@lipi-js/router';
 
 @Component({
   selector: '${o.prefix}-root',
@@ -185,7 +185,7 @@ export class AppComponent {
   readonly title = '${o.name}';
 }
 `
-      : `import { Component, signal } from '@lipijs/core';
+      : `import { Component, signal } from '@lipi-js/core';
 
 @Component({
   selector: '${o.prefix}-root',
@@ -218,8 +218,8 @@ export class AppComponent {
 ${o.router ? 'a.active {\n  font-weight: bold;\n}\n' : ''}`,
     'src/app/app.component.spec.ts': o.router
       ? `import { afterEach, expect, it, vi } from 'vitest';
-import { bootstrapApplication, type ApplicationRef } from '@lipijs/platform-browser';
-import { MemoryHistory, provideRouter } from '@lipijs/router';
+import { bootstrapApplication, type ApplicationRef } from '@lipi-js/platform-browser';
+import { MemoryHistory, provideRouter } from '@lipi-js/router';
 import { AppComponent } from './app.component.js';
 import { routes } from './app.routes.js';
 
@@ -236,7 +236,7 @@ it('renders the home page, then the lazy about page', async () => {
 });
 `
       : `import { afterEach, expect, it } from 'vitest';
-import { bootstrapApplication, type ApplicationRef } from '@lipijs/platform-browser';
+import { bootstrapApplication, type ApplicationRef } from '@lipi-js/platform-browser';
 import { AppComponent } from './app.component.js';
 
 let app: ApplicationRef<AppComponent> | undefined;
@@ -254,7 +254,7 @@ it('renders the title and counts clicks', () => {
     'README.md': readme(o.name, o.packageManager ?? 'npm'),
   };
   if (o.router) {
-    files['src/app/app.routes.ts'] = `import type { Routes } from '@lipijs/router';
+    files['src/app/app.routes.ts'] = `import type { Routes } from '@lipi-js/router';
 import { HomePage } from './home/home.page.js';
 
 export const routes: Routes = [
@@ -264,12 +264,12 @@ export const routes: Routes = [
   { path: '**', redirectTo: '' },
 ];
 `;
-    files['src/app/home/home.page.ts'] = `import { Component } from '@lipijs/core';
+    files['src/app/home/home.page.ts'] = `import { Component } from '@lipi-js/core';
 
 @Component({ selector: '${o.prefix}-home', template: '<h2>Home</h2><p>Welcome.</p>' })
 export class HomePage {}
 `;
-    files['src/app/about/about.page.ts'] = `import { Component } from '@lipijs/core';
+    files['src/app/about/about.page.ts'] = `import { Component } from '@lipi-js/core';
 
 @Component({ selector: '${o.prefix}-about', template: '<h2>About</h2><p>Built with LIPI.</p>' })
 export default class AboutPage {}

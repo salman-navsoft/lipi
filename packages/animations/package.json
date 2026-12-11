@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/animations",
+  "name": "@lipi-js/animations",
   "version": "0.1.0",
   "description": "Enter and leave animations for elements, with CSS classes or Web Animations.",
   "license": "MIT",
@@ -7,7 +7,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@lipijs/source": "./src/index.ts",
+      "@lipi-js/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
@@ -21,8 +21,8 @@
     "node": ">=22.18.0"
   },
   "dependencies": {
-    "@lipijs/runtime": "workspace:*",
-    "@lipijs/core": "workspace:*"
+    "@lipi-js/runtime": "workspace:*",
+    "@lipi-js/core": "workspace:*"
   },
   "lipi": {
     "metadata": "./lipi-metadata.json",

@@ -1,4 +1,4 @@
-import { Component, inject, RESPONSE_INIT } from '@lipijs/core';
+import { Component, inject, RESPONSE_INIT } from '@lipi-js/core';
 
 @Component({
   selector: 'app-not-found',

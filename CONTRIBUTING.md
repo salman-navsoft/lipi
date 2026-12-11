@@ -51,11 +51,11 @@ pnpm verify
   Tests that need a real browser (layout, real input events) are named
   `*.browser.spec.ts` and run with `pnpm test:browser`, using the installed
   Google Chrome (`channel: 'chrome'`).
-- A new `@lipijs/*` dependency must be added in three places: `package.json`
+- A new `@lipi-js/*` dependency must be added in three places: `package.json`
   `dependencies`, `tsconfig.json` `references`, and it must be allowed by the
   layer table in `tools/scripts/layers.ts`. `pnpm lint` checks that all three
   agree.
-- Tests resolve `@lipijs/*` imports to `src/` through the `@lipijs/source` export
+- Tests resolve `@lipi-js/*` imports to `src/` through the `@lipi-js/source` export
   condition. `pnpm test` runs an incremental `tsc --build` first, because the
   Vitest config loads the compiler plugin from its build output.
 - Files under `examples/` and `tests/` are compiled by the real `lipi()`
@@ -70,7 +70,7 @@ pnpm verify
 
 ## Trying the CLI
 
-The `@lipijs/*` packages aren't published yet. To create a project that
+The `@lipi-js/*` packages aren't published yet. To create a project that
 links this checkout's packages:
 
 ```bash

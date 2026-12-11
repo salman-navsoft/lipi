@@ -1,5 +1,5 @@
-import { Component, computed, Injectable, input, signal } from '@lipijs/core';
-import { RouterOutlet } from '@lipijs/router';
+import { Component, computed, Injectable, input, signal } from '@lipi-js/core';
+import { RouterOutlet } from '@lipi-js/router';
 
 @Injectable()
 export class CartStore {}

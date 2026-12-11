@@ -65,36 +65,36 @@ describe('versions', () => {
 
 describe('published manifests', () => {
   const manifest: PackageManifest = {
-    name: '@lipijs/example',
+    name: '@lipi-js/example',
     version: '0.0.0',
     license: 'MIT',
     exports: {
       '.': {
-        '@lipijs/source': './src/index.ts',
+        '@lipi-js/source': './src/index.ts',
         types: './dist/index.d.ts',
         default: './dist/index.js',
       },
       './package.json': './package.json',
     },
-    dependencies: { '@lipijs/core': 'workspace:*', other: '^1.0.0' },
-    devDependencies: { '@lipijs/testing': 'workspace:*' },
+    dependencies: { '@lipi-js/core': 'workspace:*', other: '^1.0.0' },
+    devDependencies: { '@lipi-js/testing': 'workspace:*' },
     scripts: { build: 'tsc' },
   };
 
-  it('drop the source condition and dev-only fields, and pin @lipijs/* versions', () => {
+  it('drop the source condition and dev-only fields, and pin @lipi-js/* versions', () => {
     const published = publishManifest(manifest, '1.2.3');
     expect(published).toEqual({
-      name: '@lipijs/example',
+      name: '@lipi-js/example',
       version: '1.2.3',
       license: 'MIT',
       exports: {
         '.': { types: './dist/index.d.ts', default: './dist/index.js' },
         './package.json': './package.json',
       },
-      dependencies: { '@lipijs/core': '1.2.3', other: '^1.0.0' },
+      dependencies: { '@lipi-js/core': '1.2.3', other: '^1.0.0' },
       publishConfig: { access: 'public', tag: 'latest' },
     });
-    expect(JSON.stringify(published)).not.toMatch(/workspace:|@lipijs\/source/);
+    expect(JSON.stringify(published)).not.toMatch(/workspace:|@lipi-js\/source/);
   });
 });
 
@@ -121,15 +121,15 @@ describe('the workspace', () => {
       manifest: { ...p.manifest, lipi: { stability: 'stable' } },
     }));
     expect(releaseProblems(marked).errors).toContain(
-      '@lipijs/core: is marked stable, but nothing is stable before 1.0.0.',
+      '@lipi-js/core: is marked stable, but nothing is stable before 1.0.0.',
     );
     const internal = packages.filter((p) => p.manifest.lipi?.stability === 'internal');
     expect(internal.map((p) => p.manifest.name).sort()).toEqual([
-      '@lipijs/compiler-analysis',
-      '@lipijs/compiler-ast',
-      '@lipijs/compiler-codegen',
-      '@lipijs/compiler-optimizer',
-      '@lipijs/compiler-parser',
+      '@lipi-js/compiler-analysis',
+      '@lipi-js/compiler-ast',
+      '@lipi-js/compiler-codegen',
+      '@lipi-js/compiler-optimizer',
+      '@lipi-js/compiler-parser',
     ]);
   });
 
@@ -150,8 +150,8 @@ describe('staging', () => {
   });
 
   it('copies the built files, README and LICENSE, without source maps', () => {
-    const router = releasePackages().find((p) => p.manifest.name === '@lipijs/router');
-    if (!router) throw new Error('@lipijs/router not found');
+    const router = releasePackages().find((p) => p.manifest.name === '@lipi-js/router');
+    if (!router) throw new Error('@lipi-js/router not found');
     stagePackage(router, '1.0.0', dir);
     expect(readdirSync(dir).sort()).toEqual([
       'LICENSE',
@@ -168,6 +168,6 @@ describe('staging', () => {
     expect(existsSync(join(dir, 'src'))).toBe(false);
     const manifest = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')) as PackageManifest;
     expect(manifest.version).toBe('1.0.0');
-    expect(manifest.dependencies?.['@lipijs/core']).toBe('1.0.0');
+    expect(manifest.dependencies?.['@lipi-js/core']).toBe('1.0.0');
   });
 });

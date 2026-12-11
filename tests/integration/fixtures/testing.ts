@@ -1,6 +1,6 @@
-import { Component, computed, inject, Injectable, input, signal } from '@lipijs/core';
-import { httpResource } from '@lipijs/http';
-import { ActivatedRoute, RouterOutlet, type Routes } from '@lipijs/router';
+import { Component, computed, inject, Injectable, input, signal } from '@lipi-js/core';
+import { httpResource } from '@lipi-js/http';
+import { ActivatedRoute, RouterOutlet, type Routes } from '@lipi-js/router';
 
 @Injectable({ providedIn: 'root' })
 export class Greeter {

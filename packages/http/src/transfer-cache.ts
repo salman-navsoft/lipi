@@ -12,7 +12,7 @@ import {
   runInInjectionContext,
   TransferState,
   type Injector,
-} from '@lipijs/core';
+} from '@lipi-js/core';
 import { HttpHeaders } from './headers.js';
 import { HttpResponse, type HttpRequest } from './request.js';
 

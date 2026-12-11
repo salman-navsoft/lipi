@@ -1,15 +1,15 @@
-# @lipijs/devtools
+# @lipi-js/devtools
 
 Inspect a running LIPI application during development: the component tree,
 signal values, inputs, outputs, providers and the current route. It works
 from code or from the console, and has an in-page panel.
 
-Dependencies: `@lipijs/core`, `@lipijs/di`, `@lipijs/router`, `@lipijs/runtime`.
+Dependencies: `@lipi-js/core`, `@lipi-js/di`, `@lipi-js/router`, `@lipi-js/runtime`.
 
 ```ts
 // main.ts — before bootstrapApplication
 if (import.meta.env.DEV) {
-  const { enableDevtools } = await import('@lipijs/devtools');
+  const { enableDevtools } = await import('@lipi-js/devtools');
   enableDevtools();
 }
 ```

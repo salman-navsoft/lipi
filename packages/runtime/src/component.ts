@@ -9,10 +9,10 @@ import {
   type ComponentDef,
   type ComponentHandle,
   type RenderContext,
-} from '@lipijs/core/internal';
-import { ElementRef, type Injector, type Type } from '@lipijs/core';
-import { batch, effect, untracked } from '@lipijs/reactivity';
-import { addCleanup, getActiveOwner, type Owner } from '@lipijs/reactivity/internal';
+} from '@lipi-js/core/internal';
+import { ElementRef, type Injector, type Type } from '@lipi-js/core';
+import { batch, effect, untracked } from '@lipi-js/reactivity';
+import { addCleanup, getActiveOwner, type Owner } from '@lipi-js/reactivity/internal';
 import { devtoolsHook } from './devtools-hook.js';
 import { hasServerStyle, isServerRendering, markHost } from './hydration.js';
 import { renderProjection } from './structure.js';
@@ -114,7 +114,7 @@ export function createComponent<T extends object>(
   const renderFn = def.render;
   if (renderFn === null) {
     throw new Error(
-      `LIPI-R102: '${def.name}' has no compiled template, so it can't be rendered. Templates are compiled at build time: check that the lipi() plugin from @lipijs/compiler is in your Vite config and that this file is processed by it. Without the compiler, pass a render function: defineComponent(type, metadata, { render }).`,
+      `LIPI-R102: '${def.name}' has no compiled template, so it can't be rendered. Templates are compiled at build time: check that the lipi() plugin from @lipi-js/compiler is in your Vite config and that this file is processed by it. Without the compiler, pass a render function: defineComponent(type, metadata, { render }).`,
     );
   }
   const ownsHost = options.host === undefined || options.removeHost === true;

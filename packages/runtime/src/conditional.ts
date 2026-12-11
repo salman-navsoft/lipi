@@ -4,8 +4,8 @@
  * destroyed when another branch takes over. Re-evaluating to the same branch
  * keeps its view (and its DOM) untouched.
  */
-import { effect, signal, untracked, type Signal } from '@lipijs/reactivity';
-import { getActiveOwner } from '@lipijs/reactivity/internal';
+import { effect, signal, untracked, type Signal } from '@lipi-js/reactivity';
+import { getActiveOwner } from '@lipi-js/reactivity/internal';
 import { anchorParent, destroyView, insertView, renderView, type View } from './view.js';
 
 type BranchRender = (value: Signal<unknown>) => unknown;

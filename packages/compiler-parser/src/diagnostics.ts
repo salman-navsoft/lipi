@@ -1,4 +1,4 @@
-import type { Diagnostic, Span } from '@lipijs/compiler-ast';
+import type { Diagnostic, Span } from '@lipi-js/compiler-ast';
 
 /** Parser diagnostic codes (documented in docs/template-grammar.md). */
 export const Code = {

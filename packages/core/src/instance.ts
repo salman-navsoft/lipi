@@ -7,9 +7,9 @@ import {
   Injector,
   runInInjectionContext,
   type Provider,
-} from '@lipijs/di';
+} from '@lipi-js/di';
 import { requireDirectiveDef } from './directive.js';
-import { batch, signal, untracked, type Signal } from '@lipijs/reactivity';
+import { batch, signal, untracked, type Signal } from '@lipi-js/reactivity';
 import {
   addDisposeHook,
   createOwner,
@@ -17,7 +17,7 @@ import {
   getActiveOwner,
   runWithOwner,
   type Owner,
-} from '@lipijs/reactivity/internal';
+} from '@lipi-js/reactivity/internal';
 import { requireComponentDef } from './definition.js';
 import {
   destroyOutput,

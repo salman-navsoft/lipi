@@ -3,7 +3,7 @@
  * message fragment and the exact source span (as the text it covers).
  */
 import { describe, expect, it } from 'vitest';
-import type { Element, IfBlock } from '@lipijs/compiler-ast';
+import type { Element, IfBlock } from '@lipi-js/compiler-ast';
 import { parseTemplate } from './index.js';
 
 interface Fixture {

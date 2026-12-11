@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/router",
+  "name": "@lipi-js/router",
   "version": "0.1.0",
   "description": "Client-side router: routes, outlet, links, guards, resolvers, lazy loading.",
   "license": "MIT",
@@ -7,7 +7,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@lipijs/source": "./src/index.ts",
+      "@lipi-js/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
@@ -21,8 +21,8 @@
     "node": ">=22.18.0"
   },
   "dependencies": {
-    "@lipijs/core": "workspace:*",
-    "@lipijs/runtime": "workspace:*"
+    "@lipi-js/core": "workspace:*",
+    "@lipi-js/runtime": "workspace:*"
   },
   "lipi": {
     "metadata": "./lipi-metadata.json",

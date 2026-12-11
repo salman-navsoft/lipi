@@ -1,7 +1,7 @@
 /**
  * State transferred from the server-rendered page to the browser.
  */
-import { Injectable, inject } from '@lipijs/di';
+import { Injectable, inject } from '@lipi-js/di';
 import { PLATFORM } from './platform.js';
 
 /** A typed key for {@link TransferState}. */

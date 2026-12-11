@@ -1,9 +1,9 @@
 /**
- * @lipijs/testing — test utilities: render a component with providers, inject
+ * @lipi-js/testing — test utilities: render a component with providers, inject
  * services, wait for stability, clean up.
  *
  * ```ts
- * import { render, TestBed } from '@lipijs/testing';
+ * import { render, TestBed } from '@lipi-js/testing';
  *
  * it('counts', async () => {
  *   const fixture = render(CounterComponent, { inputs: { start: 2 } });
@@ -23,10 +23,10 @@ import {
   type Provider,
   type ProviderToken,
   type Type,
-} from '@lipijs/core';
-import { createOwner, disposeOwner, type Owner } from '@lipijs/reactivity/internal';
-import { MemoryHistory, provideRouter, Router, type Routes } from '@lipijs/router';
-import { createComponent, type ComponentRef } from '@lipijs/runtime';
+} from '@lipi-js/core';
+import { createOwner, disposeOwner, type Owner } from '@lipi-js/reactivity/internal';
+import { MemoryHistory, provideRouter, Router, type Routes } from '@lipi-js/router';
+import { createComponent, type ComponentRef } from '@lipi-js/runtime';
 
 /** Options for `render()`. */
 export interface RenderOptions {
@@ -185,5 +185,5 @@ export function cleanup(): void {
 const globalAfterEach = (globalThis as { afterEach?: (fn: () => void) => void }).afterEach;
 if (typeof globalAfterEach === 'function') globalAfterEach(cleanup);
 
-/** Version of this package. All @lipijs/* packages are versioned in lockstep. */
+/** Version of this package. All @lipi-js/* packages are versioned in lockstep. */
 export const VERSION = '0.1.0';

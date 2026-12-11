@@ -1,6 +1,6 @@
 # LIPI template grammar
 
-This is the reference for the template syntax accepted by `@lipijs/compiler`
+This is the reference for the template syntax accepted by `@lipi-js/compiler`
 (sections 1–8) and for what compiled templates do (section 9). Parsing
 produces an AST and diagnostics. What bindings _mean_ (which properties
 exist, which component an element is, whether names resolve) is decided
@@ -188,7 +188,7 @@ and column. `formatDiagnostic` prints a code frame.
 Numeric references (`&#…;`, `&#x…;`) work for every valid code point. Named
 references are limited to a built-in set: markup escapes, typography,
 common symbols, currency and arrows. See `NAMED_ENTITIES` in
-`@lipijs/compiler-parser`. Unknown names are reported as LIPI-1003. Use the
+`@lipi-js/compiler-parser`. Unknown names are reported as LIPI-1003. Use the
 numeric form instead.
 
 ## 7. Diagnostics
@@ -271,7 +271,7 @@ matches `<li app-todo-item>`.
 
 `imports` may also name **declaration groups**: exported `const` arrays of
 components, directives, pipes or other groups, such as `FormsModule` and
-`ReactiveFormsModule` from `@lipijs/forms`
+`ReactiveFormsModule` from `@lipi-js/forms`
 (`export const FormsModule = [NgForm, NgModel, …] as const`). A
 declaration reached through several groups is in scope once.
 
@@ -468,8 +468,8 @@ kept (with their state) and come back when it is shown again.
 
 Packages expose their components, directives and pipes to the compiler with
 `"lipi": { "metadata": "./lipi-metadata.json" }` in `package.json`.
-`extractPackageMetadata()` from `@lipijs/compiler` generates that file from
-the sources. `@lipijs/common` ships one.
+`extractPackageMetadata()` from `@lipi-js/compiler` generates that file from
+the sources. `@lipi-js/common` ships one.
 
 ### 9.14 Current limitations
 

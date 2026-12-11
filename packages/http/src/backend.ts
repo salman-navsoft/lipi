@@ -1,8 +1,8 @@
 /**
  * Backends send requests. FetchBackend uses `fetch`; the testing backend
- * (`@lipijs/http/testing`) records them instead.
+ * (`@lipi-js/http/testing`) records them instead.
  */
-import { inject, InjectionToken, PLATFORM, REQUEST_URL } from '@lipijs/core';
+import { inject, InjectionToken, PLATFORM, REQUEST_URL } from '@lipi-js/core';
 import { HttpHeaders } from './headers.js';
 import { HttpErrorResponse, HttpResponse, type HttpRequest } from './request.js';
 

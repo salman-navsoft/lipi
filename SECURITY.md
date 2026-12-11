@@ -50,12 +50,12 @@ and ADR-031 in [TECHNICAL_DECISIONS.md](TECHNICAL_DECISIONS.md).
   The `lipi` policy accepts whatever HTML the framework's instruction set is
   given: it vouches for compiled templates because their markup is fixed at
   build time, not because it inspects them. `template()` from
-  `@lipijs/runtime` (the instruction compiled templates call) and anything in a
+  `@lipi-js/runtime` (the instruction compiled templates call) and anything in a
   package's `/internal` entry point are therefore trusted sinks. Application
   code must not call them with strings built from user input; with
   `trusted-types lipi`, such calls are not blocked.
 
-- **XSRF.** `@lipijs/http` sends the `XSRF-TOKEN` cookie as an `X-XSRF-TOKEN`
+- **XSRF.** `@lipi-js/http` sends the `XSRF-TOKEN` cookie as an `X-XSRF-TOKEN`
   header on mutating requests to the page's own origin only. The server must
   set the cookie and check the header.
 - **Server rendering.** `createRequestHandler()` takes the public origin from

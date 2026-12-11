@@ -1,7 +1,7 @@
-# @lipijs/compiler-optimizer
+# @lipi-js/compiler-optimizer
 
-> **Internal package.** Published only because `@lipijs/compiler` depends on it.
-> Use `@lipijs/compiler`; this package's API may change in any release.
+> **Internal package.** Published only because `@lipi-js/compiler` depends on it.
+> Use `@lipi-js/compiler`; this package's API may change in any release.
 
 Pure template-AST passes that run before code generation:
 

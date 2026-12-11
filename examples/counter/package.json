@@ -1,5 +1,5 @@
 {
-  "name": "@lipijs/example-counter",
+  "name": "@lipi-js/example-counter",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,13 +9,13 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@lipijs/core": "workspace:*",
-    "@lipijs/platform-browser": "workspace:*",
-    "@lipijs/runtime": "workspace:*"
+    "@lipi-js/core": "workspace:*",
+    "@lipi-js/platform-browser": "workspace:*",
+    "@lipi-js/runtime": "workspace:*"
   },
   "devDependencies": {
-    "@lipijs/compiler": "workspace:*",
-    "@lipijs/testing": "workspace:*",
+    "@lipi-js/compiler": "workspace:*",
+    "@lipi-js/testing": "workspace:*",
     "vite": "^8.4.0"
   }
 }

@@ -3,7 +3,7 @@ import { standardDecorators } from './tools/build/vite-standard-decorators.ts';
 
 /**
  * Benchmarks measure the *built* packages, loaded natively by Node:
- * - no `@lipijs/source` condition, so `@lipijs/*` resolves to `dist/`;
+ * - no `@lipi-js/source` condition, so `@lipi-js/*` resolves to `dist/`;
  * - `dist/` is externalized, so Vitest's module runner does not wrap exports
  *   in getters (which would distort micro-benchmark results).
  * `pnpm bench` builds first.
