@@ -1,6 +1,6 @@
 {
   "name": "@lipi/compiler",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Template compiler and Vite plugin: compiles components to DOM instructions at build time.",
   "license": "MIT",
   "type": "module",

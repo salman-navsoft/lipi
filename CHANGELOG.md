@@ -7,6 +7,8 @@ together (one version for all). The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-11
+
 Nothing has been published yet. This section describes the first release.
 Known limitations are listed in [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md)
 and in each package README.

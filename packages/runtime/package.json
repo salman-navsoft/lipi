@@ -1,6 +1,6 @@
 {
   "name": "@lipi/runtime",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The instructions compiled templates call: DOM creation, bindings, blocks and component creation. Used by compiled code, not written by hand.",
   "license": "MIT",
   "type": "module",

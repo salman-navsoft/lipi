@@ -377,7 +377,14 @@ function setVersion(version: string, dryRun: boolean): void {
     if (!dryRun) writeFileSync(file, text);
     console.log(`${dryRun ? 'Would update' : 'Updated'} ${relative(REPO_ROOT, file)}`);
   }
-  if (!dryRun) {
+  // API_REFERENCE.md lists each package's VERSION constant.
+  if (dryRun) {
+    console.log('Would regenerate API_REFERENCE.md');
+  } else {
+    execFileSync(process.execPath, [join(REPO_ROOT, 'tools/scripts/api-reference.ts')], {
+      cwd: REPO_ROOT,
+      stdio: 'inherit',
+    });
     console.log(
       `\nVersion ${version}. Next: pnpm verify, review the diff, then pnpm release:pack.`,
     );

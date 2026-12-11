@@ -1,6 +1,6 @@
 {
   "name": "@lipi/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Authoring API: components, directives, pipes, inputs and outputs, lifecycle, security, and the signals and DI it re-exports.",
   "license": "MIT",
   "type": "module",

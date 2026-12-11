@@ -1,6 +1,6 @@
 {
   "name": "@lipi/animations",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Enter and leave animations for elements, with CSS classes or Web Animations.",
   "license": "MIT",
   "type": "module",

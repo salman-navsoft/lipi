@@ -1,6 +1,6 @@
 {
   "name": "@lipi/ssr",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Serving server-rendered LIPI apps: a Vite dev plugin and a Node request handler.",
   "license": "MIT",
   "type": "module",

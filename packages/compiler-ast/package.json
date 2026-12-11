@@ -1,6 +1,6 @@
 {
   "name": "@lipi/compiler-ast",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Template, expression and IR node definitions (internal).",
   "license": "MIT",
   "type": "module",

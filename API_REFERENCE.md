@@ -49,7 +49,7 @@ Source: [packages/animations/src/index.ts](packages/animations/src/index.ts)
 | `cssDuration(el: Element) => number` | function | The longest CSS animation or transition on `el` (duration + delay, × iterations), in ms. |
 | `playAnimation(el: Element, spec: AnimationSpec, keepClasses: boolean) => Promise<void>` | function | Runs `spec` on `el`; with classes, removes them afterwards unless `keepClasses`. |
 | `provideNoopAnimations() => Provider[]` | function | Turns animations off, e.g. in tests. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 
 ## @lipi/cli
 
@@ -64,7 +64,7 @@ Source: [packages/cli/src/index.ts](packages/cli/src/index.ts)
 | `defineConfig(config: LipiConfig) => LipiConfig` | function | Typed helper for `lipi.config.ts`: `export default defineConfig({ ... })`. |
 | `LipiConfig` | interface | The project configuration read from `lipi.config.*` in the project root. |
 | `run(argv: readonly string[], io: CliIO, context?: Partial<Omit<CliContext, "io">>) => Promise<number>` | function | Runs the CLI with the given arguments (excluding `node` and the script path). |
-| `VERSION: "0.0.0"` | const | Version of the `lipi` CLI. |
+| `VERSION: "0.1.0"` | const | Version of the `lipi` CLI. |
 
 ## @lipi/common
 
@@ -95,7 +95,7 @@ Source: [packages/common/src/index.ts](packages/common/src/index.ts)
 | `SlicePipe` | class | `items \| slice:1:3` for arrays and strings (impure, like Array.prototype.slice on a live array). |
 | `TitleCasePipe` | class | Capitalizes the first letter of each word. |
 | `UpperCasePipe` | class | Converts a value's string form to upper case; `null`, `undefined` and `''` give `null`. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 
 ## @lipi/compiler
 
@@ -131,7 +131,7 @@ Source: [packages/compiler/src/index.ts](packages/compiler/src/index.ts)
 | `Span` | interface | Half-open range `[start, end)` of UTF-16 offsets into the template text. |
 | `TEMPLATE_TYPE_ERROR: "LIPI-2030"` | const | Error code of type errors found in templates. |
 | `TemplateNode` | type | A top-level or child node of a template tree (elements, text, blocks and `@let`). |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 | `walkExpression(expr: Expression, visit: (node: Expression) => unknown) => void` | function | Visits an expression and its sub-expressions depth-first, parents before children. |
 | `walkTemplate(nodes: readonly TemplateNode[] \| readonly AnyTemplateNode[], visit: (node: AnyTemplateNode) => unknown) => void` | function | Visits template nodes and their child nodes depth-first, parents before children. |
 
@@ -223,7 +223,7 @@ Source: [packages/core/src/index.ts](packages/core/src/index.ts)
 | `untracked<T>(fn: () => T) => T` | function | Runs `fn` without tracking: signals read inside do not become dependencies of the surrounding computed or effect. |
 | `ValueEqualityFn<T>` | type | Equality function deciding whether a new value counts as a change. |
 | `ValueProvider<T>` | interface | Provides `token` as the given `useValue`. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 | `ViewContainerRef` | class | A location where views can be inserted: next to an `<ng-template>`. |
 | `ViewEncapsulation: { readonly Emulated: "emulated"; readonly None: "none"; readonly ShadowDom: "shadow-dom"; }` | const | How component styles are scoped (ARCHITECTURE §3.6). |
 | `WritableSignal<T>` | interface | A signal whose value can be changed. |
@@ -241,7 +241,7 @@ Source: [packages/devtools/src/index.ts](packages/devtools/src/index.ts)
 | `enableDevtools(options?: DevtoolsOptions) => Devtools` | function | Starts collecting components (call it before bootstrapping) and adds the panel. |
 | `preview(value: unknown, depth?: number) => string` | function | A short, safe text preview of any value. |
 | `signalFields(instance: object) => [string, Signal<unknown>][]` | function | Signal fields of an instance (inputs, models, signals, computeds): name → signal. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 
 ## @lipi/di
 
@@ -271,7 +271,7 @@ Source: [packages/di/src/index.ts](packages/di/src/index.ts)
 | `tokenName(token: unknown) => string` | function | A readable name for a token, as used in error messages. |
 | `Type<T>` | type | A class constructor usable as a token. |
 | `ValueProvider<T>` | interface | Provides `token` as the given `useValue`. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 
 ## @lipi/forms
 
@@ -333,7 +333,7 @@ Source: [packages/forms/src/index.ts](packages/forms/src/index.ts)
 | `Validators: { readonly required: (control: AbstractControl) => ValidationErrors \| null; readonly requiredTrue: (control: AbstractControl) => ValidationErrors \| null; readonly email: (control: AbstractControl) => ValidationErrors \| null; ... 6 more ...; readonly nullValidator: () => ValidationErrors \| null; }` | const | Built-in validator functions; empty values pass all except `required` and `requiredTrue`. |
 | `VALUE_ACCESSORS: readonly [typeof DefaultValueAccessor, typeof NumberValueAccessor, typeof RangeValueAccessor, typeof CheckboxControlValueAccessor, typeof RadioControlValueAccessor, typeof SelectControlValueAccessor, typeof SelectMultipleControlValueAccessor, typeof NgSelectOption]` | const | Value accessors, shared by both form styles. |
 | `ValueOf<C>` | type | The value type of a control. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 
 ## @lipi/http
 
@@ -369,7 +369,7 @@ Source: [packages/http/src/index.ts](packages/http/src/index.ts)
 | `HttpResponseType` | type | How a response body is read: parsed JSON (the default), text, a `Blob` or an `ArrayBuffer`. |
 | `HttpTransferCacheOptions` | interface | Options for `withHttpTransferCache()`. |
 | `provideHttpClient(...features: HttpFeature[]) => Provider[]` | function | Providers for HttpClient (fetch backend, XSRF protection on by default): |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 | `withHttpTransferCache(options?: HttpTransferCacheOptions) => HttpFeature` | function | With server rendering: the server puts GET/HEAD responses (JSON and text) into the page, and the browser reuses them while hydrating instead of requesting them again. |
 | `withInterceptors(interceptors: readonly HttpInterceptorFn[]) => HttpFeature` | function | Adds interceptors, run in the given order (the first sees the request first). |
 | `withNoXsrfProtection() => HttpFeature` | function | Turns off XSRF header handling. |
@@ -393,7 +393,7 @@ Source: [packages/hydration/src/index.ts](packages/hydration/src/index.ts)
 | Export | Kind | Summary |
 | --- | --- | --- |
 | `provideClientHydration() => Provider[]` | function | Turns on hydration of server-rendered pages. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 
 ## @lipi/i18n
 
@@ -411,7 +411,7 @@ Source: [packages/i18n/src/index.ts](packages/i18n/src/index.ts)
 | `parseMessage(source: string) => MessagePart[]` | function | Parses a message; throws MessageSyntaxError with the position. |
 | `provideI18n(options: I18nOptions) => Provider[]` | function | Providers for `I18n` and the `translate` pipe. |
 | `TranslatePipe` | class | `{{ 'key' \| translate }}`, `{{ 'key' \| translate: { count: n } }}`. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 
 ## @lipi/language-service
 
@@ -430,7 +430,7 @@ Source: [packages/language-service/src/index.ts](packages/language-service/src/i
 | `ServerOptions` | interface | Options for `startServer()`. |
 | `ServiceDiagnostic` | interface | A problem in a file, with offsets into that file. |
 | `startServer(input: Readable, output: Writable, options?: ServerOptions) => void` | function | Serves LSP over `input`/`output` (Content-Length framed JSON-RPC). |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 
 ## @lipi/platform-browser
 
@@ -441,7 +441,7 @@ Source: [packages/platform-browser/src/index.ts](packages/platform-browser/src/i
 | `ApplicationRef<T>` | interface | A running application. |
 | `bootstrapApplication<T extends object>(type: Type<T>, options?: BootstrapOptions) => ApplicationRef<T>` | function | Starts a LIPI application in the browser: renders `type` into its target element, replacing the element's existing content (such as a loading message). |
 | `BootstrapOptions` | interface | Options for `bootstrapApplication()`. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 
 ## @lipi/platform-server
 
@@ -459,7 +459,7 @@ Source: [packages/platform-server/src/index.ts](packages/platform-server/src/ind
 | `ServerDocument` | class | A document of the server DOM; `head` and `body` are created on first access if missing. |
 | `ServerElement` | class | An element of the server DOM, with attributes, `classList`, `style` and selector queries. |
 | `ServerNode` | class | Base class of the server DOM's nodes: tree structure, text content and cloning. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 
 ## @lipi/reactivity
 
@@ -485,7 +485,7 @@ Source: [packages/reactivity/src/index.ts](packages/reactivity/src/index.ts)
 | `Signal<T>` | interface | A readable reactive value. |
 | `untracked<T>(fn: () => T) => T` | function | Runs `fn` without tracking: signals read inside do not become dependencies of the surrounding computed or effect. |
 | `ValueEqualityFn<T>` | type | Equality function deciding whether a new value counts as a change. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 | `WritableSignal<T>` | interface | A signal whose value can be changed. |
 
 ## @lipi/router
@@ -543,7 +543,7 @@ Source: [packages/router/src/index.ts](packages/router/src/index.ts)
 | `RoutesRecognized` | class | Emitted when the URL has been matched to routes, after following `redirectTo` routes. |
 | `UrlCreationOptions` | interface | Options for `Router.createUrlTree()` and `Router.navigate()`. |
 | `UrlTree` | class | A parsed URL. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 
 ## @lipi/runtime
 
@@ -604,7 +604,7 @@ Source: [packages/runtime/src/index.ts](packages/runtime/src/index.ts)
 | `templateRef<C extends object>(render: (context: C) => unknown) => TemplateRef<C>` | function | Instruction: a TemplateRef for an `<ng-template>`'s content. |
 | `twoWaySet(current: unknown, assign: (value: unknown) => void, value: unknown) => void` | function | Two-way binding output: sets a writable signal target, otherwise assigns. |
 | `unwrap(value: unknown) => unknown` | function | Two-way binding input: a signal target is read, a plain value passed through. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 | `ViewPlace` | type | Where a view's nodes go, so hydration can find them. |
 
 ## @lipi/ssr
@@ -618,7 +618,7 @@ Source: [packages/ssr/src/index.ts](packages/ssr/src/index.ts)
 | `LipiSsrOptions` | interface | Options for `lipiSsr()`, the Vite plugin that renders pages on the dev server. |
 | `RenderFn` | type | The server entry's render function: `(url, document) => renderApplication(App, { url, document })`. |
 | `RequestHandlerOptions` | interface | Options for `createRequestHandler()`. |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |
 
 ## @lipi/testing
 
@@ -633,4 +633,4 @@ Source: [packages/testing/src/index.ts](packages/testing/src/index.ts)
 | `render<T extends object>(type: Type<T>, options?: RenderOptions) => ComponentFixture<T>` | function | Renders `type` with TestBed's injector; destroyed by `cleanup()`. |
 | `RenderOptions` | interface | Options for `render()`. |
 | `TestBed: { configure(options: { readonly providers?: readonly Provider[]; }): void; overrideProvider<V>(token: ProviderToken<V>, provider: { useValue: V; } \| { useFactory: () => V; } \| { useClass: Type<V>; }): void; inject<V>(token: ProviderToken<V>): V; readonly injector: Injector; }` | const | The test's shared environment: one root injector per test (reset by `cleanup`). |
-| `VERSION: "0.0.0"` | const | Version of this package. |
+| `VERSION: "0.1.0"` | const | Version of this package. |

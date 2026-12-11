@@ -214,4 +214,4 @@ export function enableDevtools(options: DevtoolsOptions = {}): Devtools {
 }
 
 /** Version of this package. All @lipi/* packages are versioned in lockstep. */
-export const VERSION = '0.0.0';
+export const VERSION = '0.1.0';

@@ -1,6 +1,6 @@
 {
   "name": "@lipi/reactivity",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Fine-grained reactive engine: signal, computed, effect, batch.",
   "license": "MIT",
   "type": "module",

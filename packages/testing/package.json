@@ -1,6 +1,6 @@
 {
   "name": "@lipi/testing",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Utilities for testing components and services: render(), TestBed and router testing.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@lipi/compiler-optimizer",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Template IR optimization passes (internal).",
   "license": "MIT",
   "type": "module",

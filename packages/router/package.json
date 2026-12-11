@@ -1,6 +1,6 @@
 {
   "name": "@lipi/router",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Client-side router: routes, outlet, links, guards, resolvers, lazy loading.",
   "license": "MIT",
   "type": "module",

@@ -1,6 +1,6 @@
 {
   "name": "@lipi/http",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "HTTP client based on fetch: interceptors, cancellation, XSRF protection and httpResource().",
   "license": "MIT",
   "type": "module",

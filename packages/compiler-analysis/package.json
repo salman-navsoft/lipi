@@ -1,6 +1,6 @@
 {
   "name": "@lipi/compiler-analysis",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Scope resolution, selector matching and diagnostics (internal).",
   "license": "MIT",
   "type": "module",

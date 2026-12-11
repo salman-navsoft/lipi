@@ -1,6 +1,6 @@
 {
   "name": "lipi-framework",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "description": "LIPI Framework — an Angular-like frontend framework with its own compiler and fine-grained reactive runtime.",
   "license": "MIT",

@@ -1,6 +1,6 @@
 {
   "name": "@lipi/hydration",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Client hydration: claims server-rendered DOM instead of recreating it.",
   "license": "MIT",
   "type": "module",

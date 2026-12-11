@@ -1,6 +1,6 @@
 {
   "name": "@lipi/compiler-parser",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Hand-written template and expression lexer/parser (internal).",
   "license": "MIT",
   "type": "module",

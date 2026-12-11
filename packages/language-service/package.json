@@ -1,6 +1,6 @@
 {
   "name": "@lipi/language-service",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Editor support for LIPI templates: diagnostics, hover, go-to-definition and completion, as a library and a Language Server Protocol server.",
   "license": "MIT",
   "type": "module",

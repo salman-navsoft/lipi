@@ -1,6 +1,6 @@
 {
   "name": "@lipi/di",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Hierarchical dependency injection: injectors, tokens, providers, inject().",
   "license": "MIT",
   "type": "module",

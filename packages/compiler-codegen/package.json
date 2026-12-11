@@ -1,6 +1,6 @@
 {
   "name": "@lipi/compiler-codegen",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "JavaScript code generation from analyzed templates: DOM instructions and scoped CSS (internal).",
   "license": "MIT",
   "type": "module",
