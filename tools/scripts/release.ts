@@ -419,7 +419,8 @@ function main(argv: string[]): void {
     );
     for (const r of results) {
       const path = relative(process.cwd(), r.tarball);
-      const shown = path.startsWith('..') ? r.tarball : path;
+      // `./`: npm reads a bare `release/x.tgz` as a GitHub `user/repo` shorthand.
+      const shown = path.startsWith('..') ? r.tarball : `./${path}`;
       console.log(`  npm publish ${shown} --access public --tag ${distTag(r.version)}`);
     }
   } else {
